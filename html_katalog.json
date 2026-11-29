@@ -1,11 +1,11 @@
 {
   "meta": {
     "quelle": "links_cl2.json (https://github.com/juppijo)",
-    "aktualisiert_am": "2026-11-23",
+    "aktualisiert_am": "2026-11-29",
     "gesamtanzahl_bereiche": 18,
-    "gesamtanzahl_html_dateien": 624,
+    "gesamtanzahl_html_dateien": 631,
     "sortierung": "Bereich -> Unterbereich -> Alphabetisch (Dateiname)",
-    "gesamtanzahl_favoriten": 7,
+    "gesamtanzahl_favoriten": 9,
     "bereichsfarben": {
       "Autogenes-Training": "#38bdf8",
       "Bilder": "#f472b6",
@@ -561,17 +561,17 @@
           "unterbereich": "RBG_CL2",
           "dateien": [
             {
+              "dateiname": "Kerze_12p.html",
+              "pfad": "RBG_CL2/Kerze_12p.html",
+              "url": "https://juppijo.github.io/ESP32-S3/RBG_CL2/Kerze_12p.html",
+              "verwendung": "Kerze 12p"
+            },
+            {
               "dateiname": "Kerze.html",
               "pfad": "RBG_CL2/Kerze.html",
               "url": "https://juppijo.github.io/ESP32-S3/RBG_CL2/Kerze.html",
               "verwendung": "Kerze",
               "favorit": true
-            },
-            {
-              "dateiname": "Kerze_12p.html",
-              "pfad": "RBG_CL2/Kerze_12p.html",
-              "url": "https://juppijo.github.io/ESP32-S3/RBG_CL2/Kerze_12p.html",
-              "verwendung": "Kerze 12p"
             },
             {
               "dateiname": "RBG5.html",
@@ -620,6 +620,53 @@
               "url": "https://juppijo.github.io/ESP32-S3/RGB_LED/RBG4.html",
               "verwendung": "RBG4",
               "favorit": true
+            }
+          ]
+        },
+        {
+          "unterbereich": "Sound",
+          "dateien": [
+            {
+              "dateiname": "JO7_Commands_Uebersicht.html",
+              "pfad": "Sound/JO7_Commands_Uebersicht.html",
+              "url": "https://juppijo.github.io/ESP32-S3/Sound/JO7_Commands_Uebersicht.html",
+              "verwendung": "JO7 Commands Uebersicht"
+            },
+            {
+              "dateiname": "linux_web_midi_serial_bridge.html",
+              "pfad": "Sound/linux_web_midi_serial_bridge.html",
+              "url": "https://juppijo.github.io/ESP32-S3/Sound/linux_web_midi_serial_bridge.html",
+              "verwendung": "Linux Web Midi Serial Bridge"
+            },
+            {
+              "dateiname": "Midi-Jo-H_Connect.html",
+              "pfad": "Sound/Midi-Jo-H_Connect.html",
+              "url": "https://juppijo.github.io/ESP32-S3/Sound/Midi-Jo-H_Connect.html",
+              "verwendung": "Midi Jo H Connect"
+            },
+            {
+              "dateiname": "MidiHarp_Terminal_Cl.html",
+              "pfad": "Sound/MidiHarp_Terminal_Cl.html",
+              "url": "https://juppijo.github.io/ESP32-S3/Sound/MidiHarp_Terminal_Cl.html",
+              "verwendung": "MidiHarp Terminal (KI-Variante)"
+            },
+            {
+              "dateiname": "MidiHarp_Terminal_G.html",
+              "pfad": "Sound/MidiHarp_Terminal_G.html",
+              "url": "https://juppijo.github.io/ESP32-S3/Sound/MidiHarp_Terminal_G.html",
+              "verwendung": "MidiHarp Terminal (KI-Variante)"
+            },
+            {
+              "dateiname": "MidiHarp_WebInterface.html",
+              "pfad": "Sound/MidiHarp_WebInterface.html",
+              "url": "https://juppijo.github.io/ESP32-S3/Sound/MidiHarp_WebInterface.html",
+              "verwendung": "MidiHarp WebInterface"
+            },
+            {
+              "dateiname": "SF2 Studio.html",
+              "pfad": "Sound/SF2 Studio.html",
+              "url": "https://juppijo.github.io/ESP32-S3/Sound/SF2%20Studio.html",
+              "verwendung": "SF2 Studio"
             }
           ]
         }
@@ -2098,16 +2145,18 @@
           "unterbereich": "Wellen",
           "dateien": [
             {
-              "dateiname": "WRZT-Licht-Glas-Netz(3D)2.html",
-              "pfad": "Wellen/WRZT-Licht-Glas-Netz(3D)2.html",
-              "url": "https://juppijo.github.io/WRZT/Wellen/WRZT-Licht-Glas-Netz(3D)2.html",
-              "verwendung": "WRZT Licht Glas Netz(3D)2"
-            },
-            {
               "dateiname": "wrzt_3d_simulation_lichtwellen.html",
               "pfad": "Wellen/wrzt_3d_simulation_lichtwellen.html",
               "url": "https://juppijo.github.io/WRZT/Wellen/wrzt_3d_simulation_lichtwellen.html",
-              "verwendung": "Wrzt 3D Simulation Lichtwellen"
+              "verwendung": "Wrzt 3D Simulation Lichtwellen",
+              "favorit": true
+            },
+            {
+              "dateiname": "WRZT-Licht-Glas-Netz-3D2.html",
+              "pfad": "Wellen/WRZT-Licht-Glas-Netz-3D2.html",
+              "url": "https://juppijo.github.io/WRZT/Wellen/WRZT-Licht-Glas-Netz-3D2.html",
+              "verwendung": "WRZT Licht Glas Netz(3D)2",
+              "favorit": true
             }
           ]
         },

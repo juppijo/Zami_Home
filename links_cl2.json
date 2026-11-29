@@ -639,6 +639,11 @@
           "Bilder"
         ],
         "comment": "Bildergalerie der Theorie-Grafiken"
+      },
+      {
+        "label": "dia.php",
+        "url": "https://juppijo.github.io/Bilder/dia.php",
+        "icon": "✨"
       }
     ]
   },
@@ -1897,6 +1902,51 @@
           "RGB_LED"
         ],
         "comment": "RGB-LED-Steuerung"
+      },
+      {
+        "label": "Sound/JO7_Commands_Uebersicht.html",
+        "url": "https://juppijo.github.io/ESP32-S3/Sound/JO7_Commands_Uebersicht.html",
+        "icon": "✨"
+      },
+      {
+        "label": "Sound/Midi-Jo-H_Connect.html",
+        "url": "https://juppijo.github.io/ESP32-S3/Sound/Midi-Jo-H_Connect.html",
+        "icon": "✨"
+      },
+      {
+        "label": "Sound/MidiHarp_Terminal_Cl.html",
+        "url": "https://juppijo.github.io/ESP32-S3/Sound/MidiHarp_Terminal_Cl.html",
+        "icon": "✨"
+      },
+      {
+        "label": "Sound/MidiHarp_Terminal_G.html",
+        "url": "https://juppijo.github.io/ESP32-S3/Sound/MidiHarp_Terminal_G.html",
+        "icon": "✨"
+      },
+      {
+        "label": "Sound/MidiHarp_WebInterface.html",
+        "url": "https://juppijo.github.io/ESP32-S3/Sound/MidiHarp_WebInterface.html",
+        "icon": "✨"
+      },
+      {
+        "label": "Sound/SF2 Studio.html",
+        "url": "https://juppijo.github.io/ESP32-S3/Sound/SF2%20Studio.html",
+        "icon": "✨"
+      },
+      {
+        "label": "Sound/linux_web_midi_serial_bridge.html",
+        "url": "https://juppijo.github.io/ESP32-S3/Sound/linux_web_midi_serial_bridge.html",
+        "icon": "✨"
+      },
+      {
+        "label": "Sound/midiharp-log-2026-11-27-16-57-17.txt",
+        "url": "https://juppijo.github.io/ESP32-S3/Sound/midiharp-log-2026-11-27-16-57-17.txt",
+        "icon": "✨"
+      },
+      {
+        "label": "Sound/midiharp-makros.json",
+        "url": "https://juppijo.github.io/ESP32-S3/Sound/midiharp-makros.json",
+        "icon": "✨"
       },
       {
         "label": "arduino_inventar_cl.py",
@@ -10770,9 +10820,13 @@
         "comment": "Formelsammlung zur Theorie"
       },
       {
-        "label": "Wellen/WRZT-Licht-Glas-Netz(3D)2.html",
-        "url": "https://juppijo.github.io/WRZT/Wellen/WRZT-Licht-Glas-Netz(3D)2.html",
-        "icon": "✨"
+        "label": "Wellen/WRZT-Licht-Glas-Netz-3D2.html",
+        "url": "https://juppijo.github.io/WRZT/Wellen/WRZT-Licht-Glas-Netz-3D2.html",
+        "icon": "✨",
+        "fav": true,
+        "hidden": false,
+        "flag": null,
+        "tags": []
       },
       {
         "label": "Wellen/wrzt_3d_simulation_lichtwellen.html",
