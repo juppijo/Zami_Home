@@ -1,9 +1,9 @@
 {
   "meta": {
     "quelle": "links_cl2.json (https://github.com/juppijo)",
-    "aktualisiert_am": "2026-11-29",
+    "aktualisiert_am": "2026-12-01",
     "gesamtanzahl_bereiche": 18,
-    "gesamtanzahl_html_dateien": 631,
+    "gesamtanzahl_html_dateien": 635,
     "sortierung": "Bereich -> Unterbereich -> Alphabetisch (Dateiname)",
     "gesamtanzahl_favoriten": 9,
     "bereichsfarben": {
@@ -643,6 +643,30 @@
               "pfad": "Sound/Midi-Jo-H_Connect.html",
               "url": "https://juppijo.github.io/ESP32-S3/Sound/Midi-Jo-H_Connect.html",
               "verwendung": "Midi Jo H Connect"
+            },
+            {
+              "dateiname": "Midi-Jo-H_Connect_sf2.html",
+              "pfad": "Sound/Midi-Jo-H_Connect_sf2.html",
+              "url": "https://juppijo.github.io/ESP32-S3/Sound/Midi-Jo-H_Connect_sf2.html",
+              "verwendung": "Midi Jo H Connect sf2"
+            },
+            {
+              "dateiname": "Midi-Jo-H_Studio.html",
+              "pfad": "Sound/Midi-Jo-H_Studio.html",
+              "url": "https://juppijo.github.io/ESP32-S3/Sound/Midi-Jo-H_Studio.html",
+              "verwendung": "Midi Jo H Studio"
+            },
+            {
+              "dateiname": "Midi-Jo-H_Studio_G.html",
+              "pfad": "Sound/Midi-Jo-H_Studio_G.html",
+              "url": "https://juppijo.github.io/ESP32-S3/Sound/Midi-Jo-H_Studio_G.html",
+              "verwendung": "Midi Jo H Studio (KI-Variante)"
+            },
+            {
+              "dateiname": "Midi-Jo-H_WLAN.html",
+              "pfad": "Sound/Midi-Jo-H_WLAN.html",
+              "url": "https://juppijo.github.io/ESP32-S3/Sound/Midi-Jo-H_WLAN.html",
+              "verwendung": "Midi Jo H WLAN"
             },
             {
               "dateiname": "MidiHarp_Terminal_Cl.html",

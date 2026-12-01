@@ -1904,6 +1904,11 @@
         "comment": "RGB-LED-Steuerung"
       },
       {
+        "label": "Sound/Bohemian_Rhapsody_Piano.mid",
+        "url": "https://juppijo.github.io/ESP32-S3/Sound/Bohemian_Rhapsody_Piano.mid",
+        "icon": "✨"
+      },
+      {
         "label": "Sound/JO7_Commands_Uebersicht.html",
         "url": "https://juppijo.github.io/ESP32-S3/Sound/JO7_Commands_Uebersicht.html",
         "icon": "✨"
@@ -1911,6 +1916,26 @@
       {
         "label": "Sound/Midi-Jo-H_Connect.html",
         "url": "https://juppijo.github.io/ESP32-S3/Sound/Midi-Jo-H_Connect.html",
+        "icon": "✨"
+      },
+      {
+        "label": "Sound/Midi-Jo-H_Connect_sf2.html",
+        "url": "https://juppijo.github.io/ESP32-S3/Sound/Midi-Jo-H_Connect_sf2.html",
+        "icon": "✨"
+      },
+      {
+        "label": "Sound/Midi-Jo-H_Studio.html",
+        "url": "https://juppijo.github.io/ESP32-S3/Sound/Midi-Jo-H_Studio.html",
+        "icon": "✨"
+      },
+      {
+        "label": "Sound/Midi-Jo-H_Studio_G.html",
+        "url": "https://juppijo.github.io/ESP32-S3/Sound/Midi-Jo-H_Studio_G.html",
+        "icon": "✨"
+      },
+      {
+        "label": "Sound/Midi-Jo-H_WLAN.html",
+        "url": "https://juppijo.github.io/ESP32-S3/Sound/Midi-Jo-H_WLAN.html",
         "icon": "✨"
       },
       {
@@ -1939,13 +1964,8 @@
         "icon": "✨"
       },
       {
-        "label": "Sound/midiharp-log-2026-11-27-16-57-17.txt",
-        "url": "https://juppijo.github.io/ESP32-S3/Sound/midiharp-log-2026-11-27-16-57-17.txt",
-        "icon": "✨"
-      },
-      {
-        "label": "Sound/midiharp-makros.json",
-        "url": "https://juppijo.github.io/ESP32-S3/Sound/midiharp-makros.json",
+        "label": "Sound/spur.py",
+        "url": "https://juppijo.github.io/ESP32-S3/Sound/spur.py",
         "icon": "✨"
       },
       {
