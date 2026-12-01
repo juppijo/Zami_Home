@@ -3,7 +3,7 @@
     "quelle": "links_cl2.json (https://github.com/juppijo)",
     "aktualisiert_am": "2026-12-01",
     "gesamtanzahl_bereiche": 18,
-    "gesamtanzahl_html_dateien": 635,
+    "gesamtanzahl_html_dateien": 637,
     "sortierung": "Bereich -> Unterbereich -> Alphabetisch (Dateiname)",
     "gesamtanzahl_favoriten": 9,
     "bereichsfarben": {
@@ -4139,6 +4139,18 @@
               "pfad": "3D-Apfelmännchen.html",
               "url": "https://juppijo.github.io/ZenZamiSpiele-Co/3D-Apfelm%C3%A4nnchen.html",
               "verwendung": "Apfelmännchen (Fraktal) in 2D/3D"
+            },
+            {
+              "dateiname": "3D_Wuerfel_Simulation.html",
+              "pfad": "3D_Wuerfel_Simulation.html",
+              "url": "https://juppijo.github.io/ZenZamiSpiele-Co/3D_Wuerfel_Simulation.html",
+              "verwendung": "3D Wuerfel Simulation"
+            },
+            {
+              "dateiname": "3D_Wuerfel_Simulation_Pro.html",
+              "pfad": "3D_Wuerfel_Simulation_Pro.html",
+              "url": "https://juppijo.github.io/ZenZamiSpiele-Co/3D_Wuerfel_Simulation_Pro.html",
+              "verwendung": "3D Wuerfel Simulation Pro"
             },
             {
               "dateiname": "4_4_Cube_Lab_S.html",
