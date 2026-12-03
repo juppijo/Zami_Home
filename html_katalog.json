@@ -1,9 +1,9 @@
 {
   "meta": {
     "quelle": "links_cl2.json (https://github.com/juppijo)",
-    "aktualisiert_am": "2026-12-01",
+    "aktualisiert_am": "2026-12-03",
     "gesamtanzahl_bereiche": 18,
-    "gesamtanzahl_html_dateien": 637,
+    "gesamtanzahl_html_dateien": 640,
     "sortierung": "Bereich -> Unterbereich -> Alphabetisch (Dateiname)",
     "gesamtanzahl_favoriten": 9,
     "bereichsfarben": {
@@ -596,6 +596,24 @@
               "pfad": "RGB_K_T/Kerze_T.html",
               "url": "https://juppijo.github.io/ESP32-S3/RGB_K_T/Kerze_T.html",
               "verwendung": "Kerze mit Timer"
+            },
+            {
+              "dateiname": "Kerze_T_4LEDs.html",
+              "pfad": "RGB_K_T/Kerze_T_4LEDs.html",
+              "url": "https://juppijo.github.io/ESP32-S3/RGB_K_T/Kerze_T_4LEDs.html",
+              "verwendung": "Kerze T 4LEDs"
+            },
+            {
+              "dateiname": "Kerze_T_4LEDs_v2.html",
+              "pfad": "RGB_K_T/Kerze_T_4LEDs_v2.html",
+              "url": "https://juppijo.github.io/ESP32-S3/RGB_K_T/Kerze_T_4LEDs_v2.html",
+              "verwendung": "Kerze T 4LEDs v2"
+            },
+            {
+              "dateiname": "Kerze_T_4LEDs_v3.html",
+              "pfad": "RGB_K_T/Kerze_T_4LEDs_v3.html",
+              "url": "https://juppijo.github.io/ESP32-S3/RGB_K_T/Kerze_T_4LEDs_v3.html",
+              "verwendung": "Kerze T 4LEDs v3"
             }
           ]
         },

@@ -1865,6 +1865,11 @@
         "comment": "Projektbeschreibung (ESP32 S3)"
       },
       {
+        "label": "RGB_K_T/KT.py",
+        "url": "https://juppijo.github.io/ESP32-S3/RGB_K_T/KT.py",
+        "icon": "✨"
+      },
+      {
         "label": "RGB_K_T/Kerze_T.html",
         "url": "https://juppijo.github.io/ESP32-S3/RGB_K_T/Kerze_T.html",
         "icon": "✨",
@@ -1875,8 +1880,28 @@
         "tags": []
       },
       {
+        "label": "RGB_K_T/Kerze_T_4LEDs.html",
+        "url": "https://juppijo.github.io/ESP32-S3/RGB_K_T/Kerze_T_4LEDs.html",
+        "icon": "✨"
+      },
+      {
+        "label": "RGB_K_T/Kerze_T_4LEDs_v2.html",
+        "url": "https://juppijo.github.io/ESP32-S3/RGB_K_T/Kerze_T_4LEDs_v2.html",
+        "icon": "✨"
+      },
+      {
+        "label": "RGB_K_T/Kerze_T_4LEDs_v3.html",
+        "url": "https://juppijo.github.io/ESP32-S3/RGB_K_T/Kerze_T_4LEDs_v3.html",
+        "icon": "✨"
+      },
+      {
         "label": "RGB_K_T/RGB_K_T.ino",
         "url": "https://juppijo.github.io/ESP32-S3/RGB_K_T/RGB_K_T.ino",
+        "icon": "✨"
+      },
+      {
+        "label": "RGB_K_T/kerze_4leds_zustand_2026-12-03_12-43.json",
+        "url": "https://juppijo.github.io/ESP32-S3/RGB_K_T/kerze_4leds_zustand_2026-12-03_12-43.json",
         "icon": "✨"
       },
       {
