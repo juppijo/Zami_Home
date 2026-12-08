@@ -1895,6 +1895,11 @@
         "icon": "✨"
       },
       {
+        "label": "RGB_K_T/Kerze_T_4LEDs_v4.html",
+        "url": "https://juppijo.github.io/ESP32-S3/RGB_K_T/Kerze_T_4LEDs_v4.html",
+        "icon": "✨"
+      },
+      {
         "label": "RGB_K_T/RGB_K_T.ino",
         "url": "https://juppijo.github.io/ESP32-S3/RGB_K_T/RGB_K_T.ino",
         "icon": "✨"
@@ -7853,6 +7858,26 @@
         "comment": "Wellendynamik (WD)"
       },
       {
+        "label": "WRTZ_Rel/2d_wellen_beugungssimulation_punktloch.html",
+        "url": "https://juppijo.github.io/WRZT/WRTZ_Rel/2d_wellen_beugungssimulation_punktloch.html",
+        "icon": "✨"
+      },
+      {
+        "label": "WRTZ_Rel/Welle__beschleunigt_relativ.html",
+        "url": "https://juppijo.github.io/WRZT/WRTZ_Rel/Welle__beschleunigt_relativ.html",
+        "icon": "✨"
+      },
+      {
+        "label": "WRTZ_Rel/Welle_beschleunigten_Quelle.html",
+        "url": "https://juppijo.github.io/WRZT/WRTZ_Rel/Welle_beschleunigten_Quelle.html",
+        "icon": "✨"
+      },
+      {
+        "label": "WRTZ_Rel/punktloch_wellen_simulation.json",
+        "url": "https://juppijo.github.io/WRZT/WRTZ_Rel/punktloch_wellen_simulation.json",
+        "icon": "✨"
+      },
+      {
         "label": "WRZNT/Quanten-Spin-Raumwirbel-3d.html",
         "url": "https://juppijo.github.io/WRZT/WRZNT/Quanten-Spin-Raumwirbel-3d.html",
         "icon": "✨",
@@ -12770,6 +12795,11 @@
         "comment": "Stylesheet zum Buch „ZanimiasWeltreise“"
       },
       {
+        "label": "Zen/TNH.html",
+        "url": "https://juppijo.github.io/Zami_Buecher/Zen/TNH.html",
+        "icon": "✨"
+      },
+      {
         "label": "book-style.css",
         "url": "https://juppijo.github.io/Zami_Buecher/book-style.css",
         "icon": "✨",
@@ -13991,6 +14021,11 @@
         "comment": "3A-Programm (Kommunikation/Coaching)"
       },
       {
+        "label": "Akupressur-Atlas.html",
+        "url": "https://juppijo.github.io/zaminia/Akupressur-Atlas.html",
+        "icon": "✨"
+      },
+      {
         "label": "Asthma.html",
         "url": "https://juppijo.github.io/zaminia/Asthma.html",
         "icon": "✨",
@@ -14116,6 +14151,11 @@
           "Heilung"
         ],
         "comment": "Heilung / Healing (Anleitung oder Prompt) (weitere Version)"
+      },
+      {
+        "label": "Karamell & Röst-Werkstatt.html",
+        "url": "https://juppijo.github.io/zaminia/Karamell%20%26%20R%C3%B6st-Werkstatt.html",
+        "icon": "✨"
       },
       {
         "label": "Kochen/lillet_rezepte.html",
@@ -14465,6 +14505,11 @@
           "Bild"
         ],
         "comment": "Icon / Favicon (zaminia)"
+      },
+      {
+        "label": "gebrannte_koestlichkeiten.html",
+        "url": "https://juppijo.github.io/zaminia/gebrannte_koestlichkeiten.html",
+        "icon": "✨"
       },
       {
         "label": "github-compare.html",

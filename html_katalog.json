@@ -1,9 +1,9 @@
 {
   "meta": {
     "quelle": "links_cl2.json (https://github.com/juppijo)",
-    "aktualisiert_am": "2026-12-03",
+    "aktualisiert_am": "2026-12-08",
     "gesamtanzahl_bereiche": 18,
-    "gesamtanzahl_html_dateien": 640,
+    "gesamtanzahl_html_dateien": 648,
     "sortierung": "Bereich -> Unterbereich -> Alphabetisch (Dateiname)",
     "gesamtanzahl_favoriten": 9,
     "bereichsfarben": {
@@ -614,6 +614,12 @@
               "pfad": "RGB_K_T/Kerze_T_4LEDs_v3.html",
               "url": "https://juppijo.github.io/ESP32-S3/RGB_K_T/Kerze_T_4LEDs_v3.html",
               "verwendung": "Kerze T 4LEDs v3"
+            },
+            {
+              "dateiname": "Kerze_T_4LEDs_v4.html",
+              "pfad": "RGB_K_T/Kerze_T_4LEDs_v4.html",
+              "url": "https://juppijo.github.io/ESP32-S3/RGB_K_T/Kerze_T_4LEDs_v4.html",
+              "verwendung": "Kerze T 4LEDs v4"
             }
           ]
         },
@@ -2203,6 +2209,29 @@
           ]
         },
         {
+          "unterbereich": "WRTZ_Rel",
+          "dateien": [
+            {
+              "dateiname": "2d_wellen_beugungssimulation_punktloch.html",
+              "pfad": "WRTZ_Rel/2d_wellen_beugungssimulation_punktloch.html",
+              "url": "https://juppijo.github.io/WRZT/WRTZ_Rel/2d_wellen_beugungssimulation_punktloch.html",
+              "verwendung": "2D Wellen Beugungssimulation Punktloch"
+            },
+            {
+              "dateiname": "Welle__beschleunigt_relativ.html",
+              "pfad": "WRTZ_Rel/Welle__beschleunigt_relativ.html",
+              "url": "https://juppijo.github.io/WRZT/WRTZ_Rel/Welle__beschleunigt_relativ.html",
+              "verwendung": "Welle beschleunigt relativ"
+            },
+            {
+              "dateiname": "Welle_beschleunigten_Quelle.html",
+              "pfad": "WRTZ_Rel/Welle_beschleunigten_Quelle.html",
+              "url": "https://juppijo.github.io/WRZT/WRTZ_Rel/Welle_beschleunigten_Quelle.html",
+              "verwendung": "Welle beschleunigten Quelle"
+            }
+          ]
+        },
+        {
           "unterbereich": "WRZNT",
           "dateien": [
             {
@@ -3643,6 +3672,17 @@
               "verwendung": "Buch „Zaminias Weltreise“"
             }
           ]
+        },
+        {
+          "unterbereich": "Zen",
+          "dateien": [
+            {
+              "dateiname": "TNH.html",
+              "pfad": "Zen/TNH.html",
+              "url": "https://juppijo.github.io/Zami_Buecher/Zen/TNH.html",
+              "verwendung": "TNH"
+            }
+          ]
         }
       ]
     },
@@ -3928,6 +3968,12 @@
               "verwendung": "3A-Programm (Kommunikation/Coaching)"
             },
             {
+              "dateiname": "Akupressur-Atlas.html",
+              "pfad": "Akupressur-Atlas.html",
+              "url": "https://juppijo.github.io/zaminia/Akupressur-Atlas.html",
+              "verwendung": "Akupressur-Atlas"
+            },
+            {
               "dateiname": "analyseur_style.html",
               "pfad": "analyseur_style.html",
               "url": "https://juppijo.github.io/zaminia/analyseur_style.html",
@@ -3952,6 +3998,12 @@
               "verwendung": "Hilfe bei Bauchschmerzen"
             },
             {
+              "dateiname": "gebrannte_koestlichkeiten.html",
+              "pfad": "gebrannte_koestlichkeiten.html",
+              "url": "https://juppijo.github.io/zaminia/gebrannte_koestlichkeiten.html",
+              "verwendung": "Gebrannte Koestlichkeiten"
+            },
+            {
               "dateiname": "github-compare.html",
               "pfad": "github-compare.html",
               "url": "https://juppijo.github.io/zaminia/github-compare.html",
@@ -3968,6 +4020,12 @@
               "pfad": "index.html",
               "url": "https://juppijo.github.io/zaminia/index.html",
               "verwendung": "Startseite: Zaminia"
+            },
+            {
+              "dateiname": "Karamell & Röst-Werkstatt.html",
+              "pfad": "Karamell & Röst-Werkstatt.html",
+              "url": "https://juppijo.github.io/zaminia/Karamell%20%26%20R%C3%B6st-Werkstatt.html",
+              "verwendung": "Karamell & Röst-Werkstatt"
             },
             {
               "dateiname": "Kopfschmerzen.html",
