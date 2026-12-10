@@ -1,9 +1,9 @@
 {
   "meta": {
     "quelle": "links_cl2.json (https://github.com/juppijo)",
-    "aktualisiert_am": "2026-12-08",
+    "aktualisiert_am": "2026-12-10",
     "gesamtanzahl_bereiche": 18,
-    "gesamtanzahl_html_dateien": 648,
+    "gesamtanzahl_html_dateien": 651,
     "sortierung": "Bereich -> Unterbereich -> Alphabetisch (Dateiname)",
     "gesamtanzahl_favoriten": 9,
     "bereichsfarben": {
@@ -2218,6 +2218,12 @@
               "verwendung": "2D Wellen Beugungssimulation Punktloch"
             },
             {
+              "dateiname": "Welle_360_lichtquelle.html",
+              "pfad": "WRTZ_Rel/Welle_360_lichtquelle.html",
+              "url": "https://juppijo.github.io/WRZT/WRTZ_Rel/Welle_360_lichtquelle.html",
+              "verwendung": "Welle 360 lichtquelle"
+            },
+            {
               "dateiname": "Welle__beschleunigt_relativ.html",
               "pfad": "WRTZ_Rel/Welle__beschleunigt_relativ.html",
               "url": "https://juppijo.github.io/WRZT/WRTZ_Rel/Welle__beschleunigt_relativ.html",
@@ -2228,6 +2234,18 @@
               "pfad": "WRTZ_Rel/Welle_beschleunigten_Quelle.html",
               "url": "https://juppijo.github.io/WRZT/WRTZ_Rel/Welle_beschleunigten_Quelle.html",
               "verwendung": "Welle beschleunigten Quelle"
+            },
+            {
+              "dateiname": "wrzt_3d_visualisierung_wellenfronten_bugwinkel_alpha.html",
+              "pfad": "WRTZ_Rel/wrzt_3d_visualisierung_wellenfronten_bugwinkel_alpha.html",
+              "url": "https://juppijo.github.io/WRZT/WRTZ_Rel/wrzt_3d_visualisierung_wellenfronten_bugwinkel_alpha.html",
+              "verwendung": "Wrzt 3D Visualisierung Wellenfronten Bugwinkel Alpha"
+            },
+            {
+              "dateiname": "WRZT_Bugwelle.html",
+              "pfad": "WRTZ_Rel/WRZT_Bugwelle.html",
+              "url": "https://juppijo.github.io/WRZT/WRTZ_Rel/WRZT_Bugwelle.html",
+              "verwendung": "WRZT Bugwelle"
             }
           ]
         },
