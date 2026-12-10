@@ -3,7 +3,7 @@
     "quelle": "links_cl2.json (https://github.com/juppijo)",
     "aktualisiert_am": "2026-12-10",
     "gesamtanzahl_bereiche": 18,
-    "gesamtanzahl_html_dateien": 651,
+    "gesamtanzahl_html_dateien": 654,
     "sortierung": "Bereich -> Unterbereich -> Alphabetisch (Dateiname)",
     "gesamtanzahl_favoriten": 9,
     "bereichsfarben": {
@@ -2236,6 +2236,12 @@
               "verwendung": "Welle beschleunigten Quelle"
             },
             {
+              "dateiname": "wrzt_3d_kr_ftegleichgewicht_tr_gheit.html",
+              "pfad": "WRTZ_Rel/wrzt_3d_kr_ftegleichgewicht_tr_gheit.html",
+              "url": "https://juppijo.github.io/WRZT/WRTZ_Rel/wrzt_3d_kr_ftegleichgewicht_tr_gheit.html",
+              "verwendung": "Wrzt 3D Kr Ftegleichgewicht Tr Gheit"
+            },
+            {
               "dateiname": "wrzt_3d_visualisierung_wellenfronten_bugwinkel_alpha.html",
               "pfad": "WRTZ_Rel/wrzt_3d_visualisierung_wellenfronten_bugwinkel_alpha.html",
               "url": "https://juppijo.github.io/WRZT/WRTZ_Rel/wrzt_3d_visualisierung_wellenfronten_bugwinkel_alpha.html",
@@ -2246,6 +2252,12 @@
               "pfad": "WRTZ_Rel/WRZT_Bugwelle.html",
               "url": "https://juppijo.github.io/WRZT/WRTZ_Rel/WRZT_Bugwelle.html",
               "verwendung": "WRZT Bugwelle"
+            },
+            {
+              "dateiname": "wrzt_kr_ftegleichgewicht_tr_gheit.html",
+              "pfad": "WRTZ_Rel/wrzt_kr_ftegleichgewicht_tr_gheit.html",
+              "url": "https://juppijo.github.io/WRZT/WRTZ_Rel/wrzt_kr_ftegleichgewicht_tr_gheit.html",
+              "verwendung": "Wrzt Kr Ftegleichgewicht Tr Gheit"
             }
           ]
         },
@@ -4070,6 +4082,12 @@
               "url": "https://juppijo.github.io/zaminia/Meine-Links.html",
               "verwendung": "Meine-Links",
               "favorit": true
+            },
+            {
+              "dateiname": "Meine_Bilder.html",
+              "pfad": "Meine_Bilder.html",
+              "url": "https://juppijo.github.io/zaminia/Meine_Bilder.html",
+              "verwendung": "Meine Bilder"
             },
             {
               "dateiname": "Migräne.html",
