@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geschütztes Notizbuch (JSON)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #0b1220;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --danger: #f87171;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 1.5rem;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .hidden { display: none !important; }
+    input, textarea, button {
+      font: inherit;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.75rem;
+    }
+    input, textarea {
+      width: 100%;
+      background: var(--panel-2);
+      color: var(--text);
+    }
+    textarea { min-height: 220px; resize: vertical; }
+    button {
+      background: var(--accent);
+      color: #082f49;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button.danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
+    .row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+    .space-between { justify-content: space-between; }
+    .grid {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .note-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .note-item {
+      text-align: left;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      width: 100%;
+    }
+    .note-item.active {
+      border-color: var(--accent);
+      outline: 1px solid var(--accent);
+    }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .export-box { min-height: 110px; font-family: ui-monospace, monospace; font-size: 0.85rem; }
+    code { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Geschütztes Notizbuch</h1>
+
+    <!-- Login / Entsperren -->
+    <div id="login-card" class="card">
+      <h2>Entsperren</h2>
+      <p class="muted">
+        Lädt beim Entsperren automatisch <code>./notes.enc.json</code> und entschlüsselt die Notizen im Browser.
+      </p>
+      <label for="unlock-pw">Passwort</label>
+      <input id="unlock-pw" type="password" placeholder="Passwort eingeben..." autocomplete="current-password" />
+      <div class="row" style="margin-top: 0.75rem;">
+        <button id="unlock-btn" type="button">Notizbuch öffnen</button>
+        <button id="new-empty-btn" type="button" class="secondary">Leeres Notizbuch starten</button>
+      </div>
+      <p id="status-msg" class="muted" style="margin-top: 0.75rem;"></p>
+    </div>
+
+    <!-- Hauptansicht -->
+    <div id="notebook-card" class="hidden">
+      <div class="card row space-between">
+        <div class="row">
+          <button id="add-note-btn" type="button">+ Neue Notiz</button>
+          <button id="delete-note-btn" type="button" class="danger">Notiz löschen</button>
+        </div>
+        <div class="row">
+          <button id="lock-btn" type="button" class="secondary">Sperren</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3 style="margin-top: 0;">Notizen</h3>
+          <div id="note-list" class="note-list"></div>
+        </div>
+
+        <div class="card">
+          <label for="note-title">Titel</label>
+          <input id="note-title" type="text" placeholder="Titel der Notiz..." style="margin-bottom: 0.75rem;" />
+          <label for="note-body">Inhalt</label>
+          <textarea id="note-body" placeholder="Hier schreiben..."></textarea>
+          <p id="note-meta" class="muted"></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top: 0;">Verschlüsselte <code>notes.enc.json</code> erzeugen</h3>
+        <p class="muted">
+          Passwort eingeben, Block erzeugen und als <code>notes.enc.json</code> im selben Ordner wie diese HTML-Datei speichern.
+        </p>
+        <label for="save-pw">Passwort zum Verschlüsseln</label>
+        <input id="save-pw" type="password" placeholder="Passwort für die Verschlüsselung..." />
+        <div class="row" style="margin-top: 0.75rem;">
+          <button id="generate-payload-btn" type="button">Verschlüsselten Block erzeugen</button>
+          <button id="download-json-btn" type="button" class="secondary">Als notes.enc.json herunterladen</button>
+          <button id="copy-payload-btn" type="button" class="secondary">Kopieren</button>
+        </div>
+        <textarea id="payload-output" class="export-box" readonly placeholder="Hier erscheint der verschlüsselte JSON-Inhalt..." style="margin-top: 0.75rem;"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const NOTES_FILE_URL = "./notes.enc.json";
+
+    const enc = new TextEncoder();
+    const dec = new TextDecoder();
+
+    const toB64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+    const fromB64 = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+
+    async function deriveKey(password, salt) {
+      const baseKey = await crypto.subtle.importKey(
+        "raw",
+        enc.encode(password),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+      );
+      return crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt, iterations: 250000, hash: "SHA-256" },
+        baseKey,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["encrypt", "decrypt"]
+      );
+    }
+
+    async function encryptJson(password, obj) {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveKey(password, salt);
+      const cipherBuf = await crypto.subtle.encrypt(
+        { name: "AES-GCM", iv },
+        key,
+        enc.encode(JSON.stringify(obj))
+      );
+      return JSON.stringify({
+        v: 1,
+        salt: toB64(salt),
+        iv: toB64(iv),
+        data: toB64(cipherBuf)
+      }, null, 2);
+    }
+
+    async function decryptJson(password, payloadStr) {
+      const parsed = JSON.parse(payloadStr);
+      const key = await deriveKey(password, fromB64(parsed.salt));
+      const plainBuf = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: fromB64(parsed.iv) },
+        key,
+        fromB64(parsed.data)
+      );
+      return JSON.parse(dec.decode(plainBuf));
+    }
+
+    let notes = [];
+    let activeId = null;
+
+    const loginCard = document.getElementById("login-card");
+    const notebookCard = document.getElementById("notebook-card");
+    const unlockPw = document.getElementById("unlock-pw");
+    const statusMsg = document.getElementById("status-msg");
+    const noteListEl = document.getElementById("note-list");
+    const noteTitleEl = document.getElementById("note-title");
+    const noteBodyEl = document.getElementById("note-body");
+    const noteMetaEl = document.getElementById("note-meta");
+    const payloadOutput = document.getElementById("payload-output");
+
+    function createNote() {
+      const now = new Date().toISOString();
+      const note = {
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+        title: "Neue Notiz",
+        body: "",
+        updatedAt: now
+      };
+      notes.unshift(note);
+      activeId = note.id;
+      renderNotes();
+      renderEditor();
+    }
+
+    function renderNotes() {
+      noteListEl.innerHTML = "";
+      for (const n of notes) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "note-item" + (n.id === activeId ? " active" : "");
+        btn.textContent = n.title || "(Ohne Titel)";
+        btn.addEventListener("click", () => {
+          activeId = n.id;
+          renderNotes();
+          renderEditor();
+        });
+        noteListEl.appendChild(btn);
+      }
+    }
+
+    function renderEditor() {
+      const current = notes.find((n) => n.id === activeId);
+      if (!current) {
+        noteTitleEl.value = "";
+        noteBodyEl.value = "";
+        noteMetaEl.textContent = "Keine Notiz ausgewählt.";
+        return;
+      }
+      noteTitleEl.value = current.title;
+      noteBodyEl.value = current.body;
+      noteMetaEl.textContent = "Zuletzt geändert: " + new Date(current.updatedAt).toLocaleString("de-DE");
+    }
+
+    noteTitleEl.addEventListener("input", () => {
+      const current = notes.find((n) => n.id === activeId);
+      if (!current) return;
+      current.title = noteTitleEl.value;
+      current.updatedAt = new Date().toISOString();
+      renderNotes();
+      noteMetaEl.textContent = "Zuletzt geändert: " + new Date(current.updatedAt).toLocaleString("de-DE");
+    });
+
+    noteBodyEl.addEventListener("input", () => {
+      const current = notes.find((n) => n.id === activeId);
+      if (!current) return;
+      current.body = noteBodyEl.value;
+      current.updatedAt = new Date().toISOString();
+      noteMetaEl.textContent = "Zuletzt geändert: " + new Date(current.updatedAt).toLocaleString("de-DE");
+    });
+
+    document.getElementById("add-note-btn").addEventListener("click", createNote);
+
+    document.getElementById("delete-note-btn").addEventListener("click", () => {
+      if (!activeId) return;
+      notes = notes.filter((n) => n.id !== activeId);
+      activeId = notes[0]?.id ?? null;
+      renderNotes();
+      renderEditor();
+    });
+
+    function openNotebook(loadedNotes) {
+      notes = Array.isArray(loadedNotes) ? loadedNotes : [];
+      if (notes.length === 0) {
+        createNote();
+      } else {
+        activeId = notes[0].id;
+        renderNotes();
+        renderEditor();
+      }
+      loginCard.classList.add("hidden");
+      notebookCard.classList.remove("hidden");
+      unlockPw.value = "";
+      statusMsg.textContent = "";
+    }
+
+    document.getElementById("unlock-btn").addEventListener("click", async () => {
+      statusMsg.textContent = "Lade verschlüsselte Datei...";
+      try {
+        const res = await fetch(NOTES_FILE_URL, { cache: "no-store" });
+        if (!res.ok) {
+          statusMsg.textContent = `Datei ${NOTES_FILE_URL} konnte nicht geladen werden (Status ${res.status}). Du kannst ein leeres Notizbuch starten.`;
+          return;
+        }
+        const rawText = await res.text();
+        const data = await decryptJson(unlockPw.value, rawText);
+        openNotebook(data.notes || data);
+      } catch (err) {
+        statusMsg.textContent = "Entschlüsselung fehlgeschlagen (Passwort falsch, Datei ungültig oder lokaler file://-Zugriff blockiert).";
+      }
+    });
+
+    document.getElementById("new-empty-btn").addEventListener("click", () => {
+      openNotebook([]);
+    });
+
+    document.getElementById("lock-btn").addEventListener("click", () => {
+      notes = [];
+      activeId = null;
+      noteTitleEl.value = "";
+      noteBodyEl.value = "";
+      payloadOutput.value = "";
+      document.getElementById("save-pw").value = "";
+      notebookCard.classList.add("hidden");
+      loginCard.classList.remove("hidden");
+    });
+
+    document.getElementById("generate-payload-btn").addEventListener("click", async () => {
+      const pw = document.getElementById("save-pw").value;
+      if (!pw) {
+        statusMsg.textContent = "Bitte ein Passwort zum Verschlüsseln eingeben.";
+        notebookCard.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      payloadOutput.value = await encryptJson(pw, { notes });
+    });
+
+    document.getElementById("download-json-btn").addEventListener("click", async () => {
+      const pw = document.getElementById("save-pw").value;
+      let content = payloadOutput.value;
+      if (!content) {
+        if (!pw) {
+          alert("Bitte zuerst ein Passwort zum Verschlüsseln eingeben.");
+          return;
+        }
+        content = await encryptJson(pw, { notes });
+        payloadOutput.value = content;
+      }
+      const blob = new Blob([content], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "notes.enc.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("copy-payload-btn").addEventListener("click", async () => {
+      if (!payloadOutput.value) return;
+      try {
+        await navigator.clipboard.writeText(payloadOutput.value);
+      } catch {
+        payloadOutput.select();
+        document.execCommand("copy");
+      }
+    });
+  </script>
+</body>
+</html>
