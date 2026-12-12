@@ -1,9 +1,9 @@
 {
   "meta": {
     "quelle": "links_cl2.json (https://github.com/juppijo)",
-    "aktualisiert_am": "2026-12-10",
+    "aktualisiert_am": "2026-12-12",
     "gesamtanzahl_bereiche": 18,
-    "gesamtanzahl_html_dateien": 654,
+    "gesamtanzahl_html_dateien": 657,
     "sortierung": "Bereich -> Unterbereich -> Alphabetisch (Dateiname)",
     "gesamtanzahl_favoriten": 9,
     "bereichsfarben": {
@@ -2254,6 +2254,12 @@
               "verwendung": "WRZT Bugwelle"
             },
             {
+              "dateiname": "WRZT_Bugwelle_Traegheit_Kreis_Sim.html",
+              "pfad": "WRTZ_Rel/WRZT_Bugwelle_Traegheit_Kreis_Sim.html",
+              "url": "https://juppijo.github.io/WRZT/WRTZ_Rel/WRZT_Bugwelle_Traegheit_Kreis_Sim.html",
+              "verwendung": "WRZT Bugwelle Traegheit Kreis Sim"
+            },
+            {
               "dateiname": "wrzt_kr_ftegleichgewicht_traegheit.html",
               "pfad": "WRTZ_Rel/wrzt_kr_ftegleichgewicht_traegheit.html",
               "url": "https://juppijo.github.io/WRZT/WRTZ_Rel/wrzt_kr_ftegleichgewicht_traegheit.html",
@@ -4409,6 +4415,12 @@
               "verwendung": "Escape-Spiel „Rettung der Erde“"
             },
             {
+              "dateiname": "rubik_s_clock_simulation.html",
+              "pfad": "rubik_s_clock_simulation.html",
+              "url": "https://juppijo.github.io/ZenZamiSpiele-Co/rubik_s_clock_simulation.html",
+              "verwendung": "Rubik S Clock Simulation"
+            },
+            {
               "dateiname": "rubik_s_tangle_1990_replica.html",
               "pfad": "rubik_s_tangle_1990_replica.html",
               "url": "https://juppijo.github.io/ZenZamiSpiele-Co/rubik_s_tangle_1990_replica.html",
@@ -4443,6 +4455,12 @@
               "pfad": "rubiks_solver.html",
               "url": "https://juppijo.github.io/ZenZamiSpiele-Co/rubiks_solver.html",
               "verwendung": "Zauberwürfel-Lab / Solver"
+            },
+            {
+              "dateiname": "Rubik’s Clock – Simulation.html",
+              "pfad": "Rubik’s Clock – Simulation.html",
+              "url": "https://juppijo.github.io/ZenZamiSpiele-Co/Rubik%E2%80%99s%20Clock%20%E2%80%93%20Simulation.html",
+              "verwendung": "Rubik’s Clock – Simulation"
             },
             {
               "dateiname": "Tangle – Kachelpuzzle mit Solver.html",
