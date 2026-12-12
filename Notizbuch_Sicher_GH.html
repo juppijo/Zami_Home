@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="cosmic">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notiz- &amp; Aufgabenbuch</title>
+  <style>
+    :root,
+    [data-theme="cosmic"] {
+      --bg-primary: #070d1d;
+      --bg-secondary: #0f1c38;
+      --bg-card: rgba(15, 28, 56, 0.88);
+      --bg-elevated: rgba(22, 41, 80, 0.92);
+      --bg-input: rgba(7, 15, 33, 0.86);
+      --border: rgba(125, 178, 255, 0.22);
+      --text-main: #eef4ff;
+      --text-muted: #9eb3d8;
+      --accent: #4da3ff;
+      --accent-hover: #73b8ff;
+      --accent-ink: #041024;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="midnight"] {
+      --bg-primary: #090b10;
+      --bg-secondary: #131722;
+      --bg-card: rgba(21, 26, 37, 0.92);
+      --bg-elevated: rgba(30, 37, 52, 0.95);
+      --bg-input: rgba(10, 13, 19, 0.88);
+      --border: rgba(255, 255, 255, 0.14);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #818cf8;
+      --accent-hover: #a5b4fc;
+      --accent-ink: #0b0d17;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.58);
+    }
+
+    [data-theme="forest"] {
+      --bg-primary: #071310;
+      --bg-secondary: #0e241e;
+      --bg-card: rgba(14, 35, 29, 0.9);
+      --bg-elevated: rgba(20, 49, 41, 0.94);
+      --bg-input: rgba(6, 17, 14, 0.88);
+      --border: rgba(110, 231, 183, 0.2);
+      --text-main: #ecfdf5;
+      --text-muted: #9bc4b5;
+      --accent: #34d399;
+      --accent-hover: #6ee7b7;
+      --accent-ink: #041812;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 85% 0%, var(--bg-secondary), var(--bg-primary) 65%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .app {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .topbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .brand p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button,
+    .btn-label {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-main);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+      text-decoration: none;
+    }
+
+    button:hover,
+    .btn-label:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--accent);
+    }
+
+    button:active,
+    .btn-label:active {
+      transform: scale(0.98);
+    }
+
+    button.primary,
+    .btn-label.primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    button.primary:hover,
+    .btn-label.primary:hover {
+      background: var(--accent-hover);
+    }
+
+    button.danger:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    button.small {
+      padding: 5px 9px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 11px;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    details.gh-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    details.gh-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      list-style: none;
+    }
+
+    details.gh-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .gh-body {
+      margin-top: 10px;
+    }
+
+    .list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: var(--bg-input);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .list-row:hover {
+      border-color: var(--border);
+    }
+
+    .list-row.active {
+      background: var(--bg-elevated);
+      border-color: var(--accent);
+    }
+
+    .list-row-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .status {
+      font-size: 0.82rem;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      margin-top: 8px;
+      word-break: break-word;
+    }
+
+    .status.ok {
+      border-color: rgba(52, 211, 153, 0.45);
+      color: var(--success);
+    }
+
+    .status.warn {
+      border-color: rgba(251, 191, 36, 0.45);
+      color: var(--warning);
+    }
+
+    .status.err {
+      border-color: rgba(248, 113, 113, 0.45);
+      color: var(--danger);
+    }
+
+    .mode-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .mode-tab.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .composer {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .filter-bar > * {
+      flex: 1 1 160px;
+    }
+
+    .item-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item-card.subtask {
+      margin-left: 26px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .item-card.completed .item-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .item-main input[type="checkbox"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .item-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      word-break: break-word;
+    }
+
+    .item-body {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .pill.prio-hoch {
+      border-color: rgba(248, 113, 113, 0.5);
+      color: var(--danger);
+    }
+
+    .pill.prio-mittel {
+      border-color: rgba(251, 191, 36, 0.5);
+      color: var(--warning);
+    }
+
+    .pill.prio-niedrig {
+      border-color: rgba(52, 211, 153, 0.5);
+      color: var(--success);
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 28px 12px;
+      font-size: 0.92rem;
+    }
+
+    pre.raw-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.8rem;
+      max-height: 360px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Notiz- &amp; Aufgabenbuch</h1>
+        <p>Listen, Aufgaben, Unteraufgaben &amp; Notizen · Lokal, Datei oder direkt aus GitHub</p>
+      </div>
+      <div class="toolbar">
+        <label class="btn-label primary" for="jsonFileInput">Lokale JSON laden</label>
+        <input type="file" id="jsonFileInput" accept=".json,application/json,*/*" />
+        <button type="button" id="quickGhLoadBtn">Aus GitHub laden</button>
+        <button type="button" id="exportJsonBtn">JSON exportieren</button>
+        <button type="button" id="exportEncBtn">Verschlüsselt speichern</button>
+        <button type="button" id="themeBtn">Theme</button>
+        <button type="button" id="fullscreenBtn">Vollbild</button>
+        <button type="button" id="resetDemoBtn" class="danger">Reset</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="panel">
+        <div class="panel-title">
+          <span>Listen</span>
+          <span class="badge" id="listCountBadge">0</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-num" id="statOpen">0</div>
+            <div class="stat-label">Offen</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statDone">0</div>
+            <div class="stat-label">Erledigt</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statNotes">0</div>
+            <div class="stat-label">Notizen</div>
+          </div>
+        </div>
+
+        <div id="listsSidebar" class="list-stack"></div>
+
+        <div class="field">
+          <label for="newListName">Neue Liste anlegen</label>
+          <div style="display: flex; gap: 6px;">
+            <input type="text" id="newListName" placeholder="z. B. Projekt, Einkauf, Ideen..." />
+            <button type="button" id="addListBtn" class="primary small">+</button>
+          </div>
+        </div>
+
+        <details class="gh-box" open>
+          <summary>GitHub-Datei direkt laden</summary>
+          <div class="gh-body">
+            <div class="row-2">
+              <div class="field">
+                <label for="ghOwner">Owner / Benutzer</label>
+                <input type="text" id="ghOwner" placeholder="z. B. juppijo" />
+              </div>
+              <div class="field">
+                <label for="ghRepo">Repository</label>
+                <input type="text" id="ghRepo" placeholder="z. B. Zami_Home" />
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="ghBranch">Branch</label>
+                <input type="text" id="ghBranch" placeholder="main" value="main" />
+              </div>
+              <div class="field">
+                <label for="ghPath">Dateipfad im Repo</label>
+                <input type="text" id="ghPath" placeholder="data/backup-enc.json" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="ghToken">GitHub Token (nur für private Repos)</label>
+              <input type="password" id="ghToken" placeholder="github_pat_... (optional)" />
+            </div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <button type="button" id="loadFromGhBtn" class="primary small">Datei von GitHub laden</button>
+              <button type="button" id="saveGhCfgBtn" class="small">Config merken</button>
+            </div>
+          </div>
+        </details>
+
+        <div class="field">
+          <label for="passwordInput">Passwort (für verschlüsselte JSON-Dateien)</label>
+          <input type="password" id="passwordInput" placeholder="Passwort zum Entschlüsseln/Speichern..." />
+        </div>
+
+        <div id="statusBox" class="status">Bereit. Änderungen werden automatisch lokal gespeichert.</div>
+      </aside>
+
+      <main class="panel">
+        <div class="panel-title">
+          <span id="activeListTitle">Liste</span>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" id="renameListBtn" class="small">Umbenennen</button>
+            <button type="button" id="deleteListBtn" class="small danger">Liste löschen</button>
+          </div>
+        </div>
+
+        <div class="mode-tabs">
+          <button type="button" class="mode-tab active" data-tab="tasks">Aufgaben</button>
+          <button type="button" class="mode-tab" data-tab="notes">Notizen</button>
+          <button type="button" class="mode-tab" data-tab="all">Alles kombiniert</button>
+          <button type="button" class="mode-tab" data-tab="raw">Roh-JSON</button>
+        </div>
+
+        <div class="filter-bar">
+          <input type="text" id="searchInput" placeholder="Suche in Titel, Text &amp; Tags..." />
+          <select id="statusFilter">
+            <option value="all">Alle Status</option>
+            <option value="open">Nur offen</option>
+            <option value="completed">Nur erledigt</option>
+          </select>
+          <select id="prioFilter">
+            <option value="all">Alle Prioritäten</option>
+            <option value="hoch">Hoch</option>
+            <option value="mittel">Mittel</option>
+            <option value="niedrig">Niedrig</option>
+          </select>
+        </div>
+
+        <form id="entryForm" class="composer">
+          <div class="row-2">
+            <div class="field">
+              <label for="entryType">Eintragstyp</label>
+              <select id="entryType">
+                <option value="task">Aufgabe</option>
+                <option value="note">Notiz</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="entryTitle">Titel</label>
+              <input type="text" id="entryTitle" placeholder="Was möchtest du festhalten?" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="entryBody">Details / Notiztext</label>
+            <textarea id="entryBody" placeholder="Zusätzliche Notizen, Links oder Gedanken..."></textarea>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="entryPriority">Priorität</label>
+              <select id="entryPriority">
+                <option value="mittel">Mittel</option>
+                <option value="hoch">Hoch</option>
+                <option value="niedrig">Niedrig</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="entryDue">Fällig am (optional)</label>
+              <input type="date" id="entryDue" />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="entryTags">Tags (kommagetrennt)</label>
+              <input type="text" id="entryTags" placeholder="z. B. wichtig, idee, github" />
+            </div>
+            <div class="field">
+              <label for="entryParent">Übergeordnete Aufgabe (optional)</label>
+              <select id="entryParent">
+                <option value="">— Hauptaufgabe —</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="submit" id="saveEntryBtn" class="primary">Eintrag speichern</button>
+            <button type="button" id="cancelEditBtn" style="display: none;">Bearbeitung abbrechen</button>
+          </div>
+        </form>
+
+        <div id="entriesContainer"></div>
+
+        <div id="rawSection" style="display: none;">
+          <pre id="rawJsonPre" class="raw-box">{}</pre>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "notizbuch_task_app_v1";
+    const GH_CFG_KEY = "notizbuch_gh_cfg_v1";
+    const THEMES = ["cosmic", "midnight", "forest"];
+
+    function uid(prefix = "id") {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function createDefaultBook() {
+      const listId = uid("list");
+      const task1 = uid("item");
+      return {
+        version: 1,
+        updatedAt: new Date().toISOString(),
+        activeListId: listId,
+        lists: [
+          {
+            id: listId,
+            title: "Mein Notizbuch",
+            items: [
+              {
+                id: task1,
+                parentId: null,
+                kind: "task",
+                title: "JSON- oder verschlüsselte Datei aus GitHub laden",
+                body: "Trage links Owner, Repo und Dateipfad ein und klicke auf 'Datei von GitHub laden'. Bei verschlüsselten Dateien zuerst das Passwort eingeben.",
+                completed: false,
+                priority: "mittel",
+                due: "",
+                tags: ["github", "json"],
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+              },
+              {
+                id: uid("item"),
+                parentId: task1,
+                kind: "task",
+                title: "Unteraufgabe anlegen oder abhaken",
+                body: "Jede Aufgabe kann als übergeordnete Aufgabe für Unteraufgaben gewählt werden.",
+                completed: false,
+                priority: "niedrig",
+                due: "",
+                tags: ["hilfe"],
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+              },
+              {
+                id: uid("item"),
+                parentId: null,
+                kind: "note",
+                title: "Ideen & Gedanken",
+                body: "Hier lassen sich Notizen, Konzepte und Links übersichtlich sammeln und durchsuchen.",
+                completed: false,
+                priority: "mittel",
+                due: "",
+                tags: ["notiz", "ideen"],
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+              }
+            ]
+          }
+        ]
+      };
+    }
+
+    let book = loadFromLocalStorage() || createDefaultBook();
+    let activeTab = "tasks";
+    let editingItemId = null;
+
+    // --- DOM-Referenzen ---
+    const jsonFileInput = document.getElementById("jsonFileInput");
+    const quickGhLoadBtn = document.getElementById("quickGhLoadBtn");
+    const loadFromGhBtn = document.getElementById("loadFromGhBtn");
+    const saveGhCfgBtn = document.getElementById("saveGhCfgBtn");
+    const ghOwner = document.getElementById("ghOwner");
+    const ghRepo = document.getElementById("ghRepo");
+    const ghBranch = document.getElementById("ghBranch");
+    const ghPath = document.getElementById("ghPath");
+    const ghToken = document.getElementById("ghToken");
+
+    const exportJsonBtn = document.getElementById("exportJsonBtn");
+    const exportEncBtn = document.getElementById("exportEncBtn");
+    const themeBtn = document.getElementById("themeBtn");
+    const fullscreenBtn = document.getElementById("fullscreenBtn");
+    const resetDemoBtn = document.getElementById("resetDemoBtn");
+
+    const listCountBadge = document.getElementById("listCountBadge");
+    const statOpen = document.getElementById("statOpen");
+    const statDone = document.getElementById("statDone");
+    const statNotes = document.getElementById("statNotes");
+    const listsSidebar = document.getElementById("listsSidebar");
+    const newListName = document.getElementById("newListName");
+    const addListBtn = document.getElementById("addListBtn");
+    const passwordInput = document.getElementById("passwordInput");
+    const statusBox = document.getElementById("statusBox");
+
+    const activeListTitle = document.getElementById("activeListTitle");
+    const renameListBtn = document.getElementById("renameListBtn");
+    const deleteListBtn = document.getElementById("deleteListBtn");
+
+    const searchInput = document.getElementById("searchInput");
+    const statusFilter = document.getElementById("statusFilter");
+    const prioFilter = document.getElementById("prioFilter");
+
+    const entryForm = document.getElementById("entryForm");
+    const entryType = document.getElementById("entryType");
+    const entryTitle = document.getElementById("entryTitle");
+    const entryBody = document.getElementById("entryBody");
+    const entryPriority = document.getElementById("entryPriority");
+    const entryDue = document.getElementById("entryDue");
+    const entryTags = document.getElementById("entryTags");
+    const entryParent = document.getElementById("entryParent");
+    const saveEntryBtn = document.getElementById("saveEntryBtn");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+
+    const entriesContainer = document.getElementById("entriesContainer");
+    const rawSection = document.getElementById("rawSection");
+    const rawJsonPre = document.getElementById("rawJsonPre");
+
+    function setStatus(msg, type = "") {
+      statusBox.textContent = msg;
+      statusBox.className = "status" + (type ? " " + type : "");
+    }
+
+    function saveToLocalStorage() {
+      book.updatedAt = new Date().toISOString();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(book));
+      } catch (_) {
+        setStatus("Lokaler Speicher voll oder blockiert – bitte JSON exportieren.", "warn");
+      }
+    }
+
+    function loadFromLocalStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.lists) && parsed.lists.length) {
+          return parsed;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function saveGhConfig() {
+      const cfg = {
+        owner: ghOwner.value.trim(),
+        repo: ghRepo.value.trim(),
+        branch: ghBranch.value.trim() || "main",
+        path: ghPath.value.trim(),
+        token: ghToken.value
+      };
+      try {
+        localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg));
+      } catch (_) {}
+    }
+
+    function loadGhConfig() {
+      try {
+        const raw = localStorage.getItem(GH_CFG_KEY);
+        if (!raw) return;
+        const cfg = JSON.parse(raw);
+        if (cfg.owner) ghOwner.value = cfg.owner;
+        if (cfg.repo) ghRepo.value = cfg.repo;
+        if (cfg.branch) ghBranch.value = cfg.branch;
+        if (cfg.path) ghPath.value = cfg.path;
+        if (cfg.token) ghToken.value = cfg.token;
+      } catch (_) {}
+    }
+
+    function getActiveList() {
+      if (!Array.isArray(book.lists) || !book.lists.length) {
+        book = createDefaultBook();
+      }
+      let list = book.lists.find((l) => l.id === book.activeListId);
+      if (!list) {
+        list = book.lists[0];
+        book.activeListId = list.id;
+      }
+      if (!Array.isArray(list.items)) list.items = [];
+      return list;
+    }
+
+    // --- Krypto (AES-GCM + PBKDF2) ---
+    async function deriveKey(password, saltBytes, usage) {
+      const enc = new TextEncoder();
+      const keyMaterial = await crypto.subtle.importKey(
+        "raw",
+        enc.encode(password),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+      );
+      return crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: saltBytes, iterations: 150000, hash: "SHA-256" },
+        keyMaterial,
+        { name: "AES-GCM", length: 256 },
+        false,
+        [usage]
+      );
+    }
+
+    function bytesToBase64(bytes) {
+      let s = "";
+      for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+      return btoa(s);
+    }
+
+    function base64ToBytes(b64) {
+      const clean = String(b64).replace(/\s+/g, "");
+      const bin = atob(clean);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    async function encryptPayload(obj, password) {
+      if (!password) throw new Error("Bitte zuerst ein Passwort eingeben.");
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveKey(password, salt, "encrypt");
+      const cipher = await crypto.subtle.encrypt(
+        { name: "AES-GCM", iv },
+        key,
+        new TextEncoder().encode(JSON.stringify(obj))
+      );
+      return {
+        encrypted: true,
+        kdf: "PBKDF2-SHA256",
+        iterations: 150000,
+        salt: bytesToBase64(salt),
+        iv: bytesToBase64(iv),
+        ciphertext: bytesToBase64(new Uint8Array(cipher))
+      };
+    }
+
+    async function decryptPayload(container, password) {
+      if (!password) throw new Error("Datei ist verschlüsselt – bitte Passwort eingeben.");
+      const salt = base64ToBytes(container.salt);
+      const iv = base64ToBytes(container.iv);
+      const cipher = base64ToBytes(container.ciphertext);
+      const key = await deriveKey(password, salt, "decrypt");
+      const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, cipher);
+      return JSON.parse(new TextDecoder().decode(plain));
+    }
+
+    // --- Import-Normalisierung ---
+    function normalizeImportedJson(data) {
+      if (data && data.kind === "tasks#taskLists" && Array.isArray(data.items)) {
+        const lists = data.items.map((tl, idx) => ({
+          id: tl.id || uid(`gtl_${idx}`),
+          title: tl.title || `Liste ${idx + 1}`,
+          items: Array.isArray(tl.items)
+            ? tl.items.map((it, tIdx) => ({
+                id: it.id || uid(`gti_${idx}_${tIdx}`),
+                parentId: it.parent || null,
+                kind: "task",
+                title: it.title || "(Ohne Titel)",
+                body: it.notes || "",
+                completed: it.status === "completed",
+                priority: "mittel",
+                due: it.due ? String(it.due).slice(0, 10) : "",
+                tags: ["google-tasks"],
+                createdAt: it.created || new Date().toISOString(),
+                updatedAt: it.updated || new Date().toISOString()
+              }))
+            : []
+        }));
+        return { version: 1, updatedAt: new Date().toISOString(), activeListId: lists[0]?.id || null, lists };
+      }
+
+      if (data && Array.isArray(data.lists)) {
+        const lists = data.lists.map((l, idx) => ({
+          id: l.id || uid(`list_${idx}`),
+          title: l.title || `Liste ${idx + 1}`,
+          items: Array.isArray(l.items)
+            ? l.items.map((it) => ({
+                id: it.id || uid("item"),
+                parentId: it.parentId || null,
+                kind: it.kind === "note" ? "note" : "task",
+                title: it.title || "(Ohne Titel)",
+                body: it.body || it.notes || "",
+                completed: Boolean(it.completed),
+                priority: ["hoch", "mittel", "niedrig"].includes(it.priority) ? it.priority : "mittel",
+                due: it.due || "",
+                tags: Array.isArray(it.tags) ? it.tags : [],
+                createdAt: it.createdAt || new Date().toISOString(),
+                updatedAt: it.updatedAt || new Date().toISOString()
+              }))
+            : []
+        }));
+        return { version: 1, updatedAt: new Date().toISOString(), activeListId: data.activeListId || lists[0]?.id || null, lists };
+      }
+
+      return {
+        version: 1,
+        updatedAt: new Date().toISOString(),
+        activeListId: null,
+        lists: [
+          {
+            id: uid("import"),
+            title: "JSON-Import",
+            items: [
+              {
+                id: uid("item"),
+                parentId: null,
+                kind: "note",
+                title: "Importiertes JSON-Dokument",
+                body: JSON.stringify(data, null, 2),
+                completed: false,
+                priority: "mittel",
+                due: "",
+                tags: ["json-import"],
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+              }
+            ]
+          }
+        ]
+      };
+    }
+
+    async function ingestJsonText(rawText, sourceLabel) {
+      let parsed;
+      try {
+        parsed = JSON.parse(rawText);
+      } catch (_) {
+        throw new Error("Inhalt ist kein gültiges JSON.");
+      }
+
+      let payload = parsed;
+      let wasEncrypted = false;
+      if (parsed && parsed.encrypted === true && parsed.ciphertext) {
+        payload = await decryptPayload(parsed, passwordInput.value);
+        wasEncrypted = true;
+      }
+
+      const nextBook = normalizeImportedJson(payload);
+      if (!nextBook.lists.length) {
+        nextBook.lists = createDefaultBook().lists;
+      }
+      nextBook.activeListId = nextBook.activeListId || nextBook.lists[0].id;
+
+      book = nextBook;
+      editingItemId = null;
+      resetForm();
+      saveToLocalStorage();
+      render();
+
+      setStatus(
+        `Geladen (${sourceLabel}): ${book.lists.length} Listen${wasEncrypted ? ", entschlüsselt" : ", unverschlüsselt"}.`,
+        "ok"
+      );
+    }
+
+    async function loadFileFromGitHub() {
+      const owner = ghOwner.value.trim();
+      const repo = ghRepo.value.trim();
+      const branch = ghBranch.value.trim() || "main";
+      const cleanPath = ghPath.value.trim().replace(/^\/+/, "");
+      const token = ghToken.value.trim();
+
+      if (!owner || !repo || !cleanPath) {
+        throw new Error("Bitte Owner, Repository und Dateipfad für GitHub angeben.");
+      }
+
+      saveGhConfig();
+      setStatus("Lade Datei von GitHub...", "");
+
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${cleanPath.split("/").map(encodeURIComponent).join("/")}?ref=${encodeURIComponent(branch)}`;
+      const headers = { Accept: "application/vnd.github+json" };
+      if (token) headers.Authorization = `Bearer ${token}`;
+
+      const res = await fetch(apiUrl, { headers });
+      if (!res.ok) {
+        if (res.status === 404) {
+          throw new Error("Datei, Repository oder Branch auf GitHub nicht gefunden (404). Bei privaten Repos Token prüfen.");
+        }
+        if (res.status === 401 || res.status === 403) {
+          throw new Error(`GitHub-Zugriff verweigert (${res.status}). Token oder Rate-Limit prüfen.`);
+        }
+        throw new Error(`GitHub-Fehler (${res.status}).`);
+      }
+
+      const meta = await res.json();
+      let fileText = "";
+
+      if (meta && meta.content) {
+        const bytes = base64ToBytes(meta.content);
+        fileText = new TextDecoder().decode(bytes);
+      } else if (meta && meta.download_url) {
+        const rawRes = await fetch(meta.download_url);
+        fileText = await rawRes.text();
+      } else {
+        throw new Error("GitHub-Antwort enthielt keinen Dateiinhalt.");
+      }
+
+      await ingestJsonText(fileText, `GitHub: ${owner}/${repo}/${cleanPath}`);
+    }
+
+    // --- Rendering ---
+    function renderStats() {
+      let openCount = 0;
+      let doneCount = 0;
+      let noteCount = 0;
+
+      for (const l of book.lists) {
+        for (const it of l.items || []) {
+          if (it.kind === "note") noteCount++;
+          else if (it.completed) doneCount++;
+          else openCount++;
+        }
+      }
+
+      listCountBadge.textContent = String(book.lists.length);
+      statOpen.textContent = String(openCount);
+      statDone.textContent = String(doneCount);
+      statNotes.textContent = String(noteCount);
+    }
+
+    function renderSidebar() {
+      listsSidebar.innerHTML = book.lists
+        .map((list) => {
+          const active = list.id === book.activeListId ? "list-row active" : "list-row";
+          const count = (list.items || []).length;
+          return `
+            <div class="${active}" data-list-id="${escapeAttr(list.id)}">
+              <span class="list-row-name">${escapeHtml(list.title)}</span>
+              <span class="badge">${count}</span>
+            </div>
+          `;
+        })
+        .join("");
+
+      listsSidebar.querySelectorAll(".list-row").forEach((row) => {
+        row.addEventListener("click", () => {
+          book.activeListId = row.dataset.listId;
+          editingItemId = null;
+          resetForm();
+          saveToLocalStorage();
+          render();
+        });
+      });
+    }
+
+    function renderParentSelect(list) {
+      const currentVal = entryParent.value;
+      const candidates = (list.items || []).filter(
+        (it) => it.kind === "task" && it.id !== editingItemId
+      );
+      entryParent.innerHTML =
+        '<option value="">— Hauptaufgabe —</option>' +
+        candidates
+          .map((t) => `<option value="${escapeAttr(t.id)}">${escapeHtml(t.title)}</option>`)
+          .join("");
+      if (candidates.some((c) => c.id === currentVal)) {
+        entryParent.value = currentVal;
+      }
+    }
+
+    function matchesFilters(item) {
+      const q = searchInput.value.trim().toLowerCase();
+      const st = statusFilter.value;
+      const pr = prioFilter.value;
+
+      if (activeTab === "tasks" && item.kind !== "task") return false;
+      if (activeTab === "notes" && item.kind !== "note") return false;
+      if (st === "open" && item.completed) return false;
+      if (st === "completed" && !item.completed) return false;
+      if (pr !== "all" && item.priority !== pr) return false;
+
+      if (q) {
+        const hay = [item.title || "", item.body || "", ...(Array.isArray(item.tags) ? item.tags : [])]
+          .join(" ")
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function renderEntries() {
+      const list = getActiveList();
+      activeListTitle.textContent = list.title;
+      renderParentSelect(list);
+
+      if (activeTab === "raw") {
+        entriesContainer.style.display = "none";
+        rawSection.style.display = "block";
+        rawJsonPre.textContent = JSON.stringify(book, null, 2);
+        return;
+      }
+
+      entriesContainer.style.display = "block";
+      rawSection.style.display = "none";
+
+      const filtered = (list.items || []).filter(matchesFilters);
+      if (!filtered.length) {
+        entriesContainer.innerHTML =
+          '<div class="empty">Keine Einträge in dieser Ansicht / mit dem aktuellen Filter.</div>';
+        return;
+      }
+
+      const filteredIds = new Set(filtered.map((i) => i.id));
+      const ordered = [];
+      const added = new Set();
+
+      for (const it of filtered) {
+        if (added.has(it.id)) continue;
+        if (it.parentId && filteredIds.has(it.parentId)) continue;
+        ordered.push(it);
+        added.add(it.id);
+
+        for (const child of filtered) {
+          if (child.parentId === it.id && !added.has(child.id)) {
+            ordered.push(child);
+            added.add(child.id);
+          }
+        }
+      }
+
+      for (const it of filtered) {
+        if (!added.has(it.id)) {
+          ordered.push(it);
+          added.add(it.id);
+        }
+      }
+
+      entriesContainer.innerHTML = ordered
+        .map((item) => {
+          const isTask = item.kind === "task";
+          const classes = [
+            "item-card",
+            item.completed ? "completed" : "",
+            item.parentId ? "subtask" : ""
+          ]
+            .filter(Boolean)
+            .join(" ");
+
+          const tagsHtml = (item.tags || [])
+            .map((tag) => `<span class="pill">#${escapeHtml(tag)}</span>`)
+            .join("");
+
+          return `
+            <div class="${classes}" data-id="${escapeAttr(item.id)}">
+              <div class="item-top">
+                <div class="item-main">
+                  ${
+                    isTask
+                      ? `<input type="checkbox" class="toggle-done" ${item.completed ? "checked" : ""} />`
+                      : `<span class="badge">Notiz</span>`
+                  }
+                  <div>
+                    <div class="item-title">${escapeHtml(item.title)}</div>
+                    ${item.body ? `<div class="item-body">${escapeHtml(item.body)}</div>` : ""}
+                  </div>
+                </div>
+                <div class="item-actions">
+                  <button type="button" class="small edit-item">Bearbeiten</button>
+                  <button type="button" class="small danger del-item">Löschen</button>
+                </div>
+              </div>
+              <div class="item-meta">
+                <span class="pill prio-${escapeAttr(item.priority || "mittel")}">Prio: ${escapeHtml(item.priority || "mittel")}</span>
+                ${item.due ? `<span class="pill">Fällig: ${escapeHtml(item.due)}</span>` : ""}
+                ${item.parentId ? `<span class="pill">Unteraufgabe</span>` : ""}
+                ${tagsHtml}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      entriesContainer.querySelectorAll(".toggle-done").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          const card = cb.closest(".item-card");
+          const item = list.items.find((i) => i.id === card.dataset.id);
+          if (item) {
+            item.completed = cb.checked;
+            item.updatedAt = new Date().toISOString();
+            saveToLocalStorage();
+            render();
+          }
+        });
+      });
+
+      entriesContainer.querySelectorAll(".edit-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest(".item-card");
+          const item = list.items.find((i) => i.id === card.dataset.id);
+          if (item) startEditing(item);
+        });
+      });
+
+      entriesContainer.querySelectorAll(".del-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest(".item-card");
+          const id = card.dataset.id;
+          list.items = list.items.filter((i) => i.id !== id && i.parentId !== id);
+          if (editingItemId === id) {
+            editingItemId = null;
+            resetForm();
+          }
+          saveToLocalStorage();
+          render();
+        });
+      });
+    }
+
+    function render() {
+      getActiveList();
+      renderStats();
+      renderSidebar();
+      renderEntries();
+    }
+
+    function resetForm() {
+      entryForm.reset();
+      entryType.value = activeTab === "notes" ? "note" : "task";
+      entryPriority.value = "mittel";
+      saveEntryBtn.textContent = "Eintrag speichern";
+      cancelEditBtn.style.display = "none";
+      editingItemId = null;
+    }
+
+    function startEditing(item) {
+      editingItemId = item.id;
+      entryType.value = item.kind || "task";
+      entryTitle.value = item.title || "";
+      entryBody.value = item.body || "";
+      entryPriority.value = item.priority || "mittel";
+      entryDue.value = item.due || "";
+      entryTags.value = Array.isArray(item.tags) ? item.tags.join(", ") : "";
+      renderParentSelect(getActiveList());
+      entryParent.value = item.parentId || "";
+      saveEntryBtn.textContent = "Änderungen speichern";
+      cancelEditBtn.style.display = "inline-flex";
+      entryTitle.focus();
+    }
+
+    // --- Events ---
+    entryForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = entryTitle.value.trim();
+      if (!title) return;
+
+      const list = getActiveList();
+      const tags = entryTags.value
+        .split(",")
+        .map((t) => t.trim())
+        .filter(Boolean);
+
+      if (editingItemId) {
+        const existing = list.items.find((i) => i.id === editingItemId);
+        if (existing) {
+          existing.kind = entryType.value;
+          existing.title = title;
+          existing.body = entryBody.value;
+          existing.priority = entryPriority.value;
+          existing.due = entryDue.value;
+          existing.tags = tags;
+          existing.parentId = entryType.value === "task" && entryParent.value ? entryParent.value : null;
+          existing.updatedAt = new Date().toISOString();
+        }
+        setStatus("Eintrag aktualisiert.", "ok");
+      } else {
+        list.items.unshift({
+          id: uid("item"),
+          parentId: entryType.value === "task" && entryParent.value ? entryParent.value : null,
+          kind: entryType.value,
+          title,
+          body: entryBody.value,
+          completed: false,
+          priority: entryPriority.value,
+          due: entryDue.value,
+          tags,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        });
+        setStatus("Neuer Eintrag hinzugefügt.", "ok");
+      }
+
+      saveToLocalStorage();
+      resetForm();
+      render();
+    });
+
+    cancelEditBtn.addEventListener("click", resetForm);
+
+    addListBtn.addEventListener("click", () => {
+      const name = newListName.value.trim();
+      if (!name) return;
+      const newList = { id: uid("list"), title: name, items: [] };
+      book.lists.push(newList);
+      book.activeListId = newList.id;
+      newListName.value = "";
+      saveToLocalStorage();
+      render();
+      setStatus(`Liste "${name}" angelegt.`, "ok");
+    });
+
+    newListName.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addListBtn.click();
+      }
+    });
+
+    renameListBtn.addEventListener("click", () => {
+      const list = getActiveList();
+      const nextName = prompt("Neuer Name für die Liste:", list.title);
+      if (nextName && nextName.trim()) {
+        list.title = nextName.trim();
+        saveToLocalStorage();
+        render();
+        setStatus("Liste umbenannt.", "ok");
+      }
+    });
+
+    deleteListBtn.addEventListener("click", () => {
+      if (book.lists.length <= 1) {
+        setStatus("Mindestens eine Liste muss erhalten bleiben.", "warn");
+        return;
+      }
+      const list = getActiveList();
+      if (!confirm(`Liste "${list.title}" wirklich löschen?`)) return;
+      book.lists = book.lists.filter((l) => l.id !== list.id);
+      book.activeListId = book.lists[0].id;
+      saveToLocalStorage();
+      render();
+      setStatus("Liste gelöscht.", "ok");
+    });
+
+    document.querySelectorAll(".mode-tab").forEach((tabBtn) => {
+      tabBtn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-tab").forEach((b) => b.classList.remove("active"));
+        tabBtn.classList.add("active");
+        activeTab = tabBtn.dataset.tab;
+        if (!editingItemId && (activeTab === "tasks" || activeTab === "notes")) {
+          entryType.value = activeTab === "notes" ? "note" : "task";
+        }
+        renderEntries();
+      });
+    });
+
+    searchInput.addEventListener("input", renderEntries);
+    statusFilter.addEventListener("change", renderEntries);
+    prioFilter.addEventListener("change", renderEntries);
+
+    jsonFileInput.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        await ingestJsonText(await file.text(), `Datei: ${file.name}`);
+      } catch (err) {
+        setStatus(err.message || "Fehler beim Laden.", "err");
+      } finally {
+        jsonFileInput.value = "";
+      }
+    });
+
+    async function triggerGhLoad() {
+      try {
+        await loadFileFromGitHub();
+      } catch (err) {
+        setStatus(err.message || "GitHub-Ladevorgang fehlgeschlagen.", "err");
+      }
+    }
+
+    quickGhLoadBtn.addEventListener("click", triggerGhLoad);
+    loadFromGhBtn.addEventListener("click", triggerGhLoad);
+
+    saveGhCfgBtn.addEventListener("click", () => {
+      saveGhConfig();
+      setStatus("GitHub-Konfiguration gespeichert.", "ok");
+    });
+
+    function downloadJson(obj, filename) {
+      const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    exportJsonBtn.addEventListener("click", () => {
+      downloadJson(book, "notizbuch-export.json");
+      setStatus("Unverschlüsseltes JSON exportiert.", "ok");
+    });
+
+    exportEncBtn.addEventListener("click", async () => {
+      try {
+        const enc = await encryptPayload(book, passwordInput.value);
+        downloadJson(enc, "notizbuch-verschluesselt.json");
+        setStatus("Verschlüsseltes JSON exportiert.", "ok");
+      } catch (err) {
+        setStatus(err.message || "Verschlüsselung fehlgeschlagen.", "warn");
+      }
+    });
+
+    resetDemoBtn.addEventListener("click", () => {
+      if (!confirm("Lokalen Speicher zurücksetzen und Beispielbuch neu laden?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      book = createDefaultBook();
+      editingItemId = null;
+      resetForm();
+      render();
+      setStatus("Zurückgesetzt.", "ok");
+    });
+
+    themeBtn.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      const next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
+      document.documentElement.setAttribute("data-theme", next);
+    });
+
+    fullscreenBtn.addEventListener("click", async () => {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen?.();
+      } else {
+        await document.exitFullscreen?.();
+      }
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replaceAll("'", "&#39;");
+    }
+
+    loadGhConfig();
+    resetForm();
+    render();
+  </script>
+</body>
+</html>
