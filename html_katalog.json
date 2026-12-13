@@ -1,9 +1,9 @@
 {
   "meta": {
     "quelle": "links_cl2.json (https://github.com/juppijo)",
-    "aktualisiert_am": "2026-12-12",
+    "aktualisiert_am": "2026-12-13",
     "gesamtanzahl_bereiche": 18,
-    "gesamtanzahl_html_dateien": 657,
+    "gesamtanzahl_html_dateien": 659,
     "sortierung": "Bereich -> Unterbereich -> Alphabetisch (Dateiname)",
     "gesamtanzahl_favoriten": 9,
     "bereichsfarben": {
@@ -3842,6 +3842,18 @@
               "pfad": "meine-notizen-wiki.html",
               "url": "https://juppijo.github.io/Zami_Home/meine-notizen-wiki.html",
               "verwendung": "Online Notizen"
+            },
+            {
+              "dateiname": "Notizbuch_Sicher.html",
+              "pfad": "Notizbuch_Sicher.html",
+              "url": "https://juppijo.github.io/Zami_Home/Notizbuch_Sicher.html",
+              "verwendung": "Notizbuch Sicher"
+            },
+            {
+              "dateiname": "Notizbuch_Sicher_GH.html",
+              "pfad": "Notizbuch_Sicher_GH.html",
+              "url": "https://juppijo.github.io/Zami_Home/Notizbuch_Sicher_GH.html",
+              "verwendung": "Notizbuch Sicher GH"
             },
             {
               "dateiname": "notizwerk.html",

@@ -13572,6 +13572,16 @@
         "comment": "Lebensmittel-Lexikon (Ernährung)"
       },
       {
+        "label": "Notizbuch_Sicher.html",
+        "url": "https://juppijo.github.io/Zami_Home/Notizbuch_Sicher.html",
+        "icon": "✨"
+      },
+      {
+        "label": "Notizbuch_Sicher_GH.html",
+        "url": "https://juppijo.github.io/Zami_Home/Notizbuch_Sicher_GH.html",
+        "icon": "✨"
+      },
+      {
         "label": "Py.txt",
         "url": "https://juppijo.github.io/Zami_Home/Py.txt",
         "icon": "✨"
@@ -13980,6 +13990,11 @@
         "tags": [
           "Notizen"
         ]
+      },
+      {
+        "label": "notizbuch-verschluesselt.json",
+        "url": "https://juppijo.github.io/Zami_Home/notizbuch-verschluesselt.json",
+        "icon": "✨"
       },
       {
         "label": "notizwerk-sicherung.json",
