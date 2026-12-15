@@ -11619,6 +11619,16 @@
         "comment": "Buch „Gate Gate“"
       },
       {
+        "label": "Geschichten/Das kleine Licht im Seerosengarten – ein Bilderbuch für Kyra.html",
+        "url": "https://juppijo.github.io/Zami_Buecher/Geschichten/Das%20kleine%20Licht%20im%20Seerosengarten%20%E2%80%93%20ein%20Bilderbuch%20f%C3%BCr%20Kyra.html",
+        "icon": "✨"
+      },
+      {
+        "label": "Geschichten/Das kleine Licht im Seerosengarten – ein Bilderbuch für Kyra.md",
+        "url": "https://juppijo.github.io/Zami_Buecher/Geschichten/Das%20kleine%20Licht%20im%20Seerosengarten%20%E2%80%93%20ein%20Bilderbuch%20f%C3%BCr%20Kyra.md",
+        "icon": "✨"
+      },
+      {
         "label": "Glaube/Firmung_Begleitheft_Texte.html",
         "url": "https://juppijo.github.io/Zami_Buecher/Glaube/Firmung_Begleitheft_Texte.html",
         "icon": "✨"
@@ -12905,6 +12915,11 @@
         "comment": "Buchbinder – Kapitel zu einem Buch zusammenfügen (KI-Variante)"
       },
       {
+        "label": "docx_to_epub.py",
+        "url": "https://juppijo.github.io/Zami_Buecher/docx_to_epub.py",
+        "icon": "✨"
+      },
+      {
         "label": "docx_to_html.py",
         "url": "https://juppijo.github.io/Zami_Buecher/docx_to_html.py",
         "icon": "✨",
@@ -13052,6 +13067,11 @@
           "Buch"
         ],
         "comment": "Konverter für Buch-Dateien (KI-Variante)"
+      },
+      {
+        "label": "pdf_to_docx_converter.py",
+        "url": "https://juppijo.github.io/Zami_Buecher/pdf_to_docx_converter.py",
+        "icon": "✨"
       }
     ]
   },
@@ -14074,6 +14094,26 @@
           "Kommunikation"
         ],
         "comment": "3A-Programm (Kommunikation/Coaching)"
+      },
+      {
+        "label": "5 Elemente Gewürz.html",
+        "url": "https://juppijo.github.io/zaminia/5%20Elemente%20Gew%C3%BCrz.html",
+        "icon": "✨"
+      },
+      {
+        "label": "5 Elemente – Gewürz - Org.html",
+        "url": "https://juppijo.github.io/zaminia/5%20Elemente%20%E2%80%93%20Gew%C3%BCrz%20-%20Org.html",
+        "icon": "✨"
+      },
+      {
+        "label": "5-elemente-gewuerz-421g.json",
+        "url": "https://juppijo.github.io/zaminia/5-elemente-gewuerz-421g.json",
+        "icon": "✨"
+      },
+      {
+        "label": "5_elemente_gewürz_rechner.html",
+        "url": "https://juppijo.github.io/zaminia/5_elemente_gew%C3%BCrz_rechner.html",
+        "icon": "✨"
       },
       {
         "label": "Akupressur-Atlas.html",

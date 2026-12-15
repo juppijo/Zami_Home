@@ -1,9 +1,9 @@
 {
   "meta": {
     "quelle": "links_cl2.json (https://github.com/juppijo)",
-    "aktualisiert_am": "2026-12-13",
+    "aktualisiert_am": "2026-12-15",
     "gesamtanzahl_bereiche": 18,
-    "gesamtanzahl_html_dateien": 659,
+    "gesamtanzahl_html_dateien": 663,
     "sortierung": "Bereich -> Unterbereich -> Alphabetisch (Dateiname)",
     "gesamtanzahl_favoriten": 9,
     "bereichsfarben": {
@@ -3579,6 +3579,17 @@
           ]
         },
         {
+          "unterbereich": "Geschichten",
+          "dateien": [
+            {
+              "dateiname": "Das kleine Licht im Seerosengarten – ein Bilderbuch für Kyra.html",
+              "pfad": "Geschichten/Das kleine Licht im Seerosengarten – ein Bilderbuch für Kyra.html",
+              "url": "https://juppijo.github.io/Zami_Buecher/Geschichten/Das%20kleine%20Licht%20im%20Seerosengarten%20%E2%80%93%20ein%20Bilderbuch%20f%C3%BCr%20Kyra.html",
+              "verwendung": "Das kleine Licht im Seerosengarten – ein Bilderbuch für Kyra"
+            }
+          ]
+        },
+        {
           "unterbereich": "Glaube",
           "dateien": [
             {
@@ -4014,6 +4025,24 @@
               "pfad": "3A.html",
               "url": "https://juppijo.github.io/zaminia/3A.html",
               "verwendung": "3A-Programm (Kommunikation/Coaching)"
+            },
+            {
+              "dateiname": "5 Elemente Gewürz.html",
+              "pfad": "5 Elemente Gewürz.html",
+              "url": "https://juppijo.github.io/zaminia/5%20Elemente%20Gew%C3%BCrz.html",
+              "verwendung": "5 Elemente Gewürz"
+            },
+            {
+              "dateiname": "5 Elemente – Gewürz - Org.html",
+              "pfad": "5 Elemente – Gewürz - Org.html",
+              "url": "https://juppijo.github.io/zaminia/5%20Elemente%20%E2%80%93%20Gew%C3%BCrz%20-%20Org.html",
+              "verwendung": "5 Elemente – Gewürz - Org"
+            },
+            {
+              "dateiname": "5_elemente_gewürz_rechner.html",
+              "pfad": "5_elemente_gewürz_rechner.html",
+              "url": "https://juppijo.github.io/zaminia/5_elemente_gew%C3%BCrz_rechner.html",
+              "verwendung": "5 Elemente Gewürz Rechner"
             },
             {
               "dateiname": "Akupressur-Atlas.html",
