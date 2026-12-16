@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="de" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR-Studio Pro – Moderner QR-Code Generator für URLs</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- QR-Code-Generator Bibliothek (qrcode-generator für exakte Matrix-Kontrolle, SVG & High-Res Canvas) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+
+    <style>
+        /* Benutzerdefinierte Scrollbar & Feinschliff */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(156, 163, 175, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(156, 163, 175, 0.7);
+        }
+
+        /* Schachbrettmuster für transparente/helle Vorschau-Kontraste */
+        .bg-checkerboard {
+            background-image: 
+                linear-gradient(45deg, rgba(156, 163, 175, 0.1) 25%, transparent 25%), 
+                linear-gradient(-45deg, rgba(156, 163, 175, 0.1) 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, rgba(156, 163, 175, 0.1) 75%), 
+                linear-gradient(-45deg, transparent 75%, rgba(156, 163, 175, 0.1) 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+        }
+
+        /* Verstecke Standard-Color-Input Rahmen */
+        input[type="color"] {
+            -webkit-appearance: none;
+            border: none;
+            padding: 0;
+        }
+        input[type="color"]::-webkit-color-swatch-wrapper {
+            padding: 0;
+        }
+        input[type="color"]::-webkit-color-swatch {
+            border: none;
+            border-radius: 0.5rem;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- Toast Benachrichtigungs-Container -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-white/80 dark:bg-slate-900/80 border-b border-slate-200/80 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+                    <!-- QR Icon SVG -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h6v6H3V3zm12 0h6v6h-6V3zM3 15h6v6H3v-6zm12 0h2v2h-2v-2zm4 0h2v2h-2v-2zm-4 4h2v2h-2v-2zm4 0h2v2h-2v-2zm-2-2h2v2h-2v-2z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg sm:text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-300">
+                        QR-Studio Pro
+                    </h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">Hochauflösende QR-Codes für Webadressen</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="resetBtn" type="button" title="Auf Standardwerte zurücksetzen"
+                    class="px-3 py-2 text-xs sm:text-sm font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                    <span class="hidden sm:inline">Zurücksetzen</span>
+                </button>
+
+                <!-- Dark/Light Mode Toggle -->
+                <button id="themeToggle" type="button" aria-label="Farbschema wechseln"
+                    class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <!-- Sonne (im Dark Mode sichtbar) -->
+                    <svg id="sunIcon" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                    <!-- Mond (im Light Mode sichtbar) -->
+                    <svg id="moonIcon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hauptbereich -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            
+            <!-- LINKE SPALTE: Konfiguration & Einstellungen (7 Spalten) -->
+            <div class="lg:col-span-7 space-y-6">
+                
+                <!-- 1. URL Eingabe Karte -->
+                <section class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 dark:border-slate-800">
+                    <div class="flex items-center justify-between mb-3">
+                        <label for="urlInput" class="block text-sm font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xs font-bold">1</span>
+                            Internetadresse (URL) eingeben
+                        </label>
+                        <button id="pasteUrlBtn" type="button" class="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                            </svg>
+                            Einfügen
+                        </button>
+                    </div>
+
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+                            </svg>
+                        </div>
+                        <input type="text" id="urlInput" value="https://www.beispiel.de" placeholder="z.B. www.deine-webseite.de"
+                            class="w-full pl-11 pr-10 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all text-sm sm:text-base font-medium">
+                        <button id="clearUrlBtn" type="button" title="Eingabe löschen"
+                            class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Validierungs- & Formatierungs-Status -->
+                    <div id="urlStatus" class="mt-2.5 flex items-center justify-between text-xs">
+                        <span id="urlStatusText" class="text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 font-medium">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span>Gültige URL: <strong id="resolvedUrlPreview">https://www.beispiel.de</strong></span>
+                        </span>
+                    </div>
+                </section>
+
+                <!-- 2. Farben & Stil Karte -->
+                <section class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-5">
+                    <h2 class="text-sm font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xs font-bold">2</span>
+                        Farben & Erscheinungsbild
+                    </h2>
+
+                    <!-- Schnelle Farb-Presets -->
+                    <div>
+                        <span class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-2">Schnellauswahl (Farb-Presets)</span>
+                        <div class="flex flex-wrap gap-2" id="colorPresets">
+                            <button type="button" data-fg="#0f172a" data-bg="#ffffff" class="preset-btn group flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition-all text-xs font-medium">
+                                <span class="w-4 h-4 rounded-full border border-slate-300" style="background: linear-gradient(135deg, #0f172a 50%, #ffffff 50%);"></span>
+                                Klassisch
+                            </button>
+                            <button type="button" data-fg="#4f46e5" data-bg="#eef2ff" class="preset-btn group flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition-all text-xs font-medium">
+                                <span class="w-4 h-4 rounded-full border border-slate-300" style="background: linear-gradient(135deg, #4f46e5 50%, #eef2ff 50%);"></span>
+                                Indigo
+                            </button>
+                            <button type="button" data-fg="#059669" data-bg="#ecfdf5" class="preset-btn group flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition-all text-xs font-medium">
+                                <span class="w-4 h-4 rounded-full border border-slate-300" style="background: linear-gradient(135deg, #059669 50%, #ecfdf5 50%);"></span>
+                                Smaragd
+                            </button>
+                            <button type="button" data-fg="#be123c" data-bg="#fff1f2" class="preset-btn group flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition-all text-xs font-medium">
+                                <span class="w-4 h-4 rounded-full border border-slate-300" style="background: linear-gradient(135deg, #be123c 50%, #fff1f2 50%);"></span>
+                                Rubin
+                            </button>
+                            <button type="button" data-fg="#ffffff" data-bg="#0f172a" class="preset-btn group flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition-all text-xs font-medium">
+                                <span class="w-4 h-4 rounded-full border border-slate-300" style="background: linear-gradient(135deg, #ffffff 50%, #0f172a 50%);"></span>
+                                Invertiert
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Color Picker Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Vordergrundfarbe -->
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70">
+                            <label for="fgColor" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-2">Vordergrund (QR-Code)</label>
+                            <div class="flex items-center gap-3">
+                                <input type="color" id="fgColor" value="#0f172a" class="w-10 h-10 rounded-lg cursor-pointer shrink-0 border border-slate-300 dark:border-slate-600">
+                                <input type="text" id="fgColorHex" value="#0F172A" maxlength="7"
+                                    class="w-full px-2.5 py-1.5 text-xs font-mono uppercase rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500">
+                            </div>
+                        </div>
+
+                        <!-- Hintergrundfarbe -->
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70">
+                            <label for="bgColor" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-2">Hintergrundfarbe</label>
+                            <div class="flex items-center gap-3">
+                                <input type="color" id="bgColor" value="#ffffff" class="w-10 h-10 rounded-lg cursor-pointer shrink-0 border border-slate-300 dark:border-slate-600">
+                                <input type="text" id="bgColorHex" value="#FFFFFF" maxlength="7"
+                                    class="w-full px-2.5 py-1.5 text-xs font-mono uppercase rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kontrast-Warnung -->
+                    <div id="contrastWarning" class="hidden p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-amber-800 dark:text-amber-200 text-xs flex items-start gap-2">
+                        <svg class="w-4 h-4 shrink-0 mt-0.5 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                        </svg>
+                        <span>Geringer Farbkontrast! Manche Smartphone-Kameras könnten Schwierigkeiten haben, den QR-Code zu scannen.</span>
+                    </div>
+
+                    <!-- Modul-Stil (Ecken) -->
+                    <div class="pt-1">
+                        <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-2">Punkt-Form</label>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button type="button" data-style="square" class="dot-style-btn active px-3 py-2 rounded-xl border-2 border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-xs font-semibold flex items-center justify-center gap-2 transition-all">
+                                <span class="w-3.5 h-3.5 bg-current inline-block"></span>
+                                Klassisch (Eckig)
+                            </button>
+                            <button type="button" data-style="rounded" class="dot-style-btn px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-400 text-slate-600 dark:text-slate-300 text-xs font-medium flex items-center justify-center gap-2 transition-all">
+                                <span class="w-3.5 h-3.5 bg-current rounded-full inline-block"></span>
+                                Modern (Abgerundet)
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Logo / Icon in der Mitte Karte -->
+                <section class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-sm font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xs font-bold">3</span>
+                            Logo oder Icon in der Mitte (Optional)
+                        </h2>
+                        <button id="removeLogoBtn" type="button" class="hidden text-xs font-medium text-rose-600 dark:text-rose-400 hover:underline">
+                            Logo entfernen
+                        </button>
+                    </div>
+
+                    <!-- Standard Icons & Upload -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" data-icon="none" class="icon-preset-btn px-3 py-2 rounded-xl border-2 border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/40 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+                            Keins
+                        </button>
+                        <button type="button" data-icon="globe" title="Web / Globus" class="icon-preset-btn p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 text-slate-700 dark:text-slate-200 transition-all">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                            </svg>
+                        </button>
+                        <button type="button" data-icon="link" title="Link / Kette" class="icon-preset-btn p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 text-slate-700 dark:text-slate-200 transition-all">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path stroke-linecap="round" stroke-linejoin="round" d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                            </svg>
+                        </button>
+                        <button type="button" data-icon="shop" title="Online-Shop / Einkaufswagen" class="icon-preset-btn p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 text-slate-700 dark:text-slate-200 transition-all">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                            </svg>
+                        </button>
+                        <button type="button" data-icon="star" title="Favorit / Stern" class="icon-preset-btn p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 text-slate-700 dark:text-slate-200 transition-all">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                            </svg>
+                        </button>
+
+                        <!-- Eigenes Logo hochladen -->
+                        <label for="logoUpload" class="cursor-pointer ml-auto px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 flex items-center gap-2 transition-colors">
+                            <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                            </svg>
+                            <span>Eigenes Bild hochladen</span>
+                            <input type="file" id="logoUpload" accept="image/png, image/jpeg, image/svg+xml, image/webp" class="hidden">
+                        </label>
+                    </div>
+
+                    <!-- Logo Größenregler (wird eingeblendet, sobald ein Logo aktiv ist) -->
+                    <div id="logoControls" class="hidden pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2">
+                        <div class="flex justify-between text-xs">
+                            <label for="logoSize" class="font-medium text-slate-600 dark:text-slate-300">Logo-Größe</label>
+                            <span id="logoSizeValue" class="font-mono text-indigo-600 dark:text-indigo-400 font-semibold">22%</span>
+                        </div>
+                        <input type="range" id="logoSize" min="12" max="30" value="22" class="w-full accent-indigo-600 cursor-pointer">
+                        <p class="text-[11px] text-slate-400">Hinweis: Bei aktivem Logo wird die Fehlerkorrektur automatisch auf mindestens „Q“ oder „H“ gesetzt, damit der Code lesbar bleibt.</p>
+                    </div>
+                </section>
+
+                <!-- 4. Technische Parameter (Auflösung, Fehlerkorrektur, Rahmen) -->
+                <section class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-5">
+                    <h2 class="text-sm font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xs font-bold">4</span>
+                        Qualität & Rahmen
+                    </h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Export Auflösung -->
+                        <div>
+                            <label for="exportSize" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">Export-Auflösung (PNG)</label>
+                            <select id="exportSize" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium focus:outline-none focus:border-indigo-500">
+                                <option value="256">256 × 256 px (Klein / Web)</option>
+                                <option value="512">512 × 512 px (Standard)</option>
+                                <option value="1024" selected>1024 × 1024 px (Hochauflösend)</option>
+                                <option value="2048">2048 × 2048 px (Druckqualität)</option>
+                            </select>
+                        </div>
+
+                        <!-- Fehlerkorrektur Level -->
+                        <div>
+                            <label for="errorCorrection" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1.5">Fehlerkorrektur-Level</label>
+                            <select id="errorCorrection" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium focus:outline-none focus:border-indigo-500">
+                                <option value="L">Level L – Niedrig (7%)</option>
+                                <option value="M" selected>Level M – Mittel (15%)</option>
+                                <option value="Q">Level Q – Quartil (25%)</option>
+                                <option value="H">Level H – Hoch (30% - Ideal für Logos)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Quiet Zone / Rahmen -->
+                    <div>
+                        <div class="flex justify-between text-xs mb-1.5">
+                            <label for="marginSlider" class="font-medium text-slate-600 dark:text-slate-300">Außenabstand / Quiet-Zone (Rahmen)</label>
+                            <span id="marginValue" class="font-mono text-indigo-600 dark:text-indigo-400 font-semibold">2 Blöcke</span>
+                        </div>
+                        <input type="range" id="marginSlider" min="0" max="6" value="2" class="w-full accent-indigo-600 cursor-pointer">
+                    </div>
+                </section>
+            </div>
+
+            <!-- RECHTE SPALTE: Live-Vorschau, Export & Verlauf (5 Spalten) -->
+            <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
+                
+                <!-- Live-Vorschau & Export Karte -->
+                <section class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 shadow-md border border-slate-200/80 dark:border-slate-800">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Live-Vorschau</span>
+                        <span id="resolutionBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400">
+                            1024 × 1024 px
+                        </span>
+                    </div>
+
+                    <!-- QR-Code Canvas Container -->
+                    <div class="relative w-full aspect-square max-w-[320px] mx-auto rounded-2xl bg-checkerboard border border-slate-200/80 dark:border-slate-700/80 p-4 flex items-center justify-center overflow-hidden shadow-inner">
+                        <canvas id="qrCanvas" class="max-w-full max-h-full rounded-xl shadow-sm transition-transform duration-200"></canvas>
+                    </div>
+
+                    <!-- Aktions-Buttons (Kopieren & Speichern) -->
+                    <div class="mt-6 space-y-3">
+                        <!-- Primärer Button: Bild in Zwischenablage kopieren -->
+                        <button id="copyImageBtn" type="button"
+                            class="w-full py-3.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-semibold text-sm shadow-lg shadow-indigo-600/25 transition-all flex items-center justify-center gap-2">
+                            <svg id="copyIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+                            </svg>
+                            <svg id="checkIcon" class="w-5 h-5 hidden text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span id="copyBtnText">Bild in Zwischenablage kopieren</span>
+                        </button>
+
+                        <!-- Download Buttons Grid (PNG & SVG) -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <button id="downloadPngBtn" type="button"
+                                class="py-3 px-4 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 active:scale-[0.99] text-white font-medium text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                                </svg>
+                                <span>PNG speichern</span>
+                            </button>
+
+                            <button id="downloadSvgBtn" type="button"
+                                class="py-3 px-4 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-[0.99] text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-medium text-xs sm:text-sm transition-all flex items-center justify-center gap-2">
+                                <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                                </svg>
+                                <span>SVG (Vektor)</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Verlauf / Letzte QR-Codes Karte -->
+                <section class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 dark:border-slate-800">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-sm font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            Zuletzt verwendet
+                        </h3>
+                        <button id="clearHistoryBtn" type="button" class="text-xs text-slate-400 hover:text-rose-500 transition-colors hidden">
+                            Verlauf leeren
+                        </button>
+                    </div>
+
+                    <div id="historyList" class="space-y-2 max-h-56 overflow-y-auto pr-1">
+                        <!-- Dynamisch befüllt via JavaScript -->
+                        <p class="text-xs text-slate-400 text-center py-4">Noch keine gespeicherten QR-Codes vorhanden.</p>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200/80 dark:border-slate-800 py-5 mt-8 text-center text-xs text-slate-500 dark:text-slate-400">
+        <p>QR-Studio Pro • 100% lokal im Browser generiert – Deine Daten verlassen niemals dein Gerät.</p>
+    </footer>
+
+    <!-- Anwendungslogik -->
+    <script>
+        /**
+         * QR-Studio Pro – Vollständige Client-Side Logik
+         * Beinhaltet URL-Validierung, Canvas-Rendering (inkl. abgerundeter Punkte & Logo),
+         * Vektor-SVG-Export, Zwischenablage-Kopie (PNG) und LocalStorage-Verlauf.
+         */
+
+        // Vordefinierte SVG-Icons für die Mitte des QR-Codes
+        const PRESET_ICONS = {
+            globe: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="CURRENT_COLOR" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+            link: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="CURRENT_COLOR" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`,
+            shop: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="CURRENT_COLOR" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>`,
+            star: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="CURRENT_COLOR" stroke="CURRENT_COLOR" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
+        };
+
+        // Zentraler Anwendungszustand
+        const state = {
+            url: 'https://www.beispiel.de',
+            fgColor: '#0f172a',
+            bgColor: '#ffffff',
+            dotStyle: 'square', // 'square' | 'rounded'
+            size: 1024,
+            errorCorrection: 'M',
+            margin: 2,
+            logoType: 'none', // 'none' | 'preset' | 'custom'
+            logoPreset: null,
+            logoImageObj: null, // Geladenes HTMLImageElement
+            logoDataUrl: null,  // Für SVG-Export / Verlauf
+            logoSizePercent: 22
+        };
+
+        const HISTORY_KEY = 'qr_studio_pro_history_v1';
+
+        // DOM-Elemente referenzieren
+        const el = {
+            urlInput: document.getElementById('urlInput'),
+            clearUrlBtn: document.getElementById('clearUrlBtn'),
+            pasteUrlBtn: document.getElementById('pasteUrlBtn'),
+            urlStatusText: document.getElementById('urlStatusText'),
+            fgColor: document.getElementById('fgColor'),
+            fgColorHex: document.getElementById('fgColorHex'),
+            bgColor: document.getElementById('bgColor'),
+            bgColorHex: document.getElementById('bgColorHex'),
+            contrastWarning: document.getElementById('contrastWarning'),
+            exportSize: document.getElementById('exportSize'),
+            errorCorrection: document.getElementById('errorCorrection'),
+            marginSlider: document.getElementById('marginSlider'),
+            marginValue: document.getElementById('marginValue'),
+            logoUpload: document.getElementById('logoUpload'),
+            logoControls: document.getElementById('logoControls'),
+            logoSize: document.getElementById('logoSize'),
+            logoSizeValue: document.getElementById('logoSizeValue'),
+            removeLogoBtn: document.getElementById('removeLogoBtn'),
+            qrCanvas: document.getElementById('qrCanvas'),
+            resolutionBadge: document.getElementById('resolutionBadge'),
+            copyImageBtn: document.getElementById('copyImageBtn'),
+            copyBtnText: document.getElementById('copyBtnText'),
+            copyIcon: document.getElementById('copyIcon'),
+            checkIcon: document.getElementById('checkIcon'),
+            downloadPngBtn: document.getElementById('downloadPngBtn'),
+            downloadSvgBtn: document.getElementById('downloadSvgBtn'),
+            historyList: document.getElementById('historyList'),
+            clearHistoryBtn: document.getElementById('clearHistoryBtn'),
+            themeToggle: document.getElementById('themeToggle'),
+            resetBtn: document.getElementById('resetBtn'),
+            toastContainer: document.getElementById('toastContainer')
+        };
+
+        /**
+         * Zeigt eine dezente Toast-Benachrichtigung an (ersetzt alert())
+         */
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-600 text-white shadow-emerald-600/20',
+                error: 'bg-rose-600 text-white shadow-rose-600/20',
+                info: 'bg-slate-800 dark:bg-slate-700 text-white shadow-slate-900/20'
+            };
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<span>${message}</span>`;
+            el.toastContainer.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        /**
+         * Normalisiert und validiert die eingegebene URL
+         */
+        function parseAndValidateUrl(rawInput) {
+            const trimmed = rawInput.trim();
+            if (!trimmed) {
+                return { valid: false, normalized: 'https://www.beispiel.de', message: 'Bitte gib eine Internetadresse ein (Vorschau zeigt Beispiel-URL).' };
+            }
+
+            let candidate = trimmed;
+            // Automatisch https:// voranstellen, wenn kein Protokoll angegeben wurde
+            if (!/^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(candidate)) {
+                candidate = 'https://' + candidate;
+            }
+
+            try {
+                const urlObj = new URL(candidate);
+                const hasValidDomain = urlObj.hostname.includes('.') && urlObj.hostname.split('.').pop().length >= 2;
+                if (hasValidDomain) {
+                    return { valid: true, normalized: candidate, message: candidate };
+                } else {
+                    return { valid: false, normalized: candidate, message: 'Hinweis: Domain wirkt unvollständig (z.B. .de oder .com fehlt).' };
+                }
+            } catch (e) {
+                return { valid: false, normalized: trimmed, message: 'Hinweis: Keine klassische Webadresse erkannt – wird als Text kodiert.' };
+            }
+        }
+
+        /**
+         * Berechnet den relativen Helligkeitskontrast zwischen Vorder- und Hintergrundfarbe
+         */
+        function checkContrast(fgHex, bgHex) {
+            const getLuminance = (hex) => {
+                const clean = hex.replace('#', '');
+                if (clean.length !== 6) return 0.5;
+                const rgb = [
+                    parseInt(clean.substr(0, 2), 16) / 255,
+                    parseInt(clean.substr(2, 2), 16) / 255,
+                    parseInt(clean.substr(4, 2), 16) / 255
+                ].map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+                return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+            };
+
+            const l1 = getLuminance(fgHex);
+            const l2 = getLuminance(bgHex);
+            const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+
+            if (ratio < 2.5) {
+                el.contrastWarning.classList.remove('hidden');
+            } else {
+                el.contrastWarning.classList.add('hidden');
+            }
+        }
+
+        /**
+         * Erzeugt die QR-Code-Matrix über qrcode-generator
+         */
+        function createQrMatrix(text, ecLevel) {
+            // TypeNumber 0 = automatische Größenwahl je nach Textlänge
+            const qr = qrcode(0, ecLevel);
+            qr.addData(text);
+            qr.make();
+            return qr;
+        }
+
+        /**
+         * Prüft, ob eine Koordinate (row, col) zu den 3 großen Positions-Markern (Finder Patterns) gehört
+         */
+        function isFinderPattern(row, col, count) {
+            // Oben links (7x7)
+            if (row < 7 && col < 7) return true;
+            // Oben rechts (7x7)
+            if (row < 7 && col >= count - 7) return true;
+            // Unten links (7x7)
+            if (row >= count - 7 && col < 7) return true;
+            return false;
+        }
+
+        /**
+         * Zeichnet den QR-Code hochauflösend auf ein HTML5 Canvas
+         */
+        function renderQrToCanvas(targetCanvas, targetSize) {
+            const urlInfo = parseAndValidateUrl(state.url);
+            const dataToEncode = urlInfo.normalized;
+            
+            // Wenn Logo aktiv ist, mindestens Fehlerkorrektur Q erzwingen
+            let effectiveEc = state.errorCorrection;
+            if (state.logoType !== 'none' && (effectiveEc === 'L' || effectiveEc === 'M')) {
+                effectiveEc = 'Q';
+            }
+
+            let qr;
+            try {
+                qr = createQrMatrix(dataToEncode, effectiveEc);
+            } catch (err) {
+                showToast('Text ist zu lang für einen QR-Code.', 'error');
+                return;
+            }
+
+            const moduleCount = qr.getModuleCount();
+            const margin = parseInt(state.margin, 10);
+            const totalModules = moduleCount + margin * 2;
+            
+            targetCanvas.width = targetSize;
+            targetCanvas.height = targetSize;
+            const ctx = targetCanvas.getContext('2d');
+
+            // 1. Hintergrund füllen
+            ctx.fillStyle = state.bgColor;
+            ctx.fillRect(0, 0, targetSize, targetSize);
+
+            const cellSize = targetSize / totalModules;
+            ctx.fillStyle = state.fgColor;
+
+            // Optionaler Aussparungsbereich für das Logo in der Mitte berechnen
+            const hasLogo = state.logoType !== 'none' && state.logoImageObj;
+            const logoBoxRatio = state.logoSizePercent / 100;
+            const logoBoxSize = targetSize * logoBoxRatio;
+            const logoBoxStart = (targetSize - logoBoxSize) / 2;
+            const logoBoxEnd = logoBoxStart + logoBoxSize;
+
+            // 2. Module zeichnen
+            for (let row = 0; row < moduleCount; row++) {
+                for (let col = 0; col < moduleCount; col++) {
+                    if (!qr.isDark(row, col)) continue;
+
+                    const x = (col + margin) * cellSize;
+                    const y = (row + margin) * cellSize;
+
+                    // Falls ein Logo aktiv ist, Punkte direkt unter dem Logo aussparen für sauberen Look
+                    if (hasLogo) {
+                        const centerX = x + cellSize / 2;
+                        const centerY = y + cellSize / 2;
+                        const pad = cellSize * 0.4;
+                        if (centerX > logoBoxStart - pad && centerX < logoBoxEnd + pad &&
+                            centerY > logoBoxStart - pad && centerY < logoBoxEnd + pad) {
+                            continue;
+                        }
+                    }
+
+                    if (state.dotStyle === 'rounded' && !isFinderPattern(row, col, moduleCount)) {
+                        // Abgerundete Punkte für Datenmodule
+                        const radius = cellSize * 0.42;
+                        ctx.beginPath();
+                        ctx.arc(x + cellSize / 2, y + cellSize / 2, radius, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else if (state.dotStyle === 'rounded' && isFinderPattern(row, col, moduleCount)) {
+                        // Leicht abgerundete Blöcke für Finder-Patterns
+                        drawRoundedRect(ctx, x, y, cellSize + 0.3, cellSize + 0.3, cellSize * 0.25);
+                    } else {
+                        // Klassische Quadrate (mit minimalem Überlapp gegen Subpixel-Linien)
+                        ctx.fillRect(x, y, cellSize + 0.35, cellSize + 0.35);
+                    }
+                }
+            }
+
+            // 3. Logo in der Mitte zeichnen (falls aktiv)
+            if (hasLogo) {
+                const padding = logoBoxSize * 0.12;
+                const bgBoxSize = logoBoxSize + padding * 2;
+                const bgBoxPos = (targetSize - bgBoxSize) / 2;
+
+                // Hintergrund-Kachel unter dem Logo
+                ctx.fillStyle = state.bgColor;
+                drawRoundedRect(ctx, bgBoxPos, bgBoxPos, bgBoxSize, bgBoxSize, bgBoxSize * 0.2);
+
+                // Bild proportional einpassen
+                const img = state.logoImageObj;
+                const aspect = img.width / img.height || 1;
+                let drawW = logoBoxSize;
+                let drawH = logoBoxSize;
+                if (aspect > 1) {
+                    drawH = logoBoxSize / aspect;
+                } else {
+                    drawW = logoBoxSize * aspect;
+                }
+                const drawX = (targetSize - drawW) / 2;
+                const drawY = (targetSize - drawH) / 2;
+
+                ctx.drawImage(img, drawX, drawY, drawW, drawH);
+            }
+        }
+
+        /**
+         * Hilfsfunktion für abgerundete Rechtecke auf dem Canvas
+         */
+        function drawRoundedRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        /**
+         * Generiert echten Vektor-SVG-Code für den Download
+         */
+        function generateSvgString() {
+            const urlInfo = parseAndValidateUrl(state.url);
+            let effectiveEc = state.errorCorrection;
+            if (state.logoType !== 'none' && (effectiveEc === 'L' || effectiveEc === 'M')) {
+                effectiveEc = 'Q';
+            }
+
+            const qr = createQrMatrix(urlInfo.normalized, effectiveEc);
+            const moduleCount = qr.getModuleCount();
+            const margin = parseInt(state.margin, 10);
+            const totalModules = moduleCount + margin * 2;
+            const svgSize = 1000;
+            const cellSize = svgSize / totalModules;
+
+            const hasLogo = state.logoType !== 'none' && state.logoDataUrl;
+            const logoBoxSize = svgSize * (state.logoSizePercent / 100);
+            const logoBoxStart = (svgSize - logoBoxSize) / 2;
+            const logoBoxEnd = logoBoxStart + logoBoxSize;
+
+            let shapes = '';
+            for (let row = 0; row < moduleCount; row++) {
+                for (let col = 0; col < moduleCount; col++) {
+                    if (!qr.isDark(row, col)) continue;
+
+                    const x = (col + margin) * cellSize;
+                    const y = (row + margin) * cellSize;
+
+                    if (hasLogo) {
+                        const centerX = x + cellSize / 2;
+                        const centerY = y + cellSize / 2;
+                        const pad = cellSize * 0.4;
+                        if (centerX > logoBoxStart - pad && centerX < logoBoxEnd + pad &&
+                            centerY > logoBoxStart - pad && centerY < logoBoxEnd + pad) {
+                            continue;
+                        }
+                    }
+
+                    if (state.dotStyle === 'rounded' && !isFinderPattern(row, col, moduleCount)) {
+                        const r = (cellSize * 0.42).toFixed(2);
+                        const cx = (x + cellSize / 2).toFixed(2);
+                        const cy = (y + cellSize / 2).toFixed(2);
+                        shapes += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${state.fgColor}"/>`;
+                    } else {
+                        const rx = state.dotStyle === 'rounded' ? (cellSize * 0.25).toFixed(2) : '0';
+                        shapes += `<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${(cellSize + 0.2).toFixed(2)}" height="${(cellSize + 0.2).toFixed(2)}" rx="${rx}" fill="${state.fgColor}"/>`;
+                    }
+                }
+            }
+
+            let logoSvgPart = '';
+            if (hasLogo) {
+                const padding = logoBoxSize * 0.12;
+                const bgBoxSize = logoBoxSize + padding * 2;
+                const bgBoxPos = (svgSize - bgBoxSize) / 2;
+                logoSvgPart = `
+                    <rect x="${bgBoxPos.toFixed(2)}" y="${bgBoxPos.toFixed(2)}" width="${bgBoxSize.toFixed(2)}" height="${bgBoxSize.toFixed(2)}" rx="${(bgBoxSize * 0.2).toFixed(2)}" fill="${state.bgColor}"/>
+                    <image href="${state.logoDataUrl}" x="${logoBoxStart.toFixed(2)}" y="${logoBoxStart.toFixed(2)}" width="${logoBoxSize.toFixed(2)}" height="${logoBoxSize.toFixed(2)}" preserveAspectRatio="xMidYMid meet"/>
+                `;
+            }
+
+            return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${svgSize} ${svgSize}" width="${state.size}" height="${state.size}">
+    <rect width="100%" height="100%" fill="${state.bgColor}"/>
+    ${shapes}
+    ${logoSvgPart}
+</svg>`;
+        }
+
+        /**
+         * Aktualisiert die Statusanzeige & zeichnet die Vorschau neu
+         */
+        function updatePreview() {
+            const urlInfo = parseAndValidateUrl(state.url);
+            
+            if (!state.url.trim()) {
+                el.urlStatusText.className = 'text-slate-500 dark:text-slate-400 flex items-center gap-1.5';
+                el.urlStatusText.innerHTML = `<span>${urlInfo.message}</span>`;
+            } else if (urlInfo.valid) {
+                el.urlStatusText.className = 'text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 font-medium';
+                el.urlStatusText.innerHTML = `
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span class="truncate">Ziel-URL: <strong>${escapeHtml(urlInfo.normalized)}</strong></span>`;
+            } else {
+                el.urlStatusText.className = 'text-amber-600 dark:text-amber-400 flex items-center gap-1.5 font-medium';
+                el.urlStatusText.innerHTML = `
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span>${escapeHtml(urlInfo.message)}</span>`;
+            }
+
+            checkContrast(state.fgColor, state.bgColor);
+            el.resolutionBadge.textContent = `${state.size} × ${state.size} px`;
+            
+            // Vorschau in hoher Schärfe (600px) auf das sichtbare Canvas zeichnen
+            renderQrToCanvas(el.qrCanvas, 600);
+        }
+
+        /**
+         * Lädt ein Preset-Icon als Image-Objekt (mit aktueller Vordergrundfarbe)
+         */
+        function loadPresetIcon(iconKey) {
+            if (!iconKey || iconKey === 'none') {
+                state.logoType = 'none';
+                state.logoPreset = null;
+                state.logoImageObj = null;
+                state.logoDataUrl = null;
+                el.logoControls.classList.add('hidden');
+                el.removeLogoBtn.classList.add('hidden');
+                updatePreview();
+                return;
+            }
+
+            const rawSvg = PRESET_ICONS[iconKey].replace(/CURRENT_COLOR/g, state.fgColor);
+            const dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(rawSvg);
+            const img = new Image();
+            img.onload = () => {
+                state.logoType = 'preset';
+                state.logoPreset = iconKey;
+                state.logoImageObj = img;
+                state.logoDataUrl = dataUrl;
+                el.logoControls.classList.remove('hidden');
+                el.removeLogoBtn.classList.remove('hidden');
+                
+                // Fehlerkorrektur automatisch hochsetzen
+                if (state.errorCorrection === 'L' || state.errorCorrection === 'M') {
+                    state.errorCorrection = 'Q';
+                    el.errorCorrection.value = 'Q';
+                }
+                updatePreview();
+            };
+            img.src = dataUrl;
+        }
+
+        /**
+         * Kopiert den QR-Code als PNG-Bild in die Zwischenablage
+         */
+        async function copyQrImageToClipboard() {
+            try {
+                // Temporäres Canvas in der gewählten Export-Auflösung erstellen
+                const exportCanvas = document.createElement('canvas');
+                renderQrToCanvas(exportCanvas, parseInt(state.size, 10));
+
+                const blob = await new Promise(resolve => exportCanvas.toBlob(resolve, 'image/png'));
+                if (!blob) throw new Error('Bild konnte nicht erzeugt werden.');
+
+                if (navigator.clipboard && window.ClipboardItem) {
+                    await navigator.clipboard.write([
+                        new ClipboardItem({ 'image/png': blob })
+                    ]);
+
+                    // Visuelles Feedback auf dem Button
+                    el.copyIcon.classList.add('hidden');
+                    el.checkIcon.classList.remove('hidden');
+                    el.copyBtnText.textContent = 'Bild kopiert!';
+                    el.copyImageBtn.classList.replace('bg-indigo-600', 'bg-emerald-600');
+                    el.copyImageBtn.classList.replace('hover:bg-indigo-700', 'hover:bg-emerald-700');
+
+                    showToast('QR-Code als Bild in die Zwischenablage kopiert!', 'success');
+                    saveToHistory();
+
+                    setTimeout(() => {
+                        el.copyIcon.classList.remove('hidden');
+                        el.checkIcon.classList.add('hidden');
+                        el.copyBtnText.textContent = 'Bild in Zwischenablage kopieren';
+                        el.copyImageBtn.classList.replace('bg-emerald-600', 'bg-indigo-600');
+                        el.copyImageBtn.classList.replace('hover:bg-emerald-700', 'hover:bg-indigo-700');
+                    }, 2200);
+                } else {
+                    throw new Error('Clipboard API wird in dieser Umgebung nicht unterstützt.');
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('Kopieren fehlgeschlagen (evtl. Browser-Einschränkung). Bitte „PNG speichern“ nutzen.', 'error');
+            }
+        }
+
+        /**
+         * Lädt den QR-Code als hochauflösendes PNG herunter
+         */
+        function downloadPng() {
+            const exportCanvas = document.createElement('canvas');
+            const targetSize = parseInt(state.size, 10);
+            renderQrToCanvas(exportCanvas, targetSize);
+
+            const urlInfo = parseAndValidateUrl(state.url);
+            const cleanHost = urlInfo.normalized.replace(/^https?:\/\//, '').replace(/[^a-zA-Z0-9.-]/g, '_').slice(0, 30) || 'qrcode';
+            const filename = `qr-code-${cleanHost}-${targetSize}px.png`;
+
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = exportCanvas.toDataURL('image/png');
+            link.click();
+
+            showToast(`PNG (${targetSize}×${targetSize} px) heruntergeladen!`, 'success');
+            saveToHistory();
+        }
+
+        /**
+         * Lädt den QR-Code als skalierbare Vektorgrafik (SVG) herunter
+         */
+        function downloadSvg() {
+            const svgString = generateSvgString();
+            const blob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+
+            const urlInfo = parseAndValidateUrl(state.url);
+            const cleanHost = urlInfo.normalized.replace(/^https?:\/\//, '').replace(/[^a-zA-Z0-9.-]/g, '_').slice(0, 30) || 'qrcode';
+            
+            const link = document.createElement('a');
+            link.download = `qr-code-${cleanHost}.svg`;
+            link.href = url;
+            link.click();
+
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast('SVG-Vektorgrafik heruntergeladen!', 'success');
+            saveToHistory();
+        }
+
+        /**
+         * Verlauf im LocalStorage speichern & verwalten
+         */
+        function saveToHistory() {
+            const urlInfo = parseAndValidateUrl(state.url);
+            if (!state.url.trim()) return;
+
+            let history = [];
+            try {
+                history = JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
+            } catch (e) { history = []; }
+
+            const entry = {
+                id: Date.now(),
+                url: urlInfo.normalized,
+                fgColor: state.fgColor,
+                bgColor: state.bgColor,
+                dotStyle: state.dotStyle,
+                timestamp: new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })
+            };
+
+            // Duplikate vermeiden (gleiche URL und gleiche Farben)
+            history = history.filter(item => !(item.url === entry.url && item.fgColor === entry.fgColor && item.bgColor === entry.bgColor));
+            history.unshift(entry);
+            history = history.slice(0, 8); // Maximal 8 Einträge behalten
+
+            localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+            renderHistory();
+        }
+
+        function renderHistory() {
+            let history = [];
+            try {
+                history = JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
+            } catch (e) { history = []; }
+
+            if (history.length === 0) {
+                el.historyList.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Noch keine gespeicherten QR-Codes vorhanden.</p>`;
+                el.clearHistoryBtn.classList.add('hidden');
+                return;
+            }
+
+            el.clearHistoryBtn.classList.remove('hidden');
+            el.historyList.innerHTML = history.map(item => `
+                <div class="group flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 hover:bg-indigo-50/70 dark:hover:bg-slate-800 border border-slate-200/60 dark:border-slate-700/60 transition-all cursor-pointer"
+                     onclick="restoreHistoryItem(${item.id})">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-7 h-7 rounded-lg shrink-0 border border-slate-300 dark:border-slate-600 flex items-center justify-center shadow-xs"
+                             style="background-color: ${escapeHtml(item.bgColor)};">
+                            <span class="w-3.5 h-3.5 rounded-xs" style="background-color: ${escapeHtml(item.fgColor)};"></span>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-xs font-medium text-slate-800 dark:text-slate-100 truncate">${escapeHtml(item.url)}</p>
+                            <p class="text-[10px] text-slate-400">Gespeichert um ${escapeHtml(item.timestamp)} Uhr</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="event.stopPropagation(); deleteHistoryItem(${item.id})" title="Eintrag löschen"
+                        class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/50 opacity-70 group-hover:opacity-100 transition-all">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        window.restoreHistoryItem = function(id) {
+            const history = JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
+            const item = history.find(h => h.id === id);
+            if (!item) return;
+
+            state.url = item.url;
+            state.fgColor = item.fgColor;
+            state.bgColor = item.bgColor;
+            state.dotStyle = item.dotStyle || 'square';
+
+            el.urlInput.value = item.url;
+            el.fgColor.value = item.fgColor;
+            el.fgColorHex.value = item.fgColor.toUpperCase();
+            el.bgColor.value = item.bgColor;
+            el.bgColorHex.value = item.bgColor.toUpperCase();
+
+            updateDotStyleButtons();
+            if (state.logoType === 'preset' && state.logoPreset) {
+                loadPresetIcon(state.logoPreset);
+            } else {
+                updatePreview();
+            }
+            showToast('QR-Code aus Verlauf wiederhergestellt.', 'info');
+        };
+
+        window.deleteHistoryItem = function(id) {
+            let history = JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
+            history = history.filter(h => h.id !== id);
+            localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+            renderHistory();
+        };
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        function updateDotStyleButtons() {
+            document.querySelectorAll('.dot-style-btn').forEach(btn => {
+                if (btn.dataset.style === state.dotStyle) {
+                    btn.className = 'dot-style-btn active px-3 py-2 rounded-xl border-2 border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-xs font-semibold flex items-center justify-center gap-2 transition-all';
+                } else {
+                    btn.className = 'dot-style-btn px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-400 text-slate-600 dark:text-slate-300 text-xs font-medium flex items-center justify-center gap-2 transition-all';
+                }
+            });
+        }
+
+        function updateIconPresetButtons(activeKey) {
+            document.querySelectorAll('.icon-preset-btn').forEach(btn => {
+                const isNone = btn.dataset.icon === 'none';
+                if (btn.dataset.icon === activeKey) {
+                    btn.className = `icon-preset-btn ${isNone ? 'px-3 py-2 text-xs font-semibold' : 'p-2.5'} rounded-xl border-2 border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 transition-all`;
+                } else {
+                    btn.className = `icon-preset-btn ${isNone ? 'px-3 py-2 text-xs font-medium' : 'p-2.5'} rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 text-slate-700 dark:text-slate-200 transition-all`;
+                }
+            });
+        }
+
+        /**
+         * Event-Listener initialisieren
+         */
+        function initEventListeners() {
+            // URL Eingabe (Live-Update)
+            el.urlInput.addEventListener('input', (e) => {
+                state.url = e.target.value;
+                updatePreview();
+            });
+
+            el.clearUrlBtn.addEventListener('click', () => {
+                el.urlInput.value = '';
+                state.url = '';
+                el.urlInput.focus();
+                updatePreview();
+            });
+
+            el.pasteUrlBtn.addEventListener('click', async () => {
+                try {
+                    const text = await navigator.clipboard.readText();
+                    if (text) {
+                        el.urlInput.value = text.trim();
+                        state.url = text.trim();
+                        updatePreview();
+                        showToast('Adresse aus Zwischenablage eingefügt.', 'info');
+                    }
+                } catch (e) {
+                    showToast('Bitte füge die URL direkt per Strg+V / Cmd+V ein.', 'info');
+                    el.urlInput.focus();
+                }
+            });
+
+            // Farb-Picker & Hex-Inputs synchronisieren
+            el.fgColor.addEventListener('input', (e) => {
+                state.fgColor = e.target.value;
+                el.fgColorHex.value = e.target.value.toUpperCase();
+                if (state.logoType === 'preset' && state.logoPreset) {
+                    loadPresetIcon(state.logoPreset);
+                } else {
+                    updatePreview();
+                }
+            });
+
+            el.fgColorHex.addEventListener('input', (e) => {
+                let val = e.target.value.trim();
+                if (!val.startsWith('#')) val = '#' + val;
+                if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
+                    state.fgColor = val;
+                    el.fgColor.value = val;
+                    if (state.logoType === 'preset' && state.logoPreset) {
+                        loadPresetIcon(state.logoPreset);
+                    } else {
+                        updatePreview();
+                    }
+                }
+            });
+
+            el.bgColor.addEventListener('input', (e) => {
+                state.bgColor = e.target.value;
+                el.bgColorHex.value = e.target.value.toUpperCase();
+                updatePreview();
+            });
+
+            el.bgColorHex.addEventListener('input', (e) => {
+                let val = e.target.value.trim();
+                if (!val.startsWith('#')) val = '#' + val;
+                if (/^#[0-9A-Fa-f]{6}$/.test(val)) {
+                    state.bgColor = val;
+                    el.bgColor.value = val;
+                    updatePreview();
+                }
+            });
+
+            // Farb-Presets
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.fgColor = btn.dataset.fg;
+                    state.bgColor = btn.dataset.bg;
+                    el.fgColor.value = state.fgColor;
+                    el.fgColorHex.value = state.fgColor.toUpperCase();
+                    el.bgColor.value = state.bgColor;
+                    el.bgColorHex.value = state.bgColor.toUpperCase();
+
+                    if (state.logoType === 'preset' && state.logoPreset) {
+                        loadPresetIcon(state.logoPreset);
+                    } else {
+                        updatePreview();
+                    }
+                });
+            });
+
+            // Punkt-Form
+            document.querySelectorAll('.dot-style-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.dotStyle = btn.dataset.style;
+                    updateDotStyleButtons();
+                    updatePreview();
+                });
+            });
+
+            // Logo Presets
+            document.querySelectorAll('.icon-preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const iconKey = btn.dataset.icon;
+                    updateIconPresetButtons(iconKey);
+                    loadPresetIcon(iconKey);
+                });
+            });
+
+            // Eigenes Logo hochladen
+            el.logoUpload.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        state.logoType = 'custom';
+                        state.logoPreset = null;
+                        state.logoImageObj = img;
+                        state.logoDataUrl = event.target.result;
+                        
+                        updateIconPresetButtons('');
+                        el.logoControls.classList.remove('hidden');
+                        el.removeLogoBtn.classList.remove('hidden');
+
+                        if (state.errorCorrection === 'L' || state.errorCorrection === 'M') {
+                            state.errorCorrection = 'Q';
+                            el.errorCorrection.value = 'Q';
+                        }
+                        updatePreview();
+                        showToast('Eigenes Logo hinzugefügt!', 'success');
+                    };
+                    img.src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+
+            // Logo entfernen
+            el.removeLogoBtn.addEventListener('click', () => {
+                el.logoUpload.value = '';
+                updateIconPresetButtons('none');
+                loadPresetIcon('none');
+            });
+
+            // Logo-Größe Slider
+            el.logoSize.addEventListener('input', (e) => {
+                state.logoSizePercent = parseInt(e.target.value, 10);
+                el.logoSizeValue.textContent = `${state.logoSizePercent}%`;
+                updatePreview();
+            });
+
+            // Export-Auflösung
+            el.exportSize.addEventListener('change', (e) => {
+                state.size = parseInt(e.target.value, 10);
+                updatePreview();
+            });
+
+            // Fehlerkorrektur
+            el.errorCorrection.addEventListener('change', (e) => {
+                state.errorCorrection = e.target.value;
+                updatePreview();
+            });
+
+            // Quiet-Zone / Rahmen
+            el.marginSlider.addEventListener('input', (e) => {
+                state.margin = parseInt(e.target.value, 10);
+                el.marginValue.textContent = `${state.margin} ${state.margin === 1 ? 'Block' : 'Blöcke'}`;
+                updatePreview();
+            });
+
+            // Export & Kopier-Buttons
+            el.copyImageBtn.addEventListener('click', copyQrImageToClipboard);
+            el.downloadPngBtn.addEventListener('click', downloadPng);
+            el.downloadSvgBtn.addEventListener('click', downloadSvg);
+
+            // Verlauf leeren
+            el.clearHistoryBtn.addEventListener('click', () => {
+                localStorage.removeItem(HISTORY_KEY);
+                renderHistory();
+                showToast('Verlauf wurde gelöscht.', 'info');
+            });
+
+            // Dark/Light Mode umschalten
+            el.themeToggle.addEventListener('click', () => {
+                const html = document.documentElement;
+                const isDark = html.classList.toggle('dark');
+                localStorage.setItem('qr_studio_theme', isDark ? 'dark' : 'light');
+            });
+
+            // Auf Standardwerte zurücksetzen
+            el.resetBtn.addEventListener('click', () => {
+                state.url = 'https://www.beispiel.de';
+                state.fgColor = '#0f172a';
+                state.bgColor = '#ffffff';
+                state.dotStyle = 'square';
+                state.size = 1024;
+                state.errorCorrection = 'M';
+                state.margin = 2;
+                state.logoSizePercent = 22;
+
+                el.urlInput.value = state.url;
+                el.fgColor.value = state.fgColor;
+                el.fgColorHex.value = '#0F172A';
+                el.bgColor.value = state.bgColor;
+                el.bgColorHex.value = '#FFFFFF';
+                el.exportSize.value = '1024';
+                el.errorCorrection.value = 'M';
+                el.marginSlider.value = '2';
+                el.marginValue.textContent = '2 Blöcke';
+                el.logoSize.value = '22';
+                el.logoSizeValue.textContent = '22%';
+                el.logoUpload.value = '';
+
+                updateDotStyleButtons();
+                updateIconPresetButtons('none');
+                loadPresetIcon('none');
+                showToast('Alle Einstellungen zurückgesetzt.', 'info');
+            });
+        }
+
+        // Initialisierung beim Laden der Seite
+        window.addEventListener('DOMContentLoaded', () => {
+            // Gespeichertes Theme oder System-Präferenz anwenden
+            const savedTheme = localStorage.getItem('qr_studio_theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+
+            initEventListeners();
+            renderHistory();
+            updatePreview();
+        });
+    </script>
+</body>
+</html>
