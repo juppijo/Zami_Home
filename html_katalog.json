@@ -1,9 +1,9 @@
 {
   "meta": {
     "quelle": "links_cl2.json (https://github.com/juppijo)",
-    "aktualisiert_am": "2026-12-15",
+    "aktualisiert_am": "2026-12-17",
     "gesamtanzahl_bereiche": 18,
-    "gesamtanzahl_html_dateien": 663,
+    "gesamtanzahl_html_dateien": 667,
     "sortierung": "Bereich -> Unterbereich -> Alphabetisch (Dateiname)",
     "gesamtanzahl_favoriten": 9,
     "bereichsfarben": {
@@ -3553,6 +3553,12 @@
               "verwendung": "Umwandler für Google-Drive-Links"
             },
             {
+              "dateiname": "EPUB-Reader_Cl2.html",
+              "pfad": "EPUB/EPUB-Reader_Cl2.html",
+              "url": "https://juppijo.github.io/Zami_Buecher/EPUB/EPUB-Reader_Cl2.html",
+              "verwendung": "EPUB-Reader Cl2"
+            },
+            {
               "dateiname": "epub_studio.html",
               "pfad": "EPUB/epub_studio.html",
               "url": "https://juppijo.github.io/Zami_Buecher/EPUB/epub_studio.html",
@@ -3873,6 +3879,12 @@
               "verwendung": "Online Notizen"
             },
             {
+              "dateiname": "qr_code_generator_pro.html",
+              "pfad": "qr_code_generator_pro.html",
+              "url": "https://juppijo.github.io/Zami_Home/qr_code_generator_pro.html",
+              "verwendung": "Qr Code Generator Pro"
+            },
+            {
               "dateiname": "Stoppuhr_Cl.html",
               "pfad": "Stoppuhr_Cl.html",
               "url": "https://juppijo.github.io/Zami_Home/Stoppuhr_Cl.html",
@@ -4039,10 +4051,22 @@
               "verwendung": "5 Elemente – Gewürz - Org"
             },
             {
+              "dateiname": "5_elemente_gewürz_interaktiver_rechner_küchenassistent.html",
+              "pfad": "5_elemente_gewürz_interaktiver_rechner_küchenassistent.html",
+              "url": "https://juppijo.github.io/zaminia/5_elemente_gew%C3%BCrz_interaktiver_rechner_k%C3%BCchenassistent.html",
+              "verwendung": "5 Elemente Gewürz Interaktiver Rechner Küchenassistent"
+            },
+            {
               "dateiname": "5_elemente_gewürz_rechner.html",
               "pfad": "5_elemente_gewürz_rechner.html",
               "url": "https://juppijo.github.io/zaminia/5_elemente_gew%C3%BCrz_rechner.html",
               "verwendung": "5 Elemente Gewürz Rechner"
+            },
+            {
+              "dateiname": "5_elemente_gewürz_wu_xing_manufaktur.html",
+              "pfad": "5_elemente_gewürz_wu_xing_manufaktur.html",
+              "url": "https://juppijo.github.io/zaminia/5_elemente_gew%C3%BCrz_wu_xing_manufaktur.html",
+              "verwendung": "5 Elemente Gewürz Wu Xing Manufaktur"
             },
             {
               "dateiname": "Akupressur-Atlas.html",
