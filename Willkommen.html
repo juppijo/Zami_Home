@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Willkommen</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#10131c;--karte:#1a1f2c;--gold:#d9ae4f;--text:#f1ead9;--leise:#aaa592}
+[data-stil="wald"]{--bg:#0f1c17;--karte:#172a22;--gold:#c9d77a}
+[data-stil="hell"]{--bg:#eef1f6;--karte:#fff;--gold:#8a6410;--text:#1c2233;--leise:#566076}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:300 17px/1.6 Barlow,system-ui,sans-serif;min-height:100vh}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:14px}
+button,.knopf{font:400 15px Barlow,sans-serif;background:transparent;color:var(--text);border:1px solid var(--gold);border-radius:30px;padding:7px 16px;cursor:pointer}
+button:hover,button.an{background:var(--gold);color:var(--bg)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header{text-align:center;padding:5vh 20px 7vh;background:radial-gradient(ellipse 60% 75% at 50% 100%,color-mix(in srgb,var(--gold) 24%,transparent),transparent)}
+h1{font:400 clamp(3.2rem,11vw,8rem)/.95 'Bebas Neue',Impact,sans-serif;letter-spacing:.02em;overflow-wrap:anywhere}
+header p{font-size:1.25rem;max-width:36em;margin:14px auto 0}
+#gruss{color:var(--gold);font-size:1.4rem}
+main{display:flex;flex-wrap:wrap;justify-content:center;gap:34px;padding:30px 20px 60px;max-width:1200px;margin:auto}
+article{width:min(100%,300px);background:var(--karte);border-radius:160px 160px 14px 14px;padding:10px 10px 20px;text-align:center;transition:transform .25s,box-shadow .25s}
+article:hover{transform:translateY(-6px);box-shadow:0 14px 40px color-mix(in srgb,var(--gold) 30%,transparent)}
+article a{color:inherit;text-decoration:none;display:block}
+.bild{height:320px;border-radius:150px 150px 8px 8px;border:2px solid var(--gold);display:grid;place-items:center;overflow:hidden;font:4rem 'Bebas Neue',sans-serif;color:var(--gold)}
+.bild img{width:100%;height:100%;object-fit:cover}
+h2{font:400 2rem 'Bebas Neue',Impact,sans-serif;margin:14px 8px 4px;overflow-wrap:anywhere}
+article p{color:var(--leise);padding:0 10px;white-space:pre-line;overflow-wrap:anywhere}
+.werkzeug{display:none;justify-content:center;gap:6px;margin-top:14px}
+.bearbeiten .werkzeug{display:flex}
+.nur{display:none}
+.bearbeiten .nur{display:inline-block}
+.bearbeiten [data-feld]{outline:1px dashed var(--gold);outline-offset:4px}
+footer{text-align:center;color:var(--leise);padding:20px}
+dialog{margin:auto;width:min(94vw,440px);background:var(--karte);color:var(--text);border:1px solid var(--gold);border-radius:14px;padding:22px}
+dialog::backdrop{background:#000a}
+label{display:block;margin-bottom:12px}
+input,textarea{display:block;width:100%;margin-top:4px;padding:8px;font:inherit;background:var(--bg);color:var(--text);border:1px solid var(--leise);border-radius:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+  <button id="bEdit">✏️ Bearbeiten</button>
+  <button id="bNeu" class="nur">＋ Neue Kachel</button>
+  <button id="bExport" class="nur">💾 Seite speichern</button>
+  <button id="bStil">🎨 Stil</button>
+  <button id="bVoll">⛶ Vollbild</button>
+</nav>
+<header>
+  <p id="gruss"></p>
+  <h1 data-feld="titel"></h1>
+  <p data-feld="text"></p>
+</header>
+<main id="galerie"></main>
+<footer data-feld="fuss"></footer>
+
+<dialog id="dlg">
+  <form method="dialog" id="form">
+    <label>Bild vom Gerät<input type="file" id="fDatei" accept="image/*"></label>
+    <label>oder Bild-Adresse<input id="fBild" placeholder="https://… oder images/foto.jpg"></label>
+    <label>Titel<input id="fTitel" required></label>
+    <label>Link<input id="fLink" placeholder="https://…"></label>
+    <label>Beschreibung<textarea id="fText" rows="3"></textarea></label>
+    <button>Übernehmen</button>
+    <button type="button" id="bAbbruch">Abbrechen</button>
+  </form>
+</dialog>
+
+<script type="application/json" id="daten">{"zeit":0,"stil":"nacht","titel":"Willkommen zu Hause","text":"Schön, dass du da bist. Hier findest du meine Lieblingsorte, Projekte und Bilder.","fuss":"Mit Liebe gemacht","kacheln":[{"titel":"Meine Projekte","link":"https://github.com/juppijo","text":"Alles, was ich gebaut habe.","bild":""},{"titel":"Fotoalbum","link":"","text":"Hier kommt dein schönstes Bild hin.","bild":""},{"titel":"Musik","link":"","text":"Klänge, Instrumente und Lieder.","bild":""}]}</script>
+
+<script>
+const vorlage = document.documentElement.outerHTML;
+const $ = id => document.getElementById(id);
+const KEY = 'willkommen:' + location.pathname;
+let d = JSON.parse($('daten').textContent);
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.zeit > d.zeit) d = s; } catch(e) {}
+let edit = false, nr = -1, datei = '';
+
+function merken() {
+  d.zeit = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(d)); }
+  catch(e) { alert('Browser-Speicher voll oder gesperrt. Bitte „Seite speichern“ benutzen.'); }
+}
+
+function el(tag, klasse, text) {
+  const e = document.createElement(tag);
+  if (klasse) e.className = klasse;
+  if (text) e.textContent = text;
+  return e;
+}
+
+function zeigen() {
+  document.documentElement.dataset.stil = d.stil;
+  document.body.classList.toggle('bearbeiten', edit);
+  document.querySelectorAll('[data-feld]').forEach(e => {
+    e.textContent = d[e.dataset.feld];
+    e.contentEditable = edit;
+  });
+  $('galerie').replaceChildren(...d.kacheln.map((k, i) => {
+    const karte = el('article'), a = el('a'), bild = el('div', 'bild', k.bild ? '' : k.titel[0]);
+    if (k.link && !/^\s*javascript:/i.test(k.link)) { a.href = k.link; a.target = '_blank'; a.rel = 'noopener'; }
+    if (k.bild) { const img = el('img'); img.src = k.bild; img.alt = k.titel; bild.append(img); }
+    a.append(bild, el('h2', '', k.titel), el('p', '', k.text));
+    const w = el('div', 'werkzeug');
+    const knopf = (t, name, f) => { const b = el('button', '', t); b.title = name; b.onclick = () => f(b); w.append(b); };
+    const schieben = r => {
+      const j = i + r;
+      if (j < 0 || j >= d.kacheln.length) return;
+      [d.kacheln[i], d.kacheln[j]] = [d.kacheln[j], d.kacheln[i]];
+      merken(); zeigen();
+    };
+    knopf('◀', 'Nach vorne', () => schieben(-1));
+    knopf('✏️', 'Ändern', () => formular(i));
+    knopf('🗑', 'Löschen', b => {
+      if (b.textContent !== 'Sicher?') { b.textContent = 'Sicher?'; return; }
+      d.kacheln.splice(i, 1); merken(); zeigen();
+    });
+    knopf('▶', 'Nach hinten', () => schieben(1));
+    karte.append(a, w);
+    return karte;
+  }));
+}
+
+function formular(i) {
+  nr = i; datei = '';
+  const k = d.kacheln[i] || {titel:'', link:'', text:'', bild:''};
+  $('form').reset();
+  $('fTitel').value = k.titel; $('fLink').value = k.link; $('fText').value = k.text;
+  $('fBild').value = k.bild.startsWith('data:') ? '' : k.bild;
+  if (k.bild.startsWith('data:')) datei = k.bild;
+  $('dlg').showModal();
+}
+
+// Bild verkleinern, damit die Datei klein bleibt
+$('fDatei').onchange = e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const img = new Image();
+  img.onload = () => {
+    const m = Math.min(1, 900 / Math.max(img.width, img.height));
+    const c = document.createElement('canvas');
+    c.width = img.width * m; c.height = img.height * m;
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    datei = c.toDataURL('image/webp', .82);
+    $('fBild').value = '';
+    URL.revokeObjectURL(img.src);
+  };
+  img.src = URL.createObjectURL(f);
+};
+
+$('form').onsubmit = () => {
+  let link = $('fLink').value.trim();
+  if (/^www\./i.test(link)) link = 'https://' + link;
+  const k = {titel:$('fTitel').value.trim(), link, text:$('fText').value, bild:$('fBild').value.trim() || datei};
+  if (nr < 0) d.kacheln.push(k); else d.kacheln[nr] = k;
+  merken(); zeigen();
+};
+
+document.querySelectorAll('[data-feld]').forEach(e =>
+  e.oninput = () => { d[e.dataset.feld] = e.innerText.trim(); merken(); });
+
+$('bAbbruch').onclick = () => $('dlg').close();
+$('bNeu').onclick = () => formular(-1);
+$('bEdit').onclick = () => { edit = !edit; $('bEdit').classList.toggle('an', edit); zeigen(); };
+$('bStil').onclick = () => {
+  const s = ['nacht', 'wald', 'hell'];
+  d.stil = s[(s.indexOf(d.stil) + 1) % s.length];
+  merken(); zeigen();
+};
+$('bVoll').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+
+$('bExport').onclick = () => {
+  const json = JSON.stringify(d).replace(/</g, '\\u003c');
+  const html = '<!DOCTYPE html>\n' + vorlage.replace(
+    /(<script type="application\/json" id="daten">)[\s\S]*?(<\/script>)/,
+    (_, a, b) => a + json + b);
+  const a = el('a');
+  a.href = URL.createObjectURL(new Blob([html], {type:'text/html'}));
+  a.download = 'index.html';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+
+const h = new Date().getHours();
+$('gruss').textContent = h < 11 ? 'Guten Morgen' : h < 18 ? 'Guten Tag' : 'Guten Abend';
+zeigen();
+</script>
+</body>
+</html>
