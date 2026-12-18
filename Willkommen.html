@@ -4,39 +4,52 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Willkommen</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600&family=Playfair+Display:wght@500;700&family=Lora:wght@400;600&family=Space+Grotesk:wght@300;500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#10131c;--karte:#1a1f2c;--gold:#d9ae4f;--text:#f1ead9;--leise:#aaa592}
-[data-stil="wald"]{--bg:#0f1c17;--karte:#172a22;--gold:#c9d77a}
-[data-stil="hell"]{--bg:#eef1f6;--karte:#fff;--gold:#8a6410;--text:#1c2233;--leise:#566076}
+:root{--bg:#10131c;--karte:#1a1f2c;--akz:#d9ae4f;--text:#f1ead9;--leise:#aaa592;
+--fk:'Bebas Neue',Impact,sans-serif;--ff:Barlow,system-ui,sans-serif;--r:160px 160px 14px 14px;--rb:150px 150px 8px 8px;
+--breite:300px;--bh:320px;--fs:17px;--ht:11;--gap:34px;--kopf:5vh;--ausr:center;--rahmen:2px;--kopfbild:none}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--text);font:300 17px/1.6 Barlow,system-ui,sans-serif;min-height:100vh}
+body{background:var(--bg);color:var(--text);font:300 var(--fs)/1.6 var(--ff);min-height:100vh}
+body[data-bg="verlauf"]{background:linear-gradient(160deg,var(--bg),color-mix(in srgb,var(--akz) 22%,var(--bg))) fixed}
+body[data-bg="punkte"]{background:radial-gradient(color-mix(in srgb,var(--akz) 30%,transparent) 1.5px,transparent 1.5px) 0 0/24px 24px,var(--bg)}
+body[data-bg="raster"]{background:linear-gradient(color-mix(in srgb,var(--akz) 14%,transparent) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,color-mix(in srgb,var(--akz) 14%,transparent) 1px,transparent 1px) 0 0/32px 32px,var(--bg)}
 nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:14px}
-button,.knopf{font:400 15px Barlow,sans-serif;background:transparent;color:var(--text);border:1px solid var(--gold);border-radius:30px;padding:7px 16px;cursor:pointer}
-button:hover,button.an{background:var(--gold);color:var(--bg)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-header{text-align:center;padding:5vh 20px 7vh;background:radial-gradient(ellipse 60% 75% at 50% 100%,color-mix(in srgb,var(--gold) 24%,transparent),transparent)}
-h1{font:400 clamp(3.2rem,11vw,8rem)/.95 'Bebas Neue',Impact,sans-serif;letter-spacing:.02em;overflow-wrap:anywhere}
-header p{font-size:1.25rem;max-width:36em;margin:14px auto 0}
-#gruss{color:var(--gold);font-size:1.4rem}
-main{display:flex;flex-wrap:wrap;justify-content:center;gap:34px;padding:30px 20px 60px;max-width:1200px;margin:auto}
-article{width:min(100%,300px);background:var(--karte);border-radius:160px 160px 14px 14px;padding:10px 10px 20px;text-align:center;transition:transform .25s,box-shadow .25s}
-article:hover{transform:translateY(-6px);box-shadow:0 14px 40px color-mix(in srgb,var(--gold) 30%,transparent)}
-article a{color:inherit;text-decoration:none;display:block}
-.bild{height:320px;border-radius:150px 150px 8px 8px;border:2px solid var(--gold);display:grid;place-items:center;overflow:hidden;font:4rem 'Bebas Neue',sans-serif;color:var(--gold)}
+button,.knopf{font:400 15px var(--ff);background:transparent;color:var(--text);border:1px solid var(--akz);border-radius:30px;padding:7px 16px;cursor:pointer;text-decoration:none}
+button:hover,button.an,.knopf:hover{background:var(--akz);color:var(--bg)}
+:focus-visible{outline:3px solid var(--akz);outline-offset:3px}
+header{text-align:center;padding:var(--kopf) 20px calc(var(--kopf) + 3vh);background:radial-gradient(ellipse 60% 75% at 50% 100%,color-mix(in srgb,var(--akz) 24%,transparent),transparent)}
+header.mitbild{background:linear-gradient(transparent 40%,var(--bg)),var(--kopfbild) center/cover;padding-top:calc(var(--kopf) + 8vh)}
+h1{font:400 min(calc(var(--ht)*1vw),calc(var(--ht)*.75rem))/.95 var(--fk);letter-spacing:.02em;overflow-wrap:anywhere}
+header p{font-size:1.25em;max-width:36em;margin:14px auto 0}
+#gruss{color:var(--akz);font:400 1.4em var(--fk)}
+main{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap);padding:30px 20px 60px;max-width:1300px;margin:auto}
+article{width:min(100%,var(--breite));background:var(--karte);border-radius:var(--r);padding:10px 10px 20px;text-align:var(--ausr);position:relative}
+.hover article{transition:transform .25s,box-shadow .25s}
+.hover article:hover{transform:translateY(-6px);box-shadow:0 14px 40px color-mix(in srgb,var(--akz) 30%,transparent)}
+article>a{color:inherit;text-decoration:none;display:block}
+.bild{height:var(--bh);border-radius:var(--rb);border:var(--rahmen) solid var(--akz);display:grid;place-items:center;overflow:hidden;font:4rem var(--fk);color:var(--akz)}
 .bild img{width:100%;height:100%;object-fit:cover}
-h2{font:400 2rem 'Bebas Neue',Impact,sans-serif;margin:14px 8px 4px;overflow-wrap:anywhere}
+.tag{position:absolute;top:18px;left:18px;background:var(--bg);color:var(--akz);border-radius:20px;padding:2px 12px;font-size:.85em}
+h2{font:400 2em var(--fk);margin:14px 8px 4px;overflow-wrap:anywhere}
 article p{color:var(--leise);padding:0 10px;white-space:pre-line;overflow-wrap:anywhere}
+.mehr{display:inline-block;margin-top:10px}
 .werkzeug{display:none;justify-content:center;gap:6px;margin-top:14px}
 .bearbeiten .werkzeug{display:flex}
 .nur{display:none}
 .bearbeiten .nur{display:inline-block}
-.bearbeiten [data-feld]{outline:1px dashed var(--gold);outline-offset:4px}
+.bearbeiten [data-feld]{outline:1px dashed var(--akz);outline-offset:4px}
 footer{text-align:center;color:var(--leise);padding:20px}
-dialog{margin:auto;width:min(94vw,440px);background:var(--karte);color:var(--text);border:1px solid var(--gold);border-radius:14px;padding:22px}
+dialog{margin:auto;width:min(94vw,460px);max-height:90vh;overflow:auto;background:var(--karte);color:var(--text);border:1px solid var(--akz);border-radius:14px;padding:22px}
 dialog::backdrop{background:#000a}
+dialog h3{font:400 1.6em var(--fk);margin:14px 0 8px;color:var(--akz)}
 label{display:block;margin-bottom:12px}
-input,textarea{display:block;width:100%;margin-top:4px;padding:8px;font:inherit;background:var(--bg);color:var(--text);border:1px solid var(--leise);border-radius:8px}
+label.z{display:flex;justify-content:space-between;align-items:center;gap:10px}
+label.z>:last-child{width:55%;margin:0}
+input,textarea,select{display:block;width:100%;margin-top:4px;padding:8px;font:inherit;background:var(--bg);color:var(--text);border:1px solid var(--leise);border-radius:8px}
+input[type=checkbox]{width:22px;height:22px}
+input[type=color]{padding:2px;height:38px}
+.reihe{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -45,10 +58,11 @@ input,textarea{display:block;width:100%;margin-top:4px;padding:8px;font:inherit;
   <button id="bEdit">✏️ Bearbeiten</button>
   <button id="bNeu" class="nur">＋ Neue Kachel</button>
   <button id="bExport" class="nur">💾 Seite speichern</button>
-  <button id="bStil">🎨 Stil</button>
+  <button id="bEinst">⚙️ Einstellungen</button>
+  <button id="bStil" title="Nächstes Farbthema">🎨 Thema</button>
   <button id="bVoll">⛶ Vollbild</button>
 </nav>
-<header>
+<header id="kopf">
   <p id="gruss"></p>
   <h1 data-feld="titel"></h1>
   <p data-feld="text"></p>
@@ -63,19 +77,89 @@ input,textarea{display:block;width:100%;margin-top:4px;padding:8px;font:inherit;
     <label>Titel<input id="fTitel" required></label>
     <label>Link<input id="fLink" placeholder="https://…"></label>
     <label>Beschreibung<textarea id="fText" rows="3"></textarea></label>
+    <label>Kleines Etikett auf dem Bild (z. B. 🌟 oder „Neu“)<input id="fTag" maxlength="20"></label>
+    <label>Knopf-Text unter der Beschreibung (leer = kein Knopf)<input id="fKnopf" maxlength="30"></label>
     <button>Übernehmen</button>
     <button type="button" id="bAbbruch">Abbrechen</button>
   </form>
 </dialog>
 
-<script type="application/json" id="daten">{"zeit":0,"stil":"nacht","titel":"Willkommen zu Hause","text":"Schön, dass du da bist. Hier findest du meine Lieblingsorte, Projekte und Bilder.","fuss":"Mit Liebe gemacht","kacheln":[{"titel":"Meine Projekte","link":"https://github.com/juppijo","text":"Alles, was ich gebaut habe.","bild":""},{"titel":"Fotoalbum","link":"","text":"Hier kommt dein schönstes Bild hin.","bild":""},{"titel":"Musik","link":"","text":"Klänge, Instrumente und Lieder.","bild":""}]}</script>
+<dialog id="einst">
+  <div id="einstListe"></div>
+  <div class="reihe">
+    <button id="eFertig">Fertig</button>
+    <button id="eSichern">Daten sichern</button>
+    <button id="eLaden">Daten laden</button>
+    <button id="eReset">Einstellungen zurücksetzen</button>
+  </div>
+  <input type="file" id="eDatei" accept=".json" hidden>
+</dialog>
+
+<script type="application/json" id="daten">{"zeit":0,"titel":"Willkommen zu Hause","text":"Schön, dass du da bist. Hier findest du meine Lieblingsorte, Projekte und Bilder.","fuss":"Mit Liebe gemacht","e":{},"kacheln":[{"titel":"Meine Projekte","link":"https://github.com/juppijo","text":"Alles, was ich gebaut habe.","bild":"","tag":"💻","knopf":"Ansehen"},{"titel":"Fotoalbum","link":"","text":"Hier kommt dein schönstes Bild hin.","bild":"","tag":"","knopf":""},{"titel":"Musik","link":"","text":"Klänge, Instrumente und Lieder.","bild":"","tag":"🎵","knopf":""}]}</script>
 
 <script>
 const vorlage = document.documentElement.outerHTML;
 const $ = id => document.getElementById(id);
-const KEY = 'willkommen:' + location.pathname;
+
+const THEMEN = {
+  nacht:['Nacht & Gold','#10131c','#1a1f2c','#d9ae4f','#f1ead9','#aaa592'],
+  wald:['Waldgrün','#0f1c17','#172a22','#c9d77a','#eaf0e2','#9fb09e'],
+  ozean:['Ozean','#0a1a2b','#112a42','#4fc3d9','#e6f3f8','#8fb0c0'],
+  sonne:['Sonnenuntergang','#2a1118','#3d1a24','#ff9a5c','#fff0e6','#c9a090'],
+  kosmos:['Kosmos','#140f2b','#211a45','#b79cff','#efeaff','#a79fc9'],
+  kontrast:['Hoher Kontrast','#000000','#111111','#ffe600','#ffffff','#cccccc'],
+  hell:['Hell & Bernstein','#eef1f6','#ffffff','#8a6410','#1c2233','#566076'],
+  rose:['Rosenblüte','#fbeff1','#ffffff','#c2456b','#3a1f28','#7d5c66'],
+  pergament:['Pergament','#f3e9d2','#fbf5e6','#7a4b1e','#2e2415','#6e5f46'],
+  minze:['Minze','#e9f5f0','#ffffff','#1d8a6a','#17302a','#52726a']
+};
+const SCHRIFTEN = {
+  klassisch:['Klassisch',"'Bebas Neue',Impact,sans-serif","Barlow,system-ui,sans-serif"],
+  elegant:['Elegant (Serif)',"'Playfair Display',Georgia,serif","Lora,Georgia,serif"],
+  modern:['Modern',"'Space Grotesk',system-ui,sans-serif","'Space Grotesk',system-ui,sans-serif"],
+  hand:['Handschrift',"Caveat,cursive","Barlow,system-ui,sans-serif"],
+  schlicht:['Schlicht (System)',"system-ui,sans-serif","system-ui,sans-serif"]
+};
+const FORMEN = {
+  bogen:['Torbogen','160px 160px 14px 14px','150px 150px 8px 8px'],
+  rund:['Abgerundet','26px','18px'],
+  pille:['Pille','60px','50px'],
+  eckig:['Eckig','0','0']
+};
+const STAND = {thema:'nacht',akzent:'',schrift:'klassisch',form:'bogen',bg:'glatt',rahmen:true,hover:true,ausr:'center',
+  breite:300,bh:320,fs:17,ht:11,gap:34,kopf:5,gruss:true,grusstext:'',kopfbild:'',tab:'neu',fuss:true,tabtitel:'Willkommen'};
+const paare = o => Object.entries(o).map(([k,v]) => [k,v[0]]);
+const OPT = [
+ ['Farben & Stil'],
+ ['thema','Farbthema','sel',paare(THEMEN)],
+ ['akzent','Eigene Akzentfarbe','color'],
+ ['bg','Hintergrund','sel',[['glatt','Glatt'],['verlauf','Verlauf'],['punkte','Punkte'],['raster','Raster']]],
+ ['schrift','Schriftart','sel',paare(SCHRIFTEN)],
+ ['Kacheln'],
+ ['form','Kachel-Form','sel',paare(FORMEN)],
+ ['breite','Kachel-Breite','range',200,420],
+ ['bh','Bildhöhe','range',140,460],
+ ['gap','Abstand','range',10,60],
+ ['ausr','Text-Ausrichtung','sel',[['center','Zentriert'],['left','Links']]],
+ ['rahmen','Rahmen ums Bild','chk'],
+ ['hover','Schweben beim Darüberfahren','chk'],
+ ['tab','Links öffnen','sel',[['neu','Im neuen Tab'],['gleich','Im gleichen Tab']]],
+ ['Kopfbereich & Texte'],
+ ['ht','Titel-Größe','range',4,14],
+ ['fs','Schriftgröße','range',14,22],
+ ['kopf','Höhe des Kopfbereichs','range',2,20],
+ ['gruss','Gruß anzeigen','chk'],
+ ['grusstext','Eigener Gruß (leer = nach Tageszeit)','txt'],
+ ['kopfbild','Kopfbild (Adresse oder vom Gerät)','bild'],
+ ['fuss','Fußzeile anzeigen','chk'],
+ ['tabtitel','Titel im Browser-Tab','txt']
+];
+
 let d = JSON.parse($('daten').textContent);
+const KEY = 'willkommen:' + location.pathname;
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.zeit > d.zeit) d = s; } catch(e) {}
+if (d.stil && !(d.e && d.e.thema)) { d.e = d.e || {}; if (THEMEN[d.stil]) d.e.thema = d.stil; }
+d.e = Object.assign({}, STAND, d.e);
 let edit = false, nr = -1, datei = '';
 
 function merken() {
@@ -83,16 +167,46 @@ function merken() {
   try { localStorage.setItem(KEY, JSON.stringify(d)); }
   catch(e) { alert('Browser-Speicher voll oder gesperrt. Bitte „Seite speichern“ benutzen.'); }
 }
-
 function el(tag, klasse, text) {
   const e = document.createElement(tag);
   if (klasse) e.className = klasse;
   if (text) e.textContent = text;
   return e;
 }
+function klein(file, max, fertig) {
+  const img = new Image();
+  img.onload = () => {
+    const m = Math.min(1, max / Math.max(img.width, img.height));
+    const c = document.createElement('canvas');
+    c.width = img.width * m; c.height = img.height * m;
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    fertig(c.toDataURL('image/webp', .82));
+    URL.revokeObjectURL(img.src);
+  };
+  img.src = URL.createObjectURL(file);
+}
+
+function stilAnwenden() {
+  const e = d.e, T = THEMEN[e.thema] || THEMEN.nacht, S = SCHRIFTEN[e.schrift] || SCHRIFTEN.klassisch, F = FORMEN[e.form] || FORMEN.bogen;
+  const r = document.documentElement.style, v = (k, w) => r.setProperty('--' + k, w);
+  v('bg', T[1]); v('karte', T[2]); v('akz', e.akzent || T[3]); v('text', T[4]); v('leise', T[5]);
+  v('fk', S[1]); v('ff', S[2]); v('r', F[1]); v('rb', F[2]);
+  v('breite', e.breite + 'px'); v('bh', e.bh + 'px'); v('fs', e.fs + 'px'); v('ht', e.ht);
+  v('gap', e.gap + 'px'); v('kopf', e.kopf + 'vh'); v('ausr', e.ausr); v('rahmen', e.rahmen ? '2px' : '0px');
+  const bild = e.kopfbild ? 'url("' + e.kopfbild.replace(/["\\\n]/g, encodeURIComponent) + '")' : 'none';
+  v('kopfbild', bild);
+  $('kopf').classList.toggle('mitbild', !!e.kopfbild);
+  document.body.dataset.bg = e.bg;
+  document.body.classList.toggle('hover', e.hover);
+  document.title = e.tabtitel || 'Willkommen';
+  const h = new Date().getHours();
+  $('gruss').textContent = e.grusstext || (h < 11 ? 'Guten Morgen' : h < 18 ? 'Guten Tag' : 'Guten Abend');
+  $('gruss').hidden = !e.gruss;
+  document.querySelector('footer').hidden = !e.fuss && !edit;
+}
 
 function zeigen() {
-  document.documentElement.dataset.stil = d.stil;
+  stilAnwenden();
   document.body.classList.toggle('bearbeiten', edit);
   document.querySelectorAll('[data-feld]').forEach(e => {
     e.textContent = d[e.dataset.feld];
@@ -100,9 +214,14 @@ function zeigen() {
   });
   $('galerie').replaceChildren(...d.kacheln.map((k, i) => {
     const karte = el('article'), a = el('a'), bild = el('div', 'bild', k.bild ? '' : k.titel[0]);
-    if (k.link && !/^\s*javascript:/i.test(k.link)) { a.href = k.link; a.target = '_blank'; a.rel = 'noopener'; }
+    if (k.link && !/^\s*javascript:/i.test(k.link)) {
+      a.href = k.link;
+      if (d.e.tab === 'neu') { a.target = '_blank'; a.rel = 'noopener'; }
+    }
     if (k.bild) { const img = el('img'); img.src = k.bild; img.alt = k.titel; bild.append(img); }
     a.append(bild, el('h2', '', k.titel), el('p', '', k.text));
+    if (k.knopf) { const m = el('span', 'knopf mehr', k.knopf); a.append(m); }
+    if (k.tag) karte.append(el('span', 'tag', k.tag));
     const w = el('div', 'werkzeug');
     const knopf = (t, name, f) => { const b = el('button', '', t); b.title = name; b.onclick = () => f(b); w.append(b); };
     const schieben = r => {
@@ -113,78 +232,120 @@ function zeigen() {
     };
     knopf('◀', 'Nach vorne', () => schieben(-1));
     knopf('✏️', 'Ändern', () => formular(i));
+    knopf('📄', 'Duplizieren', () => { d.kacheln.splice(i + 1, 0, {...k}); merken(); zeigen(); });
     knopf('🗑', 'Löschen', b => {
       if (b.textContent !== 'Sicher?') { b.textContent = 'Sicher?'; return; }
       d.kacheln.splice(i, 1); merken(); zeigen();
     });
     knopf('▶', 'Nach hinten', () => schieben(1));
-    karte.append(a, w);
+    karte.prepend(a); karte.append(w);
     return karte;
   }));
 }
 
 function formular(i) {
   nr = i; datei = '';
-  const k = d.kacheln[i] || {titel:'', link:'', text:'', bild:''};
+  const k = d.kacheln[i] || {titel:'', link:'', text:'', bild:'', tag:'', knopf:''};
   $('form').reset();
   $('fTitel').value = k.titel; $('fLink').value = k.link; $('fText').value = k.text;
+  $('fTag').value = k.tag || ''; $('fKnopf').value = k.knopf || '';
   $('fBild').value = k.bild.startsWith('data:') ? '' : k.bild;
   if (k.bild.startsWith('data:')) datei = k.bild;
   $('dlg').showModal();
 }
-
-// Bild verkleinern, damit die Datei klein bleibt
-$('fDatei').onchange = e => {
-  const f = e.target.files[0];
-  if (!f) return;
-  const img = new Image();
-  img.onload = () => {
-    const m = Math.min(1, 900 / Math.max(img.width, img.height));
-    const c = document.createElement('canvas');
-    c.width = img.width * m; c.height = img.height * m;
-    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-    datei = c.toDataURL('image/webp', .82);
-    $('fBild').value = '';
-    URL.revokeObjectURL(img.src);
-  };
-  img.src = URL.createObjectURL(f);
-};
-
+$('fDatei').onchange = e => { if (e.target.files[0]) klein(e.target.files[0], 900, u => { datei = u; $('fBild').value = ''; }); };
 $('form').onsubmit = () => {
   let link = $('fLink').value.trim();
   if (/^www\./i.test(link)) link = 'https://' + link;
-  const k = {titel:$('fTitel').value.trim(), link, text:$('fText').value, bild:$('fBild').value.trim() || datei};
+  const k = {titel:$('fTitel').value.trim(), link, text:$('fText').value, bild:$('fBild').value.trim() || datei,
+    tag:$('fTag').value.trim(), knopf:$('fKnopf').value.trim()};
   if (nr < 0) d.kacheln.push(k); else d.kacheln[nr] = k;
   merken(); zeigen();
+};
+$('bAbbruch').onclick = () => $('dlg').close();
+
+// Einstellungen
+function einstBauen() {
+  const box = $('einstListe'); box.replaceChildren(el('h3', '', 'Einstellungen'));
+  OPT.forEach(([k, t, typ, a, b]) => {
+    if (!t) { box.append(el('h3', '', k)); return; }
+    const l = el('label', 'z'); l.append(el('span', '', t));
+    let c;
+    if (typ === 'sel') {
+      c = el('select');
+      a.forEach(([v, n]) => { const o = el('option', '', n); o.value = v; c.append(o); });
+      c.value = d.e[k];
+    } else if (typ === 'range') {
+      c = el('input'); c.type = 'range'; c.min = a; c.max = b; c.value = d.e[k];
+    } else if (typ === 'chk') {
+      c = el('input'); c.type = 'checkbox'; c.checked = d.e[k];
+    } else if (typ === 'color') {
+      c = el('input'); c.type = 'color';
+      c.value = d.e.akzent || (THEMEN[d.e.thema] || THEMEN.nacht)[3];
+    } else if (typ === 'bild') {
+      c = el('div');
+      const u = el('input'); u.value = d.e.kopfbild.startsWith('data:') ? '' : d.e.kopfbild; u.placeholder = 'https://…';
+      const f = el('input'); f.type = 'file'; f.accept = 'image/*';
+      const x = el('button', '', 'Entfernen'); x.type = 'button';
+      u.oninput = () => { d.e.kopfbild = u.value.trim(); merken(); zeigen(); };
+      f.onchange = () => f.files[0] && klein(f.files[0], 1600, s => { d.e.kopfbild = s; u.value = ''; merken(); zeigen(); });
+      x.onclick = () => { d.e.kopfbild = ''; u.value = ''; merken(); zeigen(); };
+      c.append(u, f, x); l.append(c); box.append(l); return;
+    } else { c = el('input'); c.value = d.e[k]; }
+    c.oninput = () => {
+      d.e[k] = typ === 'chk' ? c.checked : typ === 'range' ? +c.value : c.value;
+      if (k === 'thema') { d.e.akzent = ''; }
+      merken(); zeigen();
+    };
+    l.append(c); box.append(l);
+    if (typ === 'color') {
+      const x = el('button', '', 'Standard'); x.type = 'button'; x.onclick = () => { d.e.akzent = ''; merken(); zeigen(); einstBauen(); };
+      l.append(x);
+    }
+  });
+}
+$('bEinst').onclick = () => { einstBauen(); $('einst').showModal(); };
+$('eFertig').onclick = () => $('einst').close();
+$('eReset').onclick = e => {
+  if (e.target.textContent !== 'Sicher?') { e.target.textContent = 'Sicher?'; return; }
+  e.target.textContent = 'Einstellungen zurücksetzen';
+  d.e = {...STAND}; merken(); zeigen(); einstBauen();
+};
+function laden(name, text, typ) {
+  const a = el('a'); a.href = URL.createObjectURL(new Blob([text], {type:typ})); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+$('eSichern').onclick = () => laden('willkommen-daten.json', JSON.stringify(d), 'application/json');
+$('eLaden').onclick = () => $('eDatei').click();
+$('eDatei').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => {
+    try {
+      const n = JSON.parse(t);
+      if (!Array.isArray(n.kacheln)) throw 0;
+      d = n; d.e = Object.assign({}, STAND, d.e); merken(); zeigen(); einstBauen();
+    } catch(x) { alert('Diese Datei konnte nicht gelesen werden.'); }
+  });
 };
 
 document.querySelectorAll('[data-feld]').forEach(e =>
   e.oninput = () => { d[e.dataset.feld] = e.innerText.trim(); merken(); });
-
-$('bAbbruch').onclick = () => $('dlg').close();
 $('bNeu').onclick = () => formular(-1);
 $('bEdit').onclick = () => { edit = !edit; $('bEdit').classList.toggle('an', edit); zeigen(); };
 $('bStil').onclick = () => {
-  const s = ['nacht', 'wald', 'hell'];
-  d.stil = s[(s.indexOf(d.stil) + 1) % s.length];
+  const s = Object.keys(THEMEN);
+  d.e.thema = s[(s.indexOf(d.e.thema) + 1) % s.length]; d.e.akzent = '';
   merken(); zeigen();
 };
 $('bVoll').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
-
 $('bExport').onclick = () => {
   const json = JSON.stringify(d).replace(/</g, '\\u003c');
-  const html = '<!DOCTYPE html>\n' + vorlage.replace(
-    /(<script type="application\/json" id="daten">)[\s\S]*?(<\/script>)/,
-    (_, a, b) => a + json + b);
-  const a = el('a');
-  a.href = URL.createObjectURL(new Blob([html], {type:'text/html'}));
-  a.download = 'index.html';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  const titel = (d.e.tabtitel || 'Willkommen').replace(/[<>&]/g, '');
+  const html = '<!DOCTYPE html>\n' + vorlage
+    .replace(/(<script type="application\/json" id="daten">)[\s\S]*?(<\/script>)/, (_, a, b) => a + json + b)
+    .replace(/<title>[\s\S]*?<\/title>/, '<title>' + titel + '</title>');
+  laden('index.html', html, 'text/html');
 };
-
-const h = new Date().getHours();
-$('gruss').textContent = h < 11 ? 'Guten Morgen' : h < 18 ? 'Guten Tag' : 'Guten Abend';
 zeigen();
 </script>
 </body>

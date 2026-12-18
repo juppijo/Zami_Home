@@ -287,6 +287,12 @@
                     <span id="editModeLabel">Bearbeiten</span>
                 </button>
 
+                <!-- Als fertige HTML speichern (im Bearbeiten-Modus sichtbar) -->
+                <button type="button" id="exportHtmlToolbarBtn" title="Als fertige HTML-Datei speichern" class="hidden accent-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium items-center gap-1.5 shadow-sm">
+                    <i data-lucide="file-code-2" class="w-4 h-4"></i>
+                    <span class="hidden md:inline">Als HTML speichern</span>
+                </button>
+
                 <!-- Neue Kachel Button -->
                 <button type="button" id="addTileBtn" class="accent-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-sm">
                     <i data-lucide="plus" class="w-4 h-4"></i>
@@ -481,6 +487,20 @@
 
                 <hr style="border-color: var(--glass-border);">
 
+                <!-- Fertige HTML-Datei speichern -->
+                <div class="space-y-3">
+                    <h3 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Fertige Webseite speichern</h3>
+                    <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+                        Lädt diese Seite inklusive aller deiner Karten, Bilder (auch hochgeladener), Links, Texte, Kategorien und deines aktiven Themes als eigenständige, sofort lauffähige HTML-Datei herunter.
+                    </p>
+                    <button type="button" id="exportHtmlBtn" class="w-full accent-btn px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 shadow-md">
+                        <i data-lucide="file-code-2" class="w-4 h-4"></i>
+                        Als fertige HTML speichern
+                    </button>
+                </div>
+
+                <hr style="border-color: var(--glass-border);">
+
                 <!-- JSON Export / Import -->
                 <div class="space-y-3">
                     <h3 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Datensicherung (JSON)</h3>
@@ -626,6 +646,7 @@
         const tileCountInfo = document.getElementById('tileCountInfo');
         const toggleEditModeBtn = document.getElementById('toggleEditModeBtn');
         const editModeLabel = document.getElementById('editModeLabel');
+        const exportHtmlToolbarBtn = document.getElementById('exportHtmlToolbarBtn');
 
         // Modals
         const tileModal = document.getElementById('tileModal');
@@ -652,6 +673,12 @@
         // Zustand laden & speichern
         function loadState() {
             try {
+                // Falls die Seite als fertige HTML exportiert wurde, eingebetteten Stand zuerst prüfen
+                const embeddedEl = document.getElementById('__EXPORTED_STATE__');
+                const embeddedState = embeddedEl && embeddedEl.textContent.trim()
+                    ? JSON.parse(embeddedEl.textContent)
+                    : null;
+
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
                     const parsed = JSON.parse(raw);
@@ -663,6 +690,14 @@
                             tiles: parsed.tiles
                         };
                     }
+                }
+                if (embeddedState && Array.isArray(embeddedState.tiles)) {
+                    return {
+                        theme: embeddedState.theme || 'cosmic',
+                        title: embeddedState.title || DEFAULT_DATA.title,
+                        subtitle: embeddedState.subtitle || DEFAULT_DATA.subtitle,
+                        tiles: embeddedState.tiles
+                    };
                 }
             } catch (err) {
                 console.warn('Konnte gespeicherten Zustand nicht laden:', err);
@@ -891,6 +926,8 @@
                 toggleEditModeBtn.style.color = '#ffffff';
                 toggleEditModeBtn.style.borderColor = 'transparent';
                 editModeLabel.textContent = 'Fertig';
+                exportHtmlToolbarBtn.classList.remove('hidden');
+                exportHtmlToolbarBtn.classList.add('flex');
                 editHintBanner.classList.remove('hidden');
                 pageTitleEl.contentEditable = 'true';
                 pageSubtitleEl.contentEditable = 'true';
@@ -901,6 +938,8 @@
                 toggleEditModeBtn.style.color = 'var(--text-primary)';
                 toggleEditModeBtn.style.borderColor = 'var(--glass-border)';
                 editModeLabel.textContent = 'Bearbeiten';
+                exportHtmlToolbarBtn.classList.add('hidden');
+                exportHtmlToolbarBtn.classList.remove('flex');
                 editHintBanner.classList.add('hidden');
                 pageTitleEl.contentEditable = 'false';
                 pageSubtitleEl.contentEditable = 'false';
@@ -1172,6 +1211,95 @@
             URL.revokeObjectURL(url);
             showToast('Backup heruntergeladen');
         });
+
+        // Als fertige, eigenständige HTML-Datei speichern
+        function exportStandaloneHtml() {
+            // Aktuelle Texte sicher übernehmen (falls im Bearbeiten-Modus geändert)
+            const exportState = {
+                theme: state.theme,
+                title: (isEditMode ? pageTitleEl.textContent.trim() : state.title) || DEFAULT_DATA.title,
+                subtitle: (isEditMode ? pageSubtitleEl.textContent.trim() : state.subtitle) || DEFAULT_DATA.subtitle,
+                tiles: state.tiles
+            };
+
+            // Dokument klonen, damit die laufende Seite unberührt bleibt
+            const cloneDoc = document.documentElement.cloneNode(true);
+            cloneDoc.setAttribute('data-theme', exportState.theme);
+
+            // Bearbeitungsmodus im Export sauber zurücksetzen
+            const clonedEditHint = cloneDoc.querySelector('#editHintBanner');
+            if (clonedEditHint) clonedEditHint.classList.add('hidden');
+            const clonedExportToolbarBtn = cloneDoc.querySelector('#exportHtmlToolbarBtn');
+            if (clonedExportToolbarBtn) {
+                clonedExportToolbarBtn.classList.add('hidden');
+                clonedExportToolbarBtn.classList.remove('flex');
+            }
+            const clonedSettingsModal = cloneDoc.querySelector('#settingsModal');
+            if (clonedSettingsModal) {
+                clonedSettingsModal.classList.add('hidden');
+                clonedSettingsModal.classList.remove('flex');
+            }
+            const clonedTileModal = cloneDoc.querySelector('#tileModal');
+            if (clonedTileModal) {
+                clonedTileModal.classList.add('hidden');
+                clonedTileModal.classList.remove('flex');
+            }
+            const clonedTitle = cloneDoc.querySelector('#pageTitle');
+            if (clonedTitle) {
+                clonedTitle.textContent = exportState.title;
+                clonedTitle.contentEditable = 'false';
+                clonedTitle.classList.remove('ring-2', 'ring-sky-400/50', 'px-2');
+            }
+            const clonedSubtitle = cloneDoc.querySelector('#pageSubtitle');
+            if (clonedSubtitle) {
+                clonedSubtitle.textContent = exportState.subtitle;
+                clonedSubtitle.contentEditable = 'false';
+                clonedSubtitle.classList.remove('ring-2', 'ring-sky-400/50', 'px-2', 'py-1');
+            }
+            const clonedGrid = cloneDoc.querySelector('#tilesGrid');
+            if (clonedGrid) clonedGrid.innerHTML = '';
+
+            // Alten eingebetteten Zustand entfernen & aktuellen Zustand einbetten
+            const oldEmbedded = cloneDoc.querySelector('#__EXPORTED_STATE__');
+            if (oldEmbedded) oldEmbedded.remove();
+
+            const stateScript = document.createElement('script');
+            stateScript.id = '__EXPORTED_STATE__';
+            stateScript.type = 'application/json';
+            // Sicheres Escaping für schließende script-Tags innerhalb von JSON
+            stateScript.textContent = JSON.stringify(exportState).replace(new RegExp('<\\/scr' + 'ipt', 'gi'), '<\\\\/script');
+
+            const clonedBody = cloneDoc.querySelector('body');
+            if (clonedBody) {
+                clonedBody.insertBefore(stateScript, clonedBody.firstChild);
+            }
+
+            // Eigenen localStorage-Key pro Export erzeugen, damit beim Öffnen sofort der gespeicherte Stand erscheint
+            const uniqueStorageKey = 'welcome_portal_state_' + Date.now();
+            cloneDoc.querySelectorAll('script').forEach(s => {
+                if (!s.src && s.id !== '__EXPORTED_STATE__' && s.textContent.includes("const STORAGE_KEY = 'welcome_portal_state_")) {
+                    s.textContent = s.textContent.replace(
+                        /const STORAGE_KEY = 'welcome_portal_state_[^']*';/,
+                        `const STORAGE_KEY = '${uniqueStorageKey}';`
+                    );
+                }
+            });
+
+            const finalHtml = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+            const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'meine-home-page.html';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast('Fertige HTML-Datei gespeichert!');
+        }
+
+        document.getElementById('exportHtmlBtn').addEventListener('click', exportStandaloneHtml);
+        exportHtmlToolbarBtn.addEventListener('click', exportStandaloneHtml);
 
         // JSON Import
         document.getElementById('importJsonInput').addEventListener('change', e => {
