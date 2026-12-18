@@ -3,9 +3,9 @@
     "quelle": "links_cl2.json (https://github.com/juppijo)",
     "aktualisiert_am": "2026-12-18",
     "gesamtanzahl_bereiche": 18,
-    "gesamtanzahl_html_dateien": 670,
+    "gesamtanzahl_html_dateien": 671,
     "sortierung": "Bereich -> Unterbereich -> Alphabetisch (Dateiname)",
-    "gesamtanzahl_favoriten": 9,
+    "gesamtanzahl_favoriten": 10,
     "bereichsfarben": {
       "Autogenes-Training": "#38bdf8",
       "Bilder": "#f472b6",
@@ -592,18 +592,6 @@
               "verwendung": "Kerze 12p"
             },
             {
-              "dateiname": "Kerze_T.html",
-              "pfad": "RGB_K_T/Kerze_T.html",
-              "url": "https://juppijo.github.io/ESP32-S3/RGB_K_T/Kerze_T.html",
-              "verwendung": "Kerze mit Timer"
-            },
-            {
-              "dateiname": "Kerze_T_4LEDs.html",
-              "pfad": "RGB_K_T/Kerze_T_4LEDs.html",
-              "url": "https://juppijo.github.io/ESP32-S3/RGB_K_T/Kerze_T_4LEDs.html",
-              "verwendung": "Kerze T 4LEDs"
-            },
-            {
               "dateiname": "Kerze_T_4LEDs_v2.html",
               "pfad": "RGB_K_T/Kerze_T_4LEDs_v2.html",
               "url": "https://juppijo.github.io/ESP32-S3/RGB_K_T/Kerze_T_4LEDs_v2.html",
@@ -620,6 +608,18 @@
               "pfad": "RGB_K_T/Kerze_T_4LEDs_v4.html",
               "url": "https://juppijo.github.io/ESP32-S3/RGB_K_T/Kerze_T_4LEDs_v4.html",
               "verwendung": "Kerze T 4LEDs v4"
+            },
+            {
+              "dateiname": "Kerze_T_4LEDs.html",
+              "pfad": "RGB_K_T/Kerze_T_4LEDs.html",
+              "url": "https://juppijo.github.io/ESP32-S3/RGB_K_T/Kerze_T_4LEDs.html",
+              "verwendung": "Kerze T 4LEDs"
+            },
+            {
+              "dateiname": "Kerze_T.html",
+              "pfad": "RGB_K_T/Kerze_T.html",
+              "url": "https://juppijo.github.io/ESP32-S3/RGB_K_T/Kerze_T.html",
+              "verwendung": "Kerze mit Timer"
             }
           ]
         },
@@ -663,28 +663,28 @@
               "verwendung": "Linux Web Midi Serial Bridge"
             },
             {
-              "dateiname": "Midi-Jo-H_Connect.html",
-              "pfad": "Sound/Midi-Jo-H_Connect.html",
-              "url": "https://juppijo.github.io/ESP32-S3/Sound/Midi-Jo-H_Connect.html",
-              "verwendung": "Midi Jo H Connect"
-            },
-            {
               "dateiname": "Midi-Jo-H_Connect_sf2.html",
               "pfad": "Sound/Midi-Jo-H_Connect_sf2.html",
               "url": "https://juppijo.github.io/ESP32-S3/Sound/Midi-Jo-H_Connect_sf2.html",
               "verwendung": "Midi Jo H Connect sf2"
             },
             {
-              "dateiname": "Midi-Jo-H_Studio.html",
-              "pfad": "Sound/Midi-Jo-H_Studio.html",
-              "url": "https://juppijo.github.io/ESP32-S3/Sound/Midi-Jo-H_Studio.html",
-              "verwendung": "Midi Jo H Studio"
+              "dateiname": "Midi-Jo-H_Connect.html",
+              "pfad": "Sound/Midi-Jo-H_Connect.html",
+              "url": "https://juppijo.github.io/ESP32-S3/Sound/Midi-Jo-H_Connect.html",
+              "verwendung": "Midi Jo H Connect"
             },
             {
               "dateiname": "Midi-Jo-H_Studio_G.html",
               "pfad": "Sound/Midi-Jo-H_Studio_G.html",
               "url": "https://juppijo.github.io/ESP32-S3/Sound/Midi-Jo-H_Studio_G.html",
               "verwendung": "Midi Jo H Studio (KI-Variante)"
+            },
+            {
+              "dateiname": "Midi-Jo-H_Studio.html",
+              "pfad": "Sound/Midi-Jo-H_Studio.html",
+              "url": "https://juppijo.github.io/ESP32-S3/Sound/Midi-Jo-H_Studio.html",
+              "verwendung": "Midi Jo H Studio"
             },
             {
               "dateiname": "Midi-Jo-H_WLAN.html",
@@ -2218,16 +2218,16 @@
               "verwendung": "2D Wellen Beugungssimulation Punktloch"
             },
             {
-              "dateiname": "Welle_360_lichtquelle.html",
-              "pfad": "WRTZ_Rel/Welle_360_lichtquelle.html",
-              "url": "https://juppijo.github.io/WRZT/WRTZ_Rel/Welle_360_lichtquelle.html",
-              "verwendung": "Welle 360 lichtquelle"
-            },
-            {
               "dateiname": "Welle__beschleunigt_relativ.html",
               "pfad": "WRTZ_Rel/Welle__beschleunigt_relativ.html",
               "url": "https://juppijo.github.io/WRZT/WRTZ_Rel/Welle__beschleunigt_relativ.html",
               "verwendung": "Welle beschleunigt relativ"
+            },
+            {
+              "dateiname": "Welle_360_lichtquelle.html",
+              "pfad": "WRTZ_Rel/Welle_360_lichtquelle.html",
+              "url": "https://juppijo.github.io/WRZT/WRTZ_Rel/Welle_360_lichtquelle.html",
+              "verwendung": "Welle 360 lichtquelle"
             },
             {
               "dateiname": "Welle_beschleunigten_Quelle.html",
@@ -2248,16 +2248,16 @@
               "verwendung": "Wrzt 3D Visualisierung Wellenfronten Bugwinkel Alpha"
             },
             {
-              "dateiname": "WRZT_Bugwelle.html",
-              "pfad": "WRTZ_Rel/WRZT_Bugwelle.html",
-              "url": "https://juppijo.github.io/WRZT/WRTZ_Rel/WRZT_Bugwelle.html",
-              "verwendung": "WRZT Bugwelle"
-            },
-            {
               "dateiname": "WRZT_Bugwelle_Traegheit_Kreis_Sim.html",
               "pfad": "WRTZ_Rel/WRZT_Bugwelle_Traegheit_Kreis_Sim.html",
               "url": "https://juppijo.github.io/WRZT/WRTZ_Rel/WRZT_Bugwelle_Traegheit_Kreis_Sim.html",
               "verwendung": "WRZT Bugwelle Traegheit Kreis Sim"
+            },
+            {
+              "dateiname": "WRZT_Bugwelle.html",
+              "pfad": "WRTZ_Rel/WRZT_Bugwelle.html",
+              "url": "https://juppijo.github.io/WRZT/WRTZ_Rel/WRZT_Bugwelle.html",
+              "verwendung": "WRZT Bugwelle"
             },
             {
               "dateiname": "wrzt_kr_ftegleichgewicht_traegheit.html",
@@ -3553,12 +3553,6 @@
               "verwendung": "Umwandler für Google-Drive-Links"
             },
             {
-              "dateiname": "EPUB-Reader_Cl2.html",
-              "pfad": "EPUB/EPUB-Reader_Cl2.html",
-              "url": "https://juppijo.github.io/Zami_Buecher/EPUB/EPUB-Reader_Cl2.html",
-              "verwendung": "EPUB-Reader Cl2"
-            },
-            {
               "dateiname": "epub_studio.html",
               "pfad": "EPUB/epub_studio.html",
               "url": "https://juppijo.github.io/Zami_Buecher/EPUB/epub_studio.html",
@@ -3569,6 +3563,12 @@
               "pfad": "EPUB/EPUB-Reader_Cl.html",
               "url": "https://juppijo.github.io/Zami_Buecher/EPUB/EPUB-Reader_Cl.html",
               "verwendung": "EPUB-Reader (KI-Variante)"
+            },
+            {
+              "dateiname": "EPUB-Reader_Cl2.html",
+              "pfad": "EPUB/EPUB-Reader_Cl2.html",
+              "url": "https://juppijo.github.io/Zami_Buecher/EPUB/EPUB-Reader_Cl2.html",
+              "verwendung": "EPUB-Reader Cl2"
             },
             {
               "dateiname": "EPUB-Reader-G.html",
@@ -3867,16 +3867,16 @@
               "verwendung": "Online Notizen"
             },
             {
-              "dateiname": "Notizbuch_Sicher.html",
-              "pfad": "Notizbuch_Sicher.html",
-              "url": "https://juppijo.github.io/Zami_Home/Notizbuch_Sicher.html",
-              "verwendung": "Notizbuch Sicher"
-            },
-            {
               "dateiname": "Notizbuch_Sicher_GH.html",
               "pfad": "Notizbuch_Sicher_GH.html",
               "url": "https://juppijo.github.io/Zami_Home/Notizbuch_Sicher_GH.html",
               "verwendung": "Notizbuch Sicher GH"
+            },
+            {
+              "dateiname": "Notizbuch_Sicher.html",
+              "pfad": "Notizbuch_Sicher.html",
+              "url": "https://juppijo.github.io/Zami_Home/Notizbuch_Sicher.html",
+              "verwendung": "Notizbuch Sicher"
             },
             {
               "dateiname": "notizwerk.html",
@@ -3915,7 +3915,14 @@
               "verwendung": "Willkommen"
             },
             {
-              "dateiname": "Willkommensseite.html",
+              "dateiname": "Willkommensseite_2.html",
+              "pfad": "Willkommensseite_2.html",
+              "url": "https://juppijo.github.io/Zami_Home/Willkommensseite_2.html",
+              "verwendung": "Willkommensseite 2",
+              "favorit": true
+            },
+            {
+              "dateiname": "Willkommensseite_kopie.html",
               "pfad": "Willkommensseite.html",
               "url": "https://juppijo.github.io/Zami_Home/Willkommensseite.html",
               "verwendung": "Willkommensseite"
@@ -4057,16 +4064,16 @@
               "verwendung": "3A-Programm (Kommunikation/Coaching)"
             },
             {
-              "dateiname": "5 Elemente Gewürz.html",
-              "pfad": "5 Elemente Gewürz.html",
-              "url": "https://juppijo.github.io/zaminia/5%20Elemente%20Gew%C3%BCrz.html",
-              "verwendung": "5 Elemente Gewürz"
-            },
-            {
               "dateiname": "5 Elemente – Gewürz - Org.html",
               "pfad": "5 Elemente – Gewürz - Org.html",
               "url": "https://juppijo.github.io/zaminia/5%20Elemente%20%E2%80%93%20Gew%C3%BCrz%20-%20Org.html",
               "verwendung": "5 Elemente – Gewürz - Org"
+            },
+            {
+              "dateiname": "5 Elemente Gewürz.html",
+              "pfad": "5 Elemente Gewürz.html",
+              "url": "https://juppijo.github.io/zaminia/5%20Elemente%20Gew%C3%BCrz.html",
+              "verwendung": "5 Elemente Gewürz"
             },
             {
               "dateiname": "5_elemente_gewürz_interaktiver_rechner_küchenassistent.html",
@@ -4166,17 +4173,17 @@
               "favorit": true
             },
             {
+              "dateiname": "Meine_Bilder.html",
+              "pfad": "Meine_Bilder.html",
+              "url": "https://juppijo.github.io/zaminia/Meine_Bilder.html",
+              "verwendung": "Meine Bilder"
+            },
+            {
               "dateiname": "Meine-Links.html",
               "pfad": "Meine-Links.html",
               "url": "https://juppijo.github.io/zaminia/Meine-Links.html",
               "verwendung": "Meine-Links",
               "favorit": true
-            },
-            {
-              "dateiname": "Meine_Bilder.html",
-              "pfad": "Meine_Bilder.html",
-              "url": "https://juppijo.github.io/zaminia/Meine_Bilder.html",
-              "verwendung": "Meine Bilder"
             },
             {
               "dateiname": "Migräne.html",
@@ -4336,10 +4343,10 @@
               "verwendung": "Go-Brettspiel in 3D"
             },
             {
-              "dateiname": "3D-Apfelmännchen.html",
-              "pfad": "3D-Apfelmännchen.html",
-              "url": "https://juppijo.github.io/ZenZamiSpiele-Co/3D-Apfelm%C3%A4nnchen.html",
-              "verwendung": "Apfelmännchen (Fraktal) in 2D/3D"
+              "dateiname": "3D_Wuerfel_Simulation_Pro.html",
+              "pfad": "3D_Wuerfel_Simulation_Pro.html",
+              "url": "https://juppijo.github.io/ZenZamiSpiele-Co/3D_Wuerfel_Simulation_Pro.html",
+              "verwendung": "3D Wuerfel Simulation Pro"
             },
             {
               "dateiname": "3D_Wuerfel_Simulation.html",
@@ -4348,10 +4355,10 @@
               "verwendung": "3D Wuerfel Simulation"
             },
             {
-              "dateiname": "3D_Wuerfel_Simulation_Pro.html",
-              "pfad": "3D_Wuerfel_Simulation_Pro.html",
-              "url": "https://juppijo.github.io/ZenZamiSpiele-Co/3D_Wuerfel_Simulation_Pro.html",
-              "verwendung": "3D Wuerfel Simulation Pro"
+              "dateiname": "3D-Apfelmännchen.html",
+              "pfad": "3D-Apfelmännchen.html",
+              "url": "https://juppijo.github.io/ZenZamiSpiele-Co/3D-Apfelm%C3%A4nnchen.html",
+              "verwendung": "Apfelmännchen (Fraktal) in 2D/3D"
             },
             {
               "dateiname": "4_4_Cube_Lab_S.html",
@@ -4516,6 +4523,12 @@
               "verwendung": "Zauberwürfel-Lab / Solver"
             },
             {
+              "dateiname": "Rubik’s Clock – Simulation.html",
+              "pfad": "Rubik’s Clock – Simulation.html",
+              "url": "https://juppijo.github.io/ZenZamiSpiele-Co/Rubik%E2%80%99s%20Clock%20%E2%80%93%20Simulation.html",
+              "verwendung": "Rubik’s Clock – Simulation"
+            },
+            {
               "dateiname": "Rubik's Cube Lab.html",
               "pfad": "Rubik's Cube Lab.html",
               "url": "https://juppijo.github.io/ZenZamiSpiele-Co/Rubik's%20Cube%20Lab.html",
@@ -4538,12 +4551,6 @@
               "pfad": "rubiks_solver.html",
               "url": "https://juppijo.github.io/ZenZamiSpiele-Co/rubiks_solver.html",
               "verwendung": "Zauberwürfel-Lab / Solver"
-            },
-            {
-              "dateiname": "Rubik’s Clock – Simulation.html",
-              "pfad": "Rubik’s Clock – Simulation.html",
-              "url": "https://juppijo.github.io/ZenZamiSpiele-Co/Rubik%E2%80%99s%20Clock%20%E2%80%93%20Simulation.html",
-              "verwendung": "Rubik’s Clock – Simulation"
             },
             {
               "dateiname": "Tangle – Kachelpuzzle mit Solver.html",
