@@ -13177,6 +13177,11 @@
         "comment": "Stylesheet zu „Bildsuche“"
       },
       {
+        "label": "Canva_Home.html",
+        "url": "https://juppijo.github.io/Zami_Home/Canva_Home.html",
+        "icon": "✨"
+      },
+      {
         "label": "Chat-Blue/Beispiel.json",
         "url": "https://juppijo.github.io/Zami_Home/Chat-Blue/Beispiel.json",
         "icon": "✨"
@@ -13661,6 +13666,16 @@
           "Editor"
         ],
         "comment": "Tabellen-Editor"
+      },
+      {
+        "label": "Willkommen.html",
+        "url": "https://juppijo.github.io/Zami_Home/Willkommen.html",
+        "icon": "✨"
+      },
+      {
+        "label": "Willkommensseite.html",
+        "url": "https://juppijo.github.io/Zami_Home/Willkommensseite.html",
+        "icon": "✨"
       },
       {
         "label": "Zami-Bild.html",

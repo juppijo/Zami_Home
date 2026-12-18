@@ -1,9 +1,9 @@
 {
   "meta": {
     "quelle": "links_cl2.json (https://github.com/juppijo)",
-    "aktualisiert_am": "2026-12-17",
+    "aktualisiert_am": "2026-12-18",
     "gesamtanzahl_bereiche": 18,
-    "gesamtanzahl_html_dateien": 667,
+    "gesamtanzahl_html_dateien": 670,
     "sortierung": "Bereich -> Unterbereich -> Alphabetisch (Dateiname)",
     "gesamtanzahl_favoriten": 9,
     "bereichsfarben": {
@@ -3746,6 +3746,12 @@
           "unterbereich": "Hauptverzeichnis",
           "dateien": [
             {
+              "dateiname": "Canva_Home.html",
+              "pfad": "Canva_Home.html",
+              "url": "https://juppijo.github.io/Zami_Home/Canva_Home.html",
+              "verwendung": "Canva Home"
+            },
+            {
               "dateiname": "ESP-links.html",
               "pfad": "ESP-links.html",
               "url": "https://juppijo.github.io/Zami_Home/ESP-links.html",
@@ -3901,6 +3907,18 @@
               "pfad": "Tabellen-Editor.html",
               "url": "https://juppijo.github.io/Zami_Home/Tabellen-Editor.html",
               "verwendung": "Tabellen-Editor"
+            },
+            {
+              "dateiname": "Willkommen.html",
+              "pfad": "Willkommen.html",
+              "url": "https://juppijo.github.io/Zami_Home/Willkommen.html",
+              "verwendung": "Willkommen"
+            },
+            {
+              "dateiname": "Willkommensseite.html",
+              "pfad": "Willkommensseite.html",
+              "url": "https://juppijo.github.io/Zami_Home/Willkommensseite.html",
+              "verwendung": "Willkommensseite"
             },
             {
               "dateiname": "Zami-Bild.html",
