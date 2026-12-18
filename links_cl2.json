@@ -13675,7 +13675,8 @@
       {
         "label": "Willkommensseite.html",
         "url": "https://juppijo.github.io/Zami_Home/Willkommensseite.html",
-        "icon": "✨"
+        "icon": "✨",
+        "hidden": false
       },
       {
         "label": "Zami-Bild.html",
@@ -14101,6 +14102,15 @@
         "label": "zen-links2.json",
         "url": "https://juppijo.github.io/Zami_Home/zen-links2.json",
         "icon": "✨"
+      },
+      {
+        "icon": "✨",
+        "label": "Willkommensseite_2.html",
+        "url": "https://juppijo.github.io/Zami_Home/Willkommensseite_2.html",
+        "fav": false,
+        "flag": null,
+        "tags": [],
+        "hidden": false
       }
     ]
   },
