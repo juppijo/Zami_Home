@@ -487,16 +487,16 @@
 
                 <hr style="border-color: var(--glass-border);">
 
-                <!-- Fertige HTML-Datei speichern -->
+                <!-- Sichtbarkeit des Bearbeiten-Buttons -->
                 <div class="space-y-3">
-                    <h3 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Fertige Webseite speichern</h3>
-                    <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
-                        Lädt diese Seite inklusive aller deiner Karten, Bilder (auch hochgeladener), Links, Texte, Kategorien und deines aktiven Themes als eigenständige, sofort lauffähige HTML-Datei herunter.
-                    </p>
-                    <button type="button" id="exportHtmlBtn" class="w-full accent-btn px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 shadow-md">
-                        <i data-lucide="file-code-2" class="w-4 h-4"></i>
-                        Als fertige HTML speichern
-                    </button>
+                    <h3 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Oberfläche</h3>
+                    <label for="showEditBtnToggle" class="flex items-center justify-between gap-3 cursor-pointer">
+                        <div>
+                            <div class="text-sm font-medium" style="color: var(--text-primary);">Bearbeiten-Button anzeigen</div>
+                            <p class="text-[11px]" style="color: var(--text-muted);">Tipp: Mit <kbd class="px-1.5 py-0.5 rounded bg-black/20 font-mono">Strg+E</kbd> (oder <kbd class="px-1.5 py-0.5 rounded bg-black/20 font-mono">Cmd+E</kbd>) jederzeit ein-/ausblendbar.</p>
+                        </div>
+                        <input type="checkbox" id="showEditBtnToggle" class="w-5 h-5 accent-sky-500 rounded cursor-pointer">
+                    </label>
                 </div>
 
                 <hr style="border-color: var(--glass-border);">
@@ -518,6 +518,20 @@
                         </label>
                         <input type="file" id="importJsonInput" accept="application/json" class="hidden">
                     </div>
+                </div>
+
+                <hr style="border-color: var(--glass-border);">
+
+                <!-- Als fertige HTML speichern -->
+                <div class="space-y-3">
+                    <h3 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Eigenständige Webseite</h3>
+                    <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+                        Speichere deine komplette Willkommensseite inklusive aller Karten, Bilder, Links und deines Themes als einzelne, sofort nutzbare HTML-Datei.
+                    </p>
+                    <button type="button" id="exportHtmlBtn" class="accent-btn w-full px-4 py-2.5 rounded-xl text-sm font-medium flex items-center justify-center gap-2 shadow-sm">
+                        <i data-lucide="file-code-2" class="w-4 h-4"></i>
+                        Als fertige HTML speichern
+                    </button>
                 </div>
 
                 <hr style="border-color: var(--glass-border);">
@@ -558,6 +572,11 @@
     </div>
 
     <script>
+        // Zentrale Steuerung: Auf true setzen, um die jeweiligen Buttons dauerhaft zu verstecken
+        const HIDE_EDIT_BUTTON = false;
+        const HIDE_ADD_BUTTON = false;
+        const HIDE_SETTINGS_BUTTON = false;
+
         // Harmonische Inline-SVG-Grafiken als sofort verfügbare Standardbilder
         function makeSvgDataUrl(c1, c2, c3, iconSvg) {
             const svg = `
@@ -586,6 +605,7 @@
 
         const DEFAULT_DATA = {
             theme: 'cosmic',
+            showEditButton: true,
             title: 'Willkommen zurück',
             subtitle: 'Deine persönliche Übersicht für Lieblingsseiten, Projekte, Inspirationen und wichtige Links. Klicke auf eine Karte, um sie direkt zu öffnen.',
             tiles: [
@@ -665,7 +685,7 @@
         const settingsModal = document.getElementById('settingsModal');
         const settingsTitleInput = document.getElementById('settingsTitleInput');
         const settingsSubtitleInput = document.getElementById('settingsSubtitleInput');
-
+        const showEditBtnToggle = document.getElementById('showEditBtnToggle');
         const confirmModal = document.getElementById('confirmModal');
         const confirmTitle = document.getElementById('confirmTitle');
         const confirmMessage = document.getElementById('confirmMessage');
@@ -685,6 +705,7 @@
                     if (parsed && Array.isArray(parsed.tiles)) {
                         return {
                             theme: parsed.theme || 'cosmic',
+                            showEditButton: parsed.showEditButton !== false,
                             title: parsed.title || DEFAULT_DATA.title,
                             subtitle: parsed.subtitle || DEFAULT_DATA.subtitle,
                             tiles: parsed.tiles
@@ -694,6 +715,7 @@
                 if (embeddedState && Array.isArray(embeddedState.tiles)) {
                     return {
                         theme: embeddedState.theme || 'cosmic',
+                        showEditButton: embeddedState.showEditButton !== false,
                         title: embeddedState.title || DEFAULT_DATA.title,
                         subtitle: embeddedState.subtitle || DEFAULT_DATA.subtitle,
                         tiles: embeddedState.tiles
@@ -906,7 +928,7 @@
                             </p>
                         </div>
                         <div class="mt-4 pt-3 border-t flex items-center justify-between text-xs font-medium" style="border-color: var(--glass-border); color: var(--accent);">
-                            <span class="truncate pr-2 opacity-85">${escapeHtml(safeLink.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</span>
+                            <span class="truncate max-w-[80%]">${escapeHtml(safeLink.replace(/^https?:\/\//i, '').replace(/\/$/, ''))}</span>
                             <i data-lucide="arrow-up-right" class="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
                         </div>
                     </a>
@@ -915,7 +937,43 @@
                 tilesGrid.appendChild(card);
             });
 
-            lucide.createIcons();
+            if (window.lucide && typeof lucide.createIcons === 'function') {
+                lucide.createIcons();
+            }
+        }
+
+        // Bearbeiten-Button sichtbar machen oder verstecken
+        function applyEditButtonVisibility(show) {
+            state.showEditButton = HIDE_EDIT_BUTTON ? false : Boolean(show);
+            toggleEditModeBtn.classList.toggle('hidden', !state.showEditButton);
+            toggleEditModeBtn.classList.toggle('flex', state.showEditButton);
+            if (!state.showEditButton && isEditMode) {
+                setEditMode(false);
+            }
+            if (showEditBtnToggle) {
+                showEditBtnToggle.checked = state.showEditButton;
+                showEditBtnToggle.disabled = HIDE_EDIT_BUTTON;
+            }
+            saveState();
+        }
+
+        // Sichtbarkeit für "+ Neue Karte" und "Einstellungen" anwenden
+        function applyToolbarButtonVisibility() {
+            const addTileBtn = document.getElementById('addTileBtn');
+            const emptyAddBtn = document.getElementById('emptyAddBtn');
+            const openSettingsBtn = document.getElementById('openSettingsBtn');
+
+            if (addTileBtn) {
+                addTileBtn.classList.toggle('hidden', HIDE_ADD_BUTTON);
+                addTileBtn.classList.toggle('flex', !HIDE_ADD_BUTTON);
+            }
+            if (emptyAddBtn) {
+                emptyAddBtn.classList.toggle('hidden', HIDE_ADD_BUTTON);
+                emptyAddBtn.classList.toggle('inline-flex', !HIDE_ADD_BUTTON);
+            }
+            if (openSettingsBtn) {
+                openSettingsBtn.classList.toggle('hidden', HIDE_SETTINGS_BUTTON);
+            }
         }
 
         // Bearbeitungsmodus umschalten
@@ -1166,29 +1224,22 @@
         document.getElementById('openSettingsBtn').addEventListener('click', () => {
             settingsTitleInput.value = state.title;
             settingsSubtitleInput.value = state.subtitle;
+            showEditBtnToggle.checked = state.showEditButton !== false;
             settingsModal.classList.remove('hidden');
             settingsModal.classList.add('flex');
         });
 
-        document.getElementById('closeSettingsBtn').addEventListener('click', () => {
-            settingsModal.classList.add('hidden');
-            settingsModal.classList.remove('flex');
+        showEditBtnToggle.addEventListener('change', () => {
+            applyEditButtonVisibility(showEditBtnToggle.checked);
+            showToast(showEditBtnToggle.checked ? 'Bearbeiten-Button eingeblendet' : 'Bearbeiten-Button versteckt');
         });
 
-        document.getElementById('saveHeaderSettingsBtn').addEventListener('click', () => {
-            state.title = settingsTitleInput.value.trim() || DEFAULT_DATA.title;
-            state.subtitle = settingsSubtitleInput.value.trim() || DEFAULT_DATA.subtitle;
-            pageTitleEl.textContent = state.title;
-            pageSubtitleEl.textContent = state.subtitle;
-            saveState();
-            showToast('Willkommenstext aktualisiert');
-        });
-
-        // Direktes Bearbeiten im Header automatisch speichern
-        pageTitleEl.addEventListener('blur', () => {
-            if (isEditMode) {
-                state.title = pageTitleEl.textContent.trim() || DEFAULT_DATA.title;
-                saveState();
+        // Tastenkombination: Strg+E / Cmd+E zum Ein-/Ausblenden des Bearbeiten-Buttons
+        document.addEventListener('keydown', e => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'e') {
+                e.preventDefault();
+                applyEditButtonVisibility(!state.showEditButton);
+                showToast(state.showEditButton ? 'Bearbeiten-Button eingeblendet' : 'Bearbeiten-Button versteckt');
             }
         });
         pageSubtitleEl.addEventListener('blur', () => {
@@ -1217,6 +1268,7 @@
             // Aktuelle Texte sicher übernehmen (falls im Bearbeiten-Modus geändert)
             const exportState = {
                 theme: state.theme,
+                showEditButton: state.showEditButton !== false,
                 title: (isEditMode ? pageTitleEl.textContent.trim() : state.title) || DEFAULT_DATA.title,
                 subtitle: (isEditMode ? pageSubtitleEl.textContent.trim() : state.subtitle) || DEFAULT_DATA.subtitle,
                 tiles: state.tiles
@@ -1298,8 +1350,9 @@
             showToast('Fertige HTML-Datei gespeichert!');
         }
 
-        document.getElementById('exportHtmlBtn').addEventListener('click', exportStandaloneHtml);
-        exportHtmlToolbarBtn.addEventListener('click', exportStandaloneHtml);
+        const exportHtmlBtn = document.getElementById('exportHtmlBtn');
+        if (exportHtmlBtn) exportHtmlBtn.addEventListener('click', exportStandaloneHtml);
+        if (exportHtmlToolbarBtn) exportHtmlToolbarBtn.addEventListener('click', exportStandaloneHtml);
 
         // JSON Import
         document.getElementById('importJsonInput').addEventListener('change', e => {
@@ -1314,6 +1367,7 @@
                     }
                     state = {
                         theme: imported.theme || 'cosmic',
+                        showEditButton: imported.showEditButton !== false,
                         title: imported.title || DEFAULT_DATA.title,
                         subtitle: imported.subtitle || DEFAULT_DATA.subtitle,
                         tiles: imported.tiles
@@ -1321,6 +1375,7 @@
                     pageTitleEl.textContent = state.title;
                     pageSubtitleEl.textContent = state.subtitle;
                     applyTheme(state.theme);
+                    applyEditButtonVisibility(state.showEditButton);
                     renderCategories();
                     renderTiles();
                     saveState();
@@ -1345,6 +1400,7 @@
                     pageSubtitleEl.textContent = state.subtitle;
                     activeCategory = 'Alle';
                     applyTheme(state.theme);
+                    applyEditButtonVisibility(state.showEditButton);
                     renderCategories();
                     renderTiles();
                     saveState();
@@ -1384,6 +1440,8 @@
             pageTitleEl.textContent = state.title;
             pageSubtitleEl.textContent = state.subtitle;
             applyTheme(state.theme);
+            applyEditButtonVisibility(state.showEditButton !== false);
+            applyToolbarButtonVisibility();
             renderCategories();
             renderTiles();
             updateClockAndGreeting();
