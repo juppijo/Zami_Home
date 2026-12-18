@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="cosmic">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Willkommen – Dein persönliches Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, Playfair Display, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons (lightweight SVG icons via CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Theme-Variablen für Glassmorphism & 8 Farbpaletten */
+        :root,
+        [data-theme="cosmic"] {
+            --bg-gradient: radial-gradient(circle at 15% 15%, #1e3a8a 0%, #0f172a 45%, #020617 100%);
+            --blob-1: rgba(56, 189, 248, 0.25);
+            --blob-2: rgba(129, 140, 248, 0.22);
+            --glass-bg: rgba(15, 23, 42, 0.62);
+            --glass-card: rgba(30, 41, 59, 0.52);
+            --glass-card-hover: rgba(30, 41, 59, 0.78);
+            --glass-border: rgba(148, 163, 184, 0.18);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --accent-glow: rgba(56, 189, 248, 0.35);
+            --input-bg: rgba(15, 23, 42, 0.68);
+            --tag-bg: rgba(56, 189, 248, 0.16);
+            --tag-text: #7dd3fc;
+            --shadow-card: 0 20px 40px -15px rgba(2, 6, 23, 0.65);
+            --modal-bg: rgba(15, 23, 42, 0.94);
+        }
+
+        [data-theme="midnight"] {
+            --bg-gradient: radial-gradient(circle at 80% 10%, #2e1065 0%, #09090b 50%, #000000 100%);
+            --blob-1: rgba(168, 85, 247, 0.24);
+            --blob-2: rgba(236, 72, 153, 0.16);
+            --glass-bg: rgba(18, 18, 22, 0.68);
+            --glass-card: rgba(24, 24, 27, 0.64);
+            --glass-card-hover: rgba(39, 39, 42, 0.84);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --text-primary: #fafafa;
+            --text-secondary: #d4d4d8;
+            --text-muted: #a1a1aa;
+            --accent: #c084fc;
+            --accent-hover: #a855f7;
+            --accent-glow: rgba(192, 132, 252, 0.34);
+            --input-bg: rgba(9, 9, 11, 0.78);
+            --tag-bg: rgba(192, 132, 252, 0.16);
+            --tag-text: #e9d5ff;
+            --shadow-card: 0 20px 40px -15px rgba(0, 0, 0, 0.8);
+            --modal-bg: rgba(18, 18, 22, 0.96);
+        }
+
+        [data-theme="atelier"] {
+            --bg-gradient: radial-gradient(circle at 10% 10%, #fef3c7 0%, #f5f5f4 45%, #e7e5e4 100%);
+            --blob-1: rgba(245, 158, 11, 0.20);
+            --blob-2: rgba(249, 115, 22, 0.15);
+            --glass-bg: rgba(255, 255, 255, 0.72);
+            --glass-card: rgba(255, 255, 255, 0.78);
+            --glass-card-hover: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(120, 113, 108, 0.22);
+            --text-primary: #1c1917;
+            --text-secondary: #44403c;
+            --text-muted: #78716c;
+            --accent: #d97706;
+            --accent-hover: #b45309;
+            --accent-glow: rgba(217, 119, 6, 0.26);
+            --input-bg: rgba(255, 255, 255, 0.90);
+            --tag-bg: rgba(217, 119, 6, 0.13);
+            --tag-text: #b45309;
+            --shadow-card: 0 18px 36px -14px rgba(68, 64, 60, 0.18);
+            --modal-bg: rgba(250, 250, 249, 0.96);
+        }
+
+        [data-theme="forest"] {
+            --bg-gradient: radial-gradient(circle at 20% 20%, #065f46 0%, #052e16 48%, #02120a 100%);
+            --blob-1: rgba(52, 211, 153, 0.22);
+            --blob-2: rgba(163, 230, 53, 0.14);
+            --glass-bg: rgba(6, 40, 28, 0.65);
+            --glass-card: rgba(10, 52, 36, 0.54);
+            --glass-card-hover: rgba(13, 68, 46, 0.78);
+            --glass-border: rgba(110, 231, 183, 0.18);
+            --text-primary: #ecfdf5;
+            --text-secondary: #d1fae5;
+            --text-muted: #6ee7b7;
+            --accent: #10b981;
+            --accent-hover: #059669;
+            --accent-glow: rgba(16, 185, 129, 0.35);
+            --input-bg: rgba(4, 28, 19, 0.72);
+            --tag-bg: rgba(16, 185, 129, 0.18);
+            --tag-text: #a7f3d0;
+            --shadow-card: 0 20px 40px -15px rgba(2, 18, 10, 0.75);
+            --modal-bg: rgba(5, 34, 24, 0.95);
+        }
+
+        [data-theme="sunset"] {
+            --bg-gradient: radial-gradient(circle at 80% 18%, #9a3412 0%, #4c0519 48%, #1a0610 100%);
+            --blob-1: rgba(251, 146, 60, 0.26);
+            --blob-2: rgba(244, 63, 94, 0.22);
+            --glass-bg: rgba(45, 14, 26, 0.62);
+            --glass-card: rgba(64, 18, 34, 0.52);
+            --glass-card-hover: rgba(82, 24, 42, 0.76);
+            --glass-border: rgba(253, 186, 116, 0.18);
+            --text-primary: #fff7ed;
+            --text-secondary: #fed7aa;
+            --text-muted: #fdba74;
+            --accent: #f97316;
+            --accent-hover: #ea580c;
+            --accent-glow: rgba(249, 115, 22, 0.38);
+            --input-bg: rgba(32, 9, 18, 0.72);
+            --tag-bg: rgba(249, 115, 22, 0.18);
+            --tag-text: #ffedd5;
+            --shadow-card: 0 20px 40px -15px rgba(26, 6, 16, 0.78);
+            --modal-bg: rgba(36, 11, 20, 0.95);
+        }
+
+        [data-theme="ocean"] {
+            --bg-gradient: radial-gradient(circle at 12% 85%, #0e7490 0%, #083344 50%, #02141c 100%);
+            --blob-1: rgba(45, 212, 191, 0.24);
+            --blob-2: rgba(56, 189, 248, 0.20);
+            --glass-bg: rgba(8, 40, 52, 0.64);
+            --glass-card: rgba(12, 54, 70, 0.54);
+            --glass-card-hover: rgba(14, 70, 90, 0.78);
+            --glass-border: rgba(94, 234, 212, 0.18);
+            --text-primary: #f0fdfa;
+            --text-secondary: #ccfbf1;
+            --text-muted: #5eead4;
+            --accent: #14b8a6;
+            --accent-hover: #0d9488;
+            --accent-glow: rgba(20, 184, 166, 0.36);
+            --input-bg: rgba(5, 28, 38, 0.72);
+            --tag-bg: rgba(20, 184, 166, 0.18);
+            --tag-text: #99f6e4;
+            --shadow-card: 0 20px 40px -15px rgba(2, 20, 28, 0.75);
+            --modal-bg: rgba(6, 32, 42, 0.95);
+        }
+
+        [data-theme="rose"] {
+            --bg-gradient: radial-gradient(circle at 82% 80%, #831843 0%, #2e1026 50%, #140511 100%);
+            --blob-1: rgba(244, 114, 182, 0.24);
+            --blob-2: rgba(192, 132, 252, 0.18);
+            --glass-bg: rgba(42, 16, 35, 0.64);
+            --glass-card: rgba(58, 22, 48, 0.54);
+            --glass-card-hover: rgba(74, 28, 60, 0.78);
+            --glass-border: rgba(249, 168, 212, 0.18);
+            --text-primary: #fdf2f8;
+            --text-secondary: #fce7f3;
+            --text-muted: #f472b6;
+            --accent: #ec4899;
+            --accent-hover: #db2777;
+            --accent-glow: rgba(236, 72, 153, 0.36);
+            --input-bg: rgba(28, 10, 24, 0.74);
+            --tag-bg: rgba(236, 72, 153, 0.18);
+            --tag-text: #fbcfe8;
+            --shadow-card: 0 20px 40px -15px rgba(20, 5, 17, 0.78);
+            --modal-bg: rgba(34, 12, 28, 0.95);
+        }
+
+        [data-theme="minimal"] {
+            --bg-gradient: radial-gradient(circle at 15% 10%, #ffffff 0%, #f1f5f9 55%, #e2e8f0 100%);
+            --blob-1: rgba(100, 116, 139, 0.14);
+            --blob-2: rgba(59, 130, 246, 0.10);
+            --glass-bg: rgba(255, 255, 255, 0.78);
+            --glass-card: rgba(255, 255, 255, 0.86);
+            --glass-card-hover: rgba(255, 255, 255, 0.98);
+            --glass-border: rgba(100, 116, 139, 0.20);
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --accent-glow: rgba(37, 99, 235, 0.22);
+            --input-bg: rgba(248, 250, 252, 0.94);
+            --tag-bg: rgba(37, 99, 235, 0.10);
+            --tag-text: #1d4ed8;
+            --shadow-card: 0 14px 30px -12px rgba(15, 23, 42, 0.12);
+            --modal-bg: rgba(255, 255, 255, 0.97);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--app-font, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            transition: background 0.5s ease, color 0.35s ease;
+        }
+
+        /* Optionales benutzerdefiniertes Hintergrundbild */
+        #customBgLayer {
+            position: fixed;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        #customBgOverlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.45);
+            z-index: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, background 0.3s ease;
+        }
+
+        /* Subtile Lichtkugeln im Hintergrund */
+        .ambient-blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            pointer-events: none;
+            z-index: 0;
+            transition: background 0.6s ease, opacity 0.4s ease;
+        }
+
+        .blob-1 {
+            width: 42vw;
+            height: 42vw;
+            max-width: 560px;
+            max-height: 560px;
+            top: -10%;
+            left: -8%;
+            background: var(--blob-1);
+        }
+
+        .blob-2 {
+            width: 38vw;
+            height: 38vw;
+            max-width: 500px;
+            max-height: 500px;
+            bottom: -12%;
+            right: -6%;
+            background: var(--blob-2);
+        }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        .tile-card {
+            background: var(--glass-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-card);
+            border-radius: var(--card-radius, 1.5rem);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        background 0.3s ease,
+                        border-color 0.3s ease,
+                        box-shadow 0.35s ease,
+                        border-radius 0.25s ease;
+        }
+
+        .tile-card:hover {
+            transform: translateY(-6px);
+            background: var(--glass-card-hover);
+            border-color: var(--accent);
+            box-shadow: 0 24px 48px -16px var(--accent-glow), var(--shadow-card);
+        }
+
+        .tile-image {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .tile-card:hover .tile-image {
+            transform: scale(1.06);
+        }
+
+        .accent-btn {
+            background: var(--accent);
+            color: #ffffff;
+            transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+        }
+
+        .accent-btn:hover {
+            background: var(--accent-hover);
+            box-shadow: 0 8px 20px -6px var(--accent-glow);
+        }
+
+        .accent-btn:active {
+            transform: scale(0.97);
+        }
+
+        .custom-input {
+            background: var(--input-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .custom-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .custom-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .tag-pill {
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            border: 1px solid transparent;
+        }
+
+        .tag-pill-active {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .modal-surface {
+            background: var(--modal-bg);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .settings-tab-btn {
+            color: var(--text-muted);
+            border-bottom: 2px solid transparent;
+            transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .settings-tab-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .settings-tab-btn.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        /* Sanfte Einblend-Animation */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Schöne Scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.55);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30">
+    <!-- Optionales eigenes Hintergrundbild -->
+    <div id="customBgLayer" class="opacity-0"></div>
+    <div id="customBgOverlay" class="opacity-0"></div>
+
+    <!-- Hintergrund-Lichteffekte -->
+    <div id="blob1" class="ambient-blob blob-1"></div>
+    <div id="blob2" class="ambient-blob blob-2"></div>
+
+    <!-- Hauptcontainer -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- Top Navigation / Toolbar -->
+        <header class="glass-panel rounded-2xl px-4 sm:px-6 py-3 mb-8 flex flex-wrap items-center justify-between gap-3 shadow-lg relative z-30">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl flex items-center justify-center accent-btn shadow-md">
+                    <i data-lucide="compass" class="w-5 h-5"></i>
+                </div>
+                <span class="font-semibold tracking-tight text-sm sm:text-base" style="color: var(--text-primary)">
+                    Startportal
+                </span>
+                <span id="clockBadge" class="hidden md:inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full" style="background: var(--input-bg); color: var(--text-muted); border: 1px solid var(--glass-border);">
+                    --:--
+                </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- Kompakter Theme-Dropdown-Umschalter -->
+                <div class="relative" id="themeDropdownWrapper">
+                    <button type="button" id="themeDropdownBtn" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2 transition hover:opacity-90" style="background: var(--input-bg); border: 1px solid var(--glass-border); color: var(--text-primary);" aria-haspopup="true" aria-expanded="false" title="Theme wechseln">
+                        <span id="activeThemeDot" class="w-3 h-3 rounded-full shrink-0 ring-2 ring-white/20"></span>
+                        <span id="activeThemeLabel" class="hidden sm:inline">Kosmisch</span>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-70"></i>
+                    </button>
+                    <div id="themeDropdownMenu" class="hidden absolute right-0 mt-2 w-52 modal-surface rounded-2xl p-2 shadow-2xl z-50 animate-fade-up" role="menu">
+                        <div class="px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Theme wählen</div>
+                        <div id="themeDropdownList" class="space-y-0.5 mt-1"></div>
+                    </div>
+                </div>
+
+                <!-- Bearbeitungsmodus-Umschalter -->
+                <button type="button" id="toggleEditModeBtn" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5 transition" style="background: var(--input-bg); border: 1px solid var(--glass-border); color: var(--text-primary);">
+                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                    <span id="editModeLabel">Bearbeiten</span>
+                </button>
+
+                <!-- Als fertige HTML speichern (im Bearbeiten-Modus sichtbar) -->
+                <button type="button" id="exportHtmlToolbarBtn" title="Als fertige HTML-Datei speichern" class="hidden accent-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium items-center gap-1.5 shadow-sm">
+                    <i data-lucide="file-code-2" class="w-4 h-4"></i>
+                    <span class="hidden md:inline">Als HTML speichern</span>
+                </button>
+
+                <!-- Neue Kachel Button -->
+                <button type="button" id="addTileBtn" class="accent-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-sm">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Neue Karte</span>
+                </button>
+
+                <!-- Einstellungen / Backup Button -->
+                <button type="button" id="openSettingsBtn" title="Einstellungen & Design" class="p-2 rounded-xl transition hover:opacity-80" style="background: var(--input-bg); border: 1px solid var(--glass-border); color: var(--text-primary);">
+                    <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                </button>
+
+                <!-- Vollbild Button -->
+                <button type="button" id="fullscreenBtn" title="Vollbild umschalten" class="p-2 rounded-xl transition hover:opacity-80" style="background: var(--input-bg); border: 1px solid var(--glass-border); color: var(--text-primary);">
+                    <i data-lucide="maximize-2" class="w-4 h-4" id="fullscreenIcon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Willkommens-Header -->
+        <section class="mb-8 sm:mb-10 px-1">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                <div class="max-w-2xl">
+                    <div id="greetingBadge" class="inline-flex items-center gap-2 text-xs font-medium px-3 py-1 rounded-full mb-3 tag-pill">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span id="greetingTime">Herzlich willkommen</span>
+                    </div>
+                    <h1 id="pageTitle" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-3 outline-none rounded-lg transition" style="color: var(--text-primary);">
+                        Willkommen zurück
+                    </h1>
+                    <p id="pageSubtitle" class="text-base sm:text-lg leading-relaxed outline-none rounded-lg transition" style="color: var(--text-secondary);">
+                        Deine persönliche Übersicht für Lieblingsseiten, Projekte, Inspirationen und wichtige Links. Klicke auf eine Karte, um sie direkt zu öffnen.
+                    </p>
+                    <p id="editHintBanner" class="hidden mt-3 text-xs flex items-center gap-1.5" style="color: var(--accent);">
+                        <i data-lucide="info" class="w-3.5 h-3.5"></i>
+                        Bearbeitungsmodus aktiv: Du kannst Titel &amp; Text oben direkt anklicken und Kacheln unten sortieren, bearbeiten oder löschen.
+                    </p>
+                </div>
+
+                <!-- Suchleiste -->
+                <div class="w-full lg:w-80">
+                    <div class="relative">
+                        <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-muted);"></i>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Karten durchsuchen..."
+                            class="custom-input w-full pl-10 pr-9 py-2.5 rounded-2xl text-sm shadow-sm"
+                        >
+                        <button type="button" id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 hover:opacity-80" style="color: var(--text-muted);" title="Suche leeren">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kategorie-Filter-Leiste -->
+            <div id="categoryFilterBar" class="flex flex-wrap items-center gap-2 mt-6"></div>
+        </section>
+
+        <!-- Kachel-Grid -->
+        <main>
+            <div id="tilesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
+                <!-- Kacheln werden per JavaScript gerendert -->
+            </div>
+
+            <!-- Leerer Zustand -->
+            <div id="emptyState" class="hidden glass-panel rounded-3xl p-10 text-center max-w-lg mx-auto my-8">
+                <div class="w-14 h-14 rounded-2xl mx-auto mb-4 flex items-center justify-center tag-pill">
+                    <i data-lucide="layout-grid" class="w-7 h-7"></i>
+                </div>
+                <h2 class="text-lg font-semibold mb-1.5" style="color: var(--text-primary);">Keine Karten gefunden</h2>
+                <p class="text-sm mb-5" style="color: var(--text-muted);">
+                    Passe deine Suche oder den Kategorie-Filter an, oder erstelle eine neue Bild-Karte.
+                </p>
+                <button type="button" id="emptyAddBtn" class="accent-btn px-4 py-2.5 rounded-xl text-sm font-medium inline-flex items-center gap-2">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    Erste Karte hinzufügen
+                </button>
+            </div>
+        </main>
+
+        <!-- Dezenter Footer -->
+        <footer class="mt-14 pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-3 text-xs" style="border-color: var(--glass-border); color: var(--text-muted);">
+            <p>Alle Änderungen werden automatisch lokal in deinem Browser gespeichert.</p>
+            <p id="tileCountInfo">0 Einträge</p>
+        </footer>
+    </div>
+
+    <!-- Modal: Kachel hinzufügen / bearbeiten -->
+    <div id="tileModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="modal-surface w-full max-w-xl rounded-3xl shadow-2xl overflow-hidden animate-fade-up max-h-[92vh] flex flex-col">
+            <div class="px-6 py-4 border-b flex items-center justify-between" style="border-color: var(--glass-border);">
+                <h2 id="tileModalTitle" class="text-lg font-bold" style="color: var(--text-primary);">Neue Karte hinzufügen</h2>
+                <button type="button" id="closeTileModalBtn" class="p-1.5 rounded-xl hover:opacity-75 transition" style="color: var(--text-muted);">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="tileForm" class="p-6 space-y-4 overflow-y-auto">
+                <input type="hidden" id="tileIdInput">
+
+                <!-- Live-Bildvorschau -->
+                <div class="rounded-2xl overflow-hidden border h-44 relative flex items-center justify-center" style="border-color: var(--glass-border); background: var(--input-bg);">
+                    <img id="imagePreview" src="" alt="Vorschau" class="w-full h-full object-cover hidden">
+                    <div id="imagePreviewPlaceholder" class="text-center p-4" style="color: var(--text-muted);">
+                        <i data-lucide="image" class="w-8 h-8 mx-auto mb-1.5 opacity-60"></i>
+                        <p class="text-xs">Bild-URL eingeben oder Datei hochladen</p>
+                    </div>
+                </div>
+
+                <!-- Bild-URL oder Upload -->
+                <div class="grid grid-cols-1 sm:grid-cols-5 gap-3">
+                    <div class="sm:col-span-3">
+                        <label for="tileImageUrl" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">Bild-URL</label>
+                        <input type="text" id="tileImageUrl" placeholder="https://beispiel.de/bild.jpg" class="custom-input w-full px-3.5 py-2.5 rounded-xl text-sm">
+                    </div>
+                    <div class="sm:col-span-2 flex flex-col justify-end">
+                        <label for="tileImageFile" class="cursor-pointer w-full px-3.5 py-2.5 rounded-xl text-sm font-medium text-center flex items-center justify-center gap-2 transition hover:opacity-90" style="background: var(--tag-bg); color: var(--tag-text); border: 1px dashed var(--accent);">
+                            <i data-lucide="upload" class="w-4 h-4"></i>
+                            <span>Hochladen</span>
+                        </label>
+                        <input type="file" id="tileImageFile" accept="image/*" class="hidden">
+                    </div>
+                </div>
+                <p id="uploadHint" class="text-[11px] -mt-2" style="color: var(--text-muted);">
+                    Tipp: Lokale Bilder werden automatisch verkleinert und platzsparend gespeichert.
+                </p>
+
+                <!-- Titel -->
+                <div>
+                    <label for="tileTitleInput" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">Titel *</label>
+                    <input type="text" id="tileTitleInput" required placeholder="z. B. Meine Fotogalerie" class="custom-input w-full px-3.5 py-2.5 rounded-xl text-sm">
+                </div>
+
+                <!-- Link -->
+                <div>
+                    <label for="tileLinkInput" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">Ziel-Link (URL) *</label>
+                    <input type="text" id="tileLinkInput" required placeholder="https://..." class="custom-input w-full px-3.5 py-2.5 rounded-xl text-sm">
+                </div>
+
+                <!-- Kategorie / Tag -->
+                <div>
+                    <label for="tileCategoryInput" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">Kategorie / Tag</label>
+                    <input type="text" id="tileCategoryInput" placeholder="z. B. Inspiration, Arbeit, Reisen, Privat" class="custom-input w-full px-3.5 py-2.5 rounded-xl text-sm">
+                </div>
+
+                <!-- Beschreibung -->
+                <div>
+                    <label for="tileDescInput" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">Beschreibung</label>
+                    <textarea id="tileDescInput" rows="3" placeholder="Kurze Beschreibung, worum es auf dieser Seite geht..." class="custom-input w-full px-3.5 py-2.5 rounded-xl text-sm resize-none"></textarea>
+                </div>
+
+                <div class="pt-3 flex items-center justify-end gap-2.5 border-t" style="border-color: var(--glass-border);">
+                    <button type="button" id="cancelTileModalBtn" class="px-4 py-2.5 rounded-xl text-sm font-medium transition hover:opacity-80" style="background: var(--input-bg); color: var(--text-primary); border: 1px solid var(--glass-border);">
+                        Abbrechen
+                    </button>
+                    <button type="submit" class="accent-btn px-5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-1.5">
+                        <i data-lucide="save" class="w-4 h-4"></i>
+                        Speichern
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Einstellungen & Design (mit 4 Tabs) -->
+    <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="modal-surface w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden animate-fade-up max-h-[92vh] flex flex-col">
+            <!-- Kopfzeile -->
+            <div class="px-6 py-4 border-b flex items-center justify-between" style="border-color: var(--glass-border);">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="sliders-horizontal" class="w-5 h-5" style="color: var(--accent);"></i>
+                    <h2 class="text-lg font-bold" style="color: var(--text-primary);">Einstellungen &amp; Design</h2>
+                </div>
+                <button type="button" id="closeSettingsBtn" class="p-1.5 rounded-xl hover:opacity-75 transition" style="color: var(--text-muted);" title="Schließen">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Tab-Navigation -->
+            <div class="px-4 sm:px-6 border-b flex items-center gap-1 sm:gap-2 overflow-x-auto" style="border-color: var(--glass-border);">
+                <button type="button" data-tab="design" class="settings-tab-btn active px-3 py-3 text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5">
+                    <i data-lucide="palette" class="w-4 h-4"></i>
+                    Design &amp; Themes
+                </button>
+                <button type="button" data-tab="layout" class="settings-tab-btn px-3 py-3 text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5">
+                    <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                    Layout &amp; Anzeige
+                </button>
+                <button type="button" data-tab="content" class="settings-tab-btn px-3 py-3 text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5">
+                    <i data-lucide="type" class="w-4 h-4"></i>
+                    Inhalt &amp; Header
+                </button>
+                <button type="button" data-tab="backup" class="settings-tab-btn px-3 py-3 text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5">
+                    <i data-lucide="hard-drive-download" class="w-4 h-4"></i>
+                    Backup &amp; Export
+                </button>
+            </div>
+
+            <!-- Tab-Inhalte -->
+            <div class="p-6 overflow-y-auto space-y-6 flex-1">
+                <!-- TAB 1: Design & Themes -->
+                <div id="tab-design" class="settings-tab-panel space-y-6">
+                    <div>
+                        <h3 class="text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--text-muted);">Farbthema (8 Paletten)</h3>
+                        <div id="settingsThemeGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <!-- Wird per JS befüllt -->
+                        </div>
+                    </div>
+
+                    <hr style="border-color: var(--glass-border);">
+
+                    <!-- Akzentfarbe & Schriftart -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div class="space-y-2">
+                            <label for="customAccentPicker" class="block text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Eigene Akzentfarbe</label>
+                            <div class="flex items-center gap-2.5">
+                                <input type="color" id="customAccentPicker" class="w-11 h-10 rounded-xl border-0 cursor-pointer bg-transparent p-0">
+                                <input type="text" id="customAccentHex" placeholder="#38bdf8" class="custom-input flex-1 px-3 py-2 rounded-xl text-xs font-mono">
+                                <button type="button" id="resetAccentBtn" title="Theme-Standardfarbe wiederherstellen" class="px-3 py-2 rounded-xl text-xs font-medium transition hover:opacity-80" style="background: var(--input-bg); border: 1px solid var(--glass-border); color: var(--text-secondary);">
+                                    Reset
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label for="fontFamilySelect" class="block text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Schriftart</label>
+                            <select id="fontFamilySelect" class="custom-input w-full px-3.5 py-2.5 rounded-xl text-sm cursor-pointer">
+                                <option value="sans">Modern Sans (Inter)</option>
+                                <option value="serif">Elegant Serif (Playfair Display)</option>
+                                <option value="mono">Technisch Mono (JetBrains Mono)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <hr style="border-color: var(--glass-border);">
+
+                    <!-- Hintergrund-Effekte & Eigenes Hintergrundbild -->
+                    <div class="space-y-4">
+                        <label for="showBlobsToggle" class="flex items-center justify-between gap-3 cursor-pointer">
+                            <div>
+                                <div class="text-sm font-medium" style="color: var(--text-primary);">Hintergrund-Lichteffekte</div>
+                                <p class="text-[11px]" style="color: var(--text-muted);">Subtile farbige Lichtkugeln hinter dem Glassmorphism-Layer anzeigen.</p>
+                            </div>
+                            <input type="checkbox" id="showBlobsToggle" class="w-5 h-5 accent-sky-500 rounded cursor-pointer">
+                        </label>
+
+                        <div class="space-y-2 pt-2">
+                            <label for="customBgUrlInput" class="block text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Eigenes Hintergrundbild (URL, optional)</label>
+                            <div class="flex items-center gap-2">
+                                <input type="text" id="customBgUrlInput" placeholder="https://beispiel.de/wallpaper.jpg" class="custom-input flex-1 px-3.5 py-2.5 rounded-xl text-sm">
+                                <button type="button" id="clearBgUrlBtn" class="px-3 py-2.5 rounded-xl text-xs font-medium transition hover:opacity-80" style="background: var(--input-bg); border: 1px solid var(--glass-border); color: var(--text-secondary);">
+                                    Entfernen
+                                </button>
+                            </div>
+                            <div class="pt-1">
+                                <div class="flex items-center justify-between text-xs mb-1" style="color: var(--text-secondary);">
+                                    <span>Abdunklung über dem Hintergrundbild</span>
+                                    <span id="bgOverlayValue" class="font-mono">45%</span>
+                                </div>
+                                <input type="range" id="bgOverlayRange" min="0" max="85" step="5" value="45" class="w-full accent-sky-500 cursor-pointer">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: Layout & Anzeige -->
+                <div id="tab-layout" class="settings-tab-panel hidden space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="gridDensitySelect" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">Spaltenanzahl / Grid-Dichte</label>
+                            <select id="gridDensitySelect" class="custom-input w-full px-3.5 py-2.5 rounded-xl text-sm cursor-pointer">
+                                <option value="compact">Kompakt (bis 5 Spalten)</option>
+                                <option value="standard">Standard (bis 4 Spalten)</option>
+                                <option value="large">Groß (bis 3 Spalten)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="imageHeightSelect" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">Karten-Bildhöhe</label>
+                            <select id="imageHeightSelect" class="custom-input w-full px-3.5 py-2.5 rounded-xl text-sm cursor-pointer">
+                                <option value="small">Klein</option>
+                                <option value="medium">Mittel (Standard)</option>
+                                <option value="large">Groß</option>
+                                <option value="hidden">Ausgeblendet (nur Textkarten)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="cardRadiusSelect" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">Karten-Abrundung</label>
+                            <select id="cardRadiusSelect" class="custom-input w-full px-3.5 py-2.5 rounded-xl text-sm cursor-pointer">
+                                <option value="sharp">Eckig (dezent)</option>
+                                <option value="standard">Standard</option>
+                                <option value="round">Stark abgerundet</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="sortOrderSelect" class="block text-xs font-semibold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">Sortierung</label>
+                            <select id="sortOrderSelect" class="custom-input w-full px-3.5 py-2.5 rounded-xl text-sm cursor-pointer">
+                                <option value="custom">Eigene Reihenfolge</option>
+                                <option value="az">Alphabetisch (A–Z)</option>
+                                <option value="za">Alphabetisch (Z–A)</option>
+                                <option value="category">Nach Kategorie</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <hr style="border-color: var(--glass-border);">
+
+                    <div class="space-y-3.5">
+                        <h3 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Anzeige-Optionen</h3>
+
+                        <label for="openInNewTabToggle" class="flex items-center justify-between gap-3 cursor-pointer">
+                            <div>
+                                <div class="text-sm font-medium" style="color: var(--text-primary);">Links in neuem Tab öffnen</div>
+                                <p class="text-[11px]" style="color: var(--text-muted);">Ausgeschaltet öffnen sich Links direkt im selben Tab.</p>
+                            </div>
+                            <input type="checkbox" id="openInNewTabToggle" class="w-5 h-5 accent-sky-500 rounded cursor-pointer">
+                        </label>
+
+                        <label for="showClockToggle" class="flex items-center justify-between gap-3 cursor-pointer">
+                            <div>
+                                <div class="text-sm font-medium" style="color: var(--text-primary);">Uhr &amp; Tagesgruß anzeigen</div>
+                                <p class="text-[11px]" style="color: var(--text-muted);">Zeigt Uhrzeit in der Toolbar und „Guten Morgen / Abend“ über dem Titel.</p>
+                            </div>
+                            <input type="checkbox" id="showClockToggle" class="w-5 h-5 accent-sky-500 rounded cursor-pointer">
+                        </label>
+
+                        <label for="showDescriptionsToggle" class="flex items-center justify-between gap-3 cursor-pointer">
+                            <div>
+                                <div class="text-sm font-medium" style="color: var(--text-primary);">Karten-Beschreibungen anzeigen</div>
+                                <p class="text-[11px]" style="color: var(--text-muted);">Blendet die kurzen Beschreibungstexte unter dem Titel ein oder aus.</p>
+                            </div>
+                            <input type="checkbox" id="showDescriptionsToggle" class="w-5 h-5 accent-sky-500 rounded cursor-pointer">
+                        </label>
+
+                        <label for="showUrlsToggle" class="flex items-center justify-between gap-3 cursor-pointer">
+                            <div>
+                                <div class="text-sm font-medium" style="color: var(--text-primary);">Karten-URLs im Footer anzeigen</div>
+                                <p class="text-[11px]" style="color: var(--text-muted);">Zeigt die Ziel-Domain am unteren Rand jeder Karte.</p>
+                            </div>
+                            <input type="checkbox" id="showUrlsToggle" class="w-5 h-5 accent-sky-500 rounded cursor-pointer">
+                        </label>
+
+                        <label for="showEditBtnToggle" class="flex items-center justify-between gap-3 cursor-pointer">
+                            <div>
+                                <div class="text-sm font-medium" style="color: var(--text-primary);">Bearbeiten-Button anzeigen</div>
+                                <p class="text-[11px]" style="color: var(--text-muted);">Tipp: Mit <kbd class="px-1.5 py-0.5 rounded bg-black/20 font-mono">Strg+E</kbd> (oder <kbd class="px-1.5 py-0.5 rounded bg-black/20 font-mono">Cmd+E</kbd>) jederzeit ein-/ausblendbar.</p>
+                            </div>
+                            <input type="checkbox" id="showEditBtnToggle" class="w-5 h-5 accent-sky-500 rounded cursor-pointer">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- TAB 3: Inhalt & Header -->
+                <div id="tab-content" class="settings-tab-panel hidden space-y-4">
+                    <h3 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Willkommens-Header</h3>
+                    <div>
+                        <label for="settingsTitleInput" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">Seitentitel</label>
+                        <input type="text" id="settingsTitleInput" class="custom-input w-full px-3.5 py-2.5 rounded-xl text-sm">
+                    </div>
+                    <div>
+                        <label for="settingsSubtitleInput" class="block text-xs font-medium mb-1.5" style="color: var(--text-secondary);">Begrüßungstext</label>
+                        <textarea id="settingsSubtitleInput" rows="3" class="custom-input w-full px-3.5 py-2.5 rounded-xl text-sm resize-none"></textarea>
+                    </div>
+                    <button type="button" id="saveHeaderSettingsBtn" class="accent-btn px-4 py-2.5 rounded-xl text-sm font-medium inline-flex items-center gap-2">
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                        Header übernehmen
+                    </button>
+                </div>
+
+                <!-- TAB 4: Backup & Export -->
+                <div id="tab-backup" class="settings-tab-panel hidden space-y-6">
+                    <!-- JSON Export / Import -->
+                    <div class="space-y-3">
+                        <h3 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Datensicherung (JSON)</h3>
+                        <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+                            Exportiere alle deine Karten, Texte, dein Theme und sämtliche Einstellungen als Backup-Datei oder stelle einen früheren Stand wieder her.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <button type="button" id="exportJsonBtn" class="px-4 py-2.5 rounded-xl text-sm font-medium flex items-center justify-center gap-2 transition hover:opacity-85" style="background: var(--input-bg); color: var(--text-primary); border: 1px solid var(--glass-border);">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                Backup exportieren
+                            </button>
+                            <label for="importJsonInput" class="cursor-pointer px-4 py-2.5 rounded-xl text-sm font-medium flex items-center justify-center gap-2 transition hover:opacity-85" style="background: var(--input-bg); color: var(--text-primary); border: 1px solid var(--glass-border);">
+                                <i data-lucide="upload" class="w-4 h-4"></i>
+                                Backup importieren
+                            </label>
+                            <input type="file" id="importJsonInput" accept="application/json" class="hidden">
+                        </div>
+                    </div>
+
+                    <hr style="border-color: var(--glass-border);">
+
+                    <!-- Als fertige HTML speichern -->
+                    <div class="space-y-3">
+                        <h3 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Eigenständige Webseite</h3>
+                        <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
+                            Speichere deine komplette Willkommensseite inklusive aller Karten, Bilder, Links, deinem Theme und allen Layout-Einstellungen als einzelne, sofort nutzbare HTML-Datei.
+                        </p>
+                        <button type="button" id="exportHtmlBtn" class="accent-btn w-full px-4 py-2.5 rounded-xl text-sm font-medium flex items-center justify-center gap-2 shadow-sm">
+                            <i data-lucide="file-code-2" class="w-4 h-4"></i>
+                            Als fertige HTML speichern
+                        </button>
+                    </div>
+
+                    <hr style="border-color: var(--glass-border);">
+
+                    <!-- Zurücksetzen -->
+                    <div class="space-y-3">
+                        <h3 class="text-xs font-semibold uppercase tracking-wider text-rose-400">Zurücksetzen</h3>
+                        <p class="text-xs" style="color: var(--text-secondary);">
+                            Stellt die ursprünglichen Beispiel-Karten, Standardtexte und Standard-Einstellungen wieder her.
+                        </p>
+                        <button type="button" id="resetDemoBtn" class="px-4 py-2.5 rounded-xl text-xs font-medium bg-rose-500/15 text-rose-400 border border-rose-500/30 hover:bg-rose-500/25 transition flex items-center gap-2">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            Auf Beispiel-Daten zurücksetzen
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Eigenes Bestätigungs-Modal (kein alert/confirm) -->
+    <div id="confirmModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+        <div class="modal-surface w-full max-w-sm rounded-2xl p-6 shadow-2xl animate-fade-up">
+            <h3 id="confirmTitle" class="text-base font-bold mb-2" style="color: var(--text-primary);">Bist du sicher?</h3>
+            <p id="confirmMessage" class="text-sm mb-5" style="color: var(--text-secondary);">Dieser Vorgang kann nicht rückgängig gemacht werden.</p>
+            <div class="flex items-center justify-end gap-2">
+                <button type="button" id="confirmCancelBtn" class="px-4 py-2 rounded-xl text-sm font-medium" style="background: var(--input-bg); color: var(--text-primary); border: 1px solid var(--glass-border);">Abbrechen</button>
+                <button type="button" id="confirmOkBtn" class="px-4 py-2 rounded-xl text-sm font-medium bg-rose-500 text-white hover:bg-rose-600 transition">Bestätigen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Benachrichtigung -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="glass-panel px-4 py-2.5 rounded-full shadow-2xl text-sm font-medium flex items-center gap-2" style="color: var(--text-primary);">
+            <i data-lucide="check-circle-2" class="w-4 h-4" style="color: var(--accent);"></i>
+            <span id="toastText">Gespeichert</span>
+        </div>
+    </div>
+
+    <script>
+        // Zentrale Steuerung: Auf true setzen, um die jeweiligen Buttons dauerhaft zu verstecken
+        const HIDE_EDIT_BUTTON = false;
+        const HIDE_ADD_BUTTON = false;
+        const HIDE_SETTINGS_BUTTON = false;
+
+        // Alle 8 verfügbaren Themes mit Vorschaufarben
+        const THEMES = [
+            { id: 'cosmic',   name: 'Kosmisch',        dot: '#38bdf8', preview: 'linear-gradient(135deg, #1e3a8a, #0f172a, #020617)' },
+            { id: 'midnight', name: 'Nacht',           dot: '#c084fc', preview: 'linear-gradient(135deg, #2e1065, #09090b, #000000)' },
+            { id: 'atelier',  name: 'Atelier',         dot: '#d97706', preview: 'linear-gradient(135deg, #fef3c7, #f5f5f4, #e7e5e4)' },
+            { id: 'forest',   name: 'Wald',            dot: '#10b981', preview: 'linear-gradient(135deg, #065f46, #052e16, #02120a)' },
+            { id: 'sunset',   name: 'Sonnenuntergang', dot: '#f97316', preview: 'linear-gradient(135deg, #9a3412, #4c0519, #1a0610)' },
+            { id: 'ocean',    name: 'Ozean',           dot: '#14b8a6', preview: 'linear-gradient(135deg, #0e7490, #083344, #02141c)' },
+            { id: 'rose',     name: 'Rosé',            dot: '#ec4899', preview: 'linear-gradient(135deg, #831843, #2e1026, #140511)' },
+            { id: 'minimal',  name: 'Minimal',         dot: '#2563eb', preview: 'linear-gradient(135deg, #ffffff, #f1f5f9, #cbd5e1)' }
+        ];
+
+        // Harmonische Inline-SVG-Grafiken als sofort verfügbare Standardbilder
+        function makeSvgDataUrl(c1, c2, c3, iconSvg) {
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+                    <defs>
+                        <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="${c1}"/>
+                            <stop offset="55%" stop-color="${c2}"/>
+                            <stop offset="100%" stop-color="${c3}"/>
+                        </linearGradient>
+                        <radialGradient id="r" cx="75%" cy="22%" r="55%">
+                            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+                            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                    <rect width="800" height="500" fill="url(#g)"/>
+                    <rect width="800" height="500" fill="url(#r)"/>
+                    <circle cx="150" cy="410" r="180" fill="#ffffff" fill-opacity="0.06"/>
+                    <circle cx="680" cy="110" r="140" fill="#ffffff" fill-opacity="0.08"/>
+                    <g transform="translate(340, 190)" fill="none" stroke="#ffffff" stroke-opacity="0.9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                        ${iconSvg}
+                    </g>
+                </svg>`;
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        const DEFAULT_DATA = {
+            theme: 'cosmic',
+            customAccent: '',
+            fontFamily: 'sans',
+            gridDensity: 'standard',
+            imageHeight: 'medium',
+            cardRadius: 'standard',
+            sortOrder: 'custom',
+            openInNewTab: true,
+            showClock: true,
+            showBlobs: true,
+            showDescriptions: true,
+            showUrls: true,
+            showEditButton: true,
+            customBgUrl: '',
+            bgOverlay: 45,
+            title: 'Willkommen zurück',
+            subtitle: 'Deine persönliche Übersicht für Lieblingsseiten, Projekte, Inspirationen und wichtige Links. Klicke auf eine Karte, um sie direkt zu öffnen.',
+            tiles: [
+                {
+                    id: 'demo-1',
+                    title: 'Inspiration & Design',
+                    description: 'Gesammelte Ideen, Farbpaletten und kreative Web-Designs für neue Projekte und Entwürfe.',
+                    link: 'https://dribbble.com',
+                    category: 'Inspiration',
+                    image: makeSvgDataUrl('#0ea5e9', '#2563eb', '#1e1b4b', '<rect x="10" y="10" width="100" height="100" rx="22"/><circle cx="42" cy="42" r="10"/><path d="M110 82 L82 54 L30 106"/>')
+                },
+                {
+                    id: 'demo-2',
+                    title: 'Wissen & Notizen',
+                    description: 'Schneller Zugriff auf Wikipedia, Nachschlagewerke und nützliche Anleitungen für jeden Tag.',
+                    link: 'https://de.wikipedia.org',
+                    category: 'Wissen',
+                    image: makeSvgDataUrl('#6366f1', '#7c3aed', '#2e1065', '<path d="M20 28 C40 16, 60 16, 60 32 L60 104 C60 88, 40 88, 20 100 Z"/><path d="M100 28 C80 16, 60 16, 60 32 L60 104 C60 88, 80 88, 100 100 Z"/>')
+                },
+                {
+                    id: 'demo-3',
+                    title: 'Natur & Reisen',
+                    description: 'Wunderschöne Landschaftsfotografie und Ideen für das nächste Wochenend-Abenteuer.',
+                    link: 'https://unsplash.com',
+                    category: 'Reisen',
+                    image: makeSvgDataUrl('#10b981', '#0d9488', '#0f172a', '<path d="M10 96 L46 38 L70 72 L86 52 L114 96 Z"/><circle cx="92" cy="24" r="10"/>')
+                },
+                {
+                    id: 'demo-4',
+                    title: 'Wetter & Ausblick',
+                    description: 'Aktuelle Vorhersage, Radar und Temperaturen auf einen Blick, bevor es nach draußen geht.',
+                    link: 'https://www.wetteronline.de',
+                    category: 'Alltag',
+                    image: makeSvgDataUrl('#f59e0b', '#ea580c', '#431407', '<circle cx="60" cy="60" r="24"/><path d="M60 14 V26 M60 94 V106 M14 60 H26 M94 60 H106 M27 27 L36 36 M84 84 L93 93 M93 27 L84 36 M36 84 L27 93"/>')
+                }
+            ]
+        };
+
+        const STORAGE_KEY = 'welcome_portal_state_v1';
+
+        let state = loadState();
+        let isEditMode = false;
+        let activeCategory = 'Alle';
+        let searchQuery = '';
+        let currentUploadedImageDataUrl = '';
+        let confirmCallback = null;
+
+        // DOM Elemente
+        const htmlEl = document.documentElement;
+        const pageTitleEl = document.getElementById('pageTitle');
+        const pageSubtitleEl = document.getElementById('pageSubtitle');
+        const editHintBanner = document.getElementById('editHintBanner');
+        const greetingBadge = document.getElementById('greetingBadge');
+        const clockBadge = document.getElementById('clockBadge');
+        const tilesGrid = document.getElementById('tilesGrid');
+        const emptyState = document.getElementById('emptyState');
+        const categoryFilterBar = document.getElementById('categoryFilterBar');
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        const tileCountInfo = document.getElementById('tileCountInfo');
+        const toggleEditModeBtn = document.getElementById('toggleEditModeBtn');
+        const editModeLabel = document.getElementById('editModeLabel');
+        const exportHtmlToolbarBtn = document.getElementById('exportHtmlToolbarBtn');
+
+        // Theme-Dropdown
+        const themeDropdownBtn = document.getElementById('themeDropdownBtn');
+        const themeDropdownMenu = document.getElementById('themeDropdownMenu');
+        const themeDropdownList = document.getElementById('themeDropdownList');
+        const activeThemeDot = document.getElementById('activeThemeDot');
+        const activeThemeLabel = document.getElementById('activeThemeLabel');
+        const settingsThemeGrid = document.getElementById('settingsThemeGrid');
+
+        // Hintergrund
+        const customBgLayer = document.getElementById('customBgLayer');
+        const customBgOverlay = document.getElementById('customBgOverlay');
+        const blob1 = document.getElementById('blob1');
+        const blob2 = document.getElementById('blob2');
+
+        // Modals
+        const tileModal = document.getElementById('tileModal');
+        const tileForm = document.getElementById('tileForm');
+        const tileModalTitle = document.getElementById('tileModalTitle');
+        const tileIdInput = document.getElementById('tileIdInput');
+        const tileImageUrl = document.getElementById('tileImageUrl');
+        const tileImageFile = document.getElementById('tileImageFile');
+        const imagePreview = document.getElementById('imagePreview');
+        const imagePreviewPlaceholder = document.getElementById('imagePreviewPlaceholder');
+        const tileTitleInput = document.getElementById('tileTitleInput');
+        const tileLinkInput = document.getElementById('tileLinkInput');
+        const tileCategoryInput = document.getElementById('tileCategoryInput');
+        const tileDescInput = document.getElementById('tileDescInput');
+
+        const settingsModal = document.getElementById('settingsModal');
+        const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+        const settingsTitleInput = document.getElementById('settingsTitleInput');
+        const settingsSubtitleInput = document.getElementById('settingsSubtitleInput');
+        const saveHeaderSettingsBtn = document.getElementById('saveHeaderSettingsBtn');
+
+        // Einstellungs-Controls
+        const customAccentPicker = document.getElementById('customAccentPicker');
+        const customAccentHex = document.getElementById('customAccentHex');
+        const resetAccentBtn = document.getElementById('resetAccentBtn');
+        const fontFamilySelect = document.getElementById('fontFamilySelect');
+        const showBlobsToggle = document.getElementById('showBlobsToggle');
+        const customBgUrlInput = document.getElementById('customBgUrlInput');
+        const clearBgUrlBtn = document.getElementById('clearBgUrlBtn');
+        const bgOverlayRange = document.getElementById('bgOverlayRange');
+        const bgOverlayValue = document.getElementById('bgOverlayValue');
+        const gridDensitySelect = document.getElementById('gridDensitySelect');
+        const imageHeightSelect = document.getElementById('imageHeightSelect');
+        const cardRadiusSelect = document.getElementById('cardRadiusSelect');
+        const sortOrderSelect = document.getElementById('sortOrderSelect');
+        const openInNewTabToggle = document.getElementById('openInNewTabToggle');
+        const showClockToggle = document.getElementById('showClockToggle');
+        const showDescriptionsToggle = document.getElementById('showDescriptionsToggle');
+        const showUrlsToggle = document.getElementById('showUrlsToggle');
+        const showEditBtnToggle = document.getElementById('showEditBtnToggle');
+
+        const confirmModal = document.getElementById('confirmModal');
+        const confirmTitle = document.getElementById('confirmTitle');
+        const confirmMessage = document.getElementById('confirmMessage');
+
+        // Normalisiert einen geladenen oder importierten State mit allen Standardwerten
+        function normalizeState(parsed) {
+            return {
+                theme: THEMES.some(t => t.id === parsed.theme) ? parsed.theme : DEFAULT_DATA.theme,
+                customAccent: typeof parsed.customAccent === 'string' ? parsed.customAccent : '',
+                fontFamily: ['sans', 'serif', 'mono'].includes(parsed.fontFamily) ? parsed.fontFamily : DEFAULT_DATA.fontFamily,
+                gridDensity: ['compact', 'standard', 'large'].includes(parsed.gridDensity) ? parsed.gridDensity : DEFAULT_DATA.gridDensity,
+                imageHeight: ['small', 'medium', 'large', 'hidden'].includes(parsed.imageHeight) ? parsed.imageHeight : DEFAULT_DATA.imageHeight,
+                cardRadius: ['sharp', 'standard', 'round'].includes(parsed.cardRadius) ? parsed.cardRadius : DEFAULT_DATA.cardRadius,
+                sortOrder: ['custom', 'az', 'za', 'category'].includes(parsed.sortOrder) ? parsed.sortOrder : DEFAULT_DATA.sortOrder,
+                openInNewTab: parsed.openInNewTab !== false,
+                showClock: parsed.showClock !== false,
+                showBlobs: parsed.showBlobs !== false,
+                showDescriptions: parsed.showDescriptions !== false,
+                showUrls: parsed.showUrls !== false,
+                showEditButton: parsed.showEditButton !== false,
+                customBgUrl: typeof parsed.customBgUrl === 'string' ? parsed.customBgUrl : '',
+                bgOverlay: typeof parsed.bgOverlay === 'number' ? Math.max(0, Math.min(85, parsed.bgOverlay)) : DEFAULT_DATA.bgOverlay,
+                title: parsed.title || DEFAULT_DATA.title,
+                subtitle: parsed.subtitle || DEFAULT_DATA.subtitle,
+                tiles: Array.isArray(parsed.tiles) ? parsed.tiles : JSON.parse(JSON.stringify(DEFAULT_DATA.tiles))
+            };
+        }
+
+        // Zustand laden & speichern
+        function loadState() {
+            try {
+                const embeddedEl = document.getElementById('__EXPORTED_STATE__');
+                const embeddedState = embeddedEl && embeddedEl.textContent.trim()
+                    ? JSON.parse(embeddedEl.textContent)
+                    : null;
+
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.tiles)) {
+                        return normalizeState(parsed);
+                    }
+                }
+                if (embeddedState && Array.isArray(embeddedState.tiles)) {
+                    return normalizeState(embeddedState);
+                }
+            } catch (err) {
+                console.warn('Konnte gespeicherten Zustand nicht laden:', err);
+            }
+            return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (err) {
+                showToast('Speicherlimit erreicht – bitte kleinere Bilder verwenden.');
+            }
+        }
+
+        // Hilfsfunktion: Hex zu RGBA
+        function hexToRgba(hex, alpha) {
+            const clean = hex.replace('#', '');
+            if (!/^[0-9a-fA-F]{6}$/.test(clean)) return `rgba(56, 189, 248, ${alpha})`;
+            const r = parseInt(clean.slice(0, 2), 16);
+            const g = parseInt(clean.slice(2, 4), 16);
+            const b = parseInt(clean.slice(4, 6), 16);
+            return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+        }
+
+        // URL absichern
+        function normalizeUrl(url) {
+            const trimmed = (url || '').trim();
+            if (!trimmed) return '#';
+            if (/^(https?:\/\/|mailto:|tel:|\/|#)/i.test(trimmed)) return trimmed;
+            return 'https://' + trimmed;
+        }
+
+        // Toast anzeigen
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const text = document.getElementById('toastText');
+            text.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2600);
+        }
+
+        // Eigenes Bestätigungsfenster
+        function openConfirm(title, message, onConfirm) {
+            confirmTitle.textContent = title;
+            confirmMessage.textContent = message;
+            confirmCallback = onConfirm;
+            confirmModal.classList.remove('hidden');
+            confirmModal.classList.add('flex');
+        }
+
+        function closeConfirm() {
+            confirmModal.classList.add('hidden');
+            confirmModal.classList.remove('flex');
+            confirmCallback = null;
+        }
+
+        // Uhrzeit & Tagesgruß
+        function updateClockAndGreeting() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            if (clockBadge) clockBadge.textContent = `${hh}:${mm} Uhr`;
+
+            const greetingEl = document.getElementById('greetingTime');
+            if (greetingEl) {
+                const h = now.getHours();
+                if (h < 11) greetingEl.textContent = 'Guten Morgen';
+                else if (h < 14) greetingEl.textContent = 'Guten Mittag';
+                else if (h < 18) greetingEl.textContent = 'Guten Nachmittag';
+                else greetingEl.textContent = 'Guten Abend';
+            }
+        }
+
+        // Theme-Dropdown & Theme-Kacheln im Modal aufbauen
+        function renderThemeSelectors() {
+            themeDropdownList.innerHTML = '';
+            settingsThemeGrid.innerHTML = '';
+
+            THEMES.forEach(t => {
+                const isActive = state.theme === t.id;
+
+                // Dropdown-Eintrag
+                const item = document.createElement('button');
+                item.type = 'button';
+                item.className = 'w-full px-3 py-2 rounded-xl text-xs font-medium flex items-center justify-between gap-2 transition hover:opacity-90';
+                item.style.background = isActive ? 'var(--tag-bg)' : 'transparent';
+                item.style.color = isActive ? 'var(--accent)' : 'var(--text-primary)';
+                item.innerHTML = `
+                    <span class="flex items-center gap-2.5">
+                        <span class="w-3 h-3 rounded-full shrink-0" style="background:${t.dot};"></span>
+                        <span>${t.name}</span>
+                    </span>
+                    ${isActive ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+                `;
+                item.addEventListener('click', () => {
+                    applyTheme(t.id);
+                    themeDropdownMenu.classList.add('hidden');
+                    themeDropdownBtn.setAttribute('aria-expanded', 'false');
+                });
+                themeDropdownList.appendChild(item);
+
+                // Kachel im Einstellungs-Modal
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'p-2.5 rounded-2xl text-left transition border-2 hover:scale-[1.02]';
+                card.style.background = 'var(--input-bg)';
+                card.style.borderColor = isActive ? 'var(--accent)' : 'var(--glass-border)';
+                card.innerHTML = `
+                    <div class="h-10 rounded-xl mb-2 relative overflow-hidden" style="background:${t.preview};">
+                        <span class="absolute bottom-1.5 right-1.5 w-3.5 h-3.5 rounded-full border border-white/40" style="background:${t.dot};"></span>
+                    </div>
+                    <div class="text-xs font-semibold truncate" style="color: var(--text-primary);">${t.name}</div>
+                `;
+                card.addEventListener('click', () => applyTheme(t.id));
+                settingsThemeGrid.appendChild(card);
+            });
+
+            if (window.lucide && typeof lucide.createIcons === 'function') {
+                lucide.createIcons();
+            }
+        }
+
+        // Eigene Akzentfarbe anwenden oder Theme-Standard nutzen
+        function applyCustomAccent() {
+            const root = document.documentElement;
+            const hex = (state.customAccent || '').trim();
+            if (/^#[0-9a-fA-F]{6}$/.test(hex)) {
+                root.style.setProperty('--accent', hex);
+                root.style.setProperty('--accent-hover', hex);
+                root.style.setProperty('--accent-glow', hexToRgba(hex, 0.35));
+                root.style.setProperty('--tag-bg', hexToRgba(hex, 0.18));
+                root.style.setProperty('--tag-text', hex);
+                customAccentPicker.value = hex;
+                customAccentHex.value = hex;
+            } else {
+                root.style.removeProperty('--accent');
+                root.style.removeProperty('--accent-hover');
+                root.style.removeProperty('--accent-glow');
+                root.style.removeProperty('--tag-bg');
+                root.style.removeProperty('--tag-text');
+                const themeObj = THEMES.find(t => t.id === state.theme) || THEMES[0];
+                customAccentPicker.value = themeObj.dot;
+                customAccentHex.value = '';
+            }
+        }
+
+        // Theme setzen
+        function applyTheme(themeName) {
+            state.theme = THEMES.some(t => t.id === themeName) ? themeName : 'cosmic';
+            htmlEl.setAttribute('data-theme', state.theme);
+            const active = THEMES.find(t => t.id === state.theme) || THEMES[0];
+            activeThemeDot.style.background = state.customAccent || active.dot;
+            activeThemeLabel.textContent = active.name;
+            applyCustomAccent();
+            renderThemeSelectors();
+            saveState();
+        }
+
+        // Design- & Layout-Optionen anwenden
+        function applyDesignOptions() {
+            const root = document.documentElement;
+
+            // Schriftart
+            const fontMap = {
+                sans: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+                serif: "'Playfair Display', Georgia, serif",
+                mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, monospace"
+            };
+            root.style.setProperty('--app-font', fontMap[state.fontFamily] || fontMap.sans);
+
+            // Karten-Abrundung
+            const radiusMap = {
+                sharp: '0.5rem',
+                standard: '1.5rem',
+                round: '2.25rem'
+            };
+            root.style.setProperty('--card-radius', radiusMap[state.cardRadius] || radiusMap.standard);
+
+            // Grid-Dichte / Spaltenanzahl
+            const gridClasses = {
+                compact: 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5',
+                standard: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6',
+                large: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7'
+            };
+            tilesGrid.className = gridClasses[state.gridDensity] || gridClasses.standard;
+
+            // Uhr & Tagesgruß
+            greetingBadge.classList.toggle('hidden', !state.showClock);
+            clockBadge.classList.toggle('md:inline-flex', state.showClock);
+            clockBadge.classList.toggle('hidden', true);
+            if (state.showClock) {
+                clockBadge.classList.add('md:inline-flex');
+            }
+
+            // Ambient Blobs
+            blob1.style.opacity = state.showBlobs ? '1' : '0';
+            blob2.style.opacity = state.showBlobs ? '1' : '0';
+
+            // Eigenes Hintergrundbild
+            const bgUrl = (state.customBgUrl || '').trim();
+            if (bgUrl) {
+                customBgLayer.style.backgroundImage = `url("${bgUrl.replace(/"/g, '\\"')}")`;
+                customBgLayer.style.opacity = '1';
+                customBgOverlay.style.opacity = '1';
+                customBgOverlay.style.background = `rgba(2, 6, 23, ${(state.bgOverlay || 0) / 100})`;
+            } else {
+                customBgLayer.style.backgroundImage = 'none';
+                customBgLayer.style.opacity = '0';
+                customBgOverlay.style.opacity = '0';
+            }
+
+            // Controls synchronisieren
+            fontFamilySelect.value = state.fontFamily;
+            gridDensitySelect.value = state.gridDensity;
+            imageHeightSelect.value = state.imageHeight;
+            cardRadiusSelect.value = state.cardRadius;
+            sortOrderSelect.value = state.sortOrder;
+            showBlobsToggle.checked = state.showBlobs;
+            openInNewTabToggle.checked = state.openInNewTab;
+            showClockToggle.checked = state.showClock;
+            showDescriptionsToggle.checked = state.showDescriptions;
+            showUrlsToggle.checked = state.showUrls;
+            showEditBtnToggle.checked = state.showEditButton;
+            customBgUrlInput.value = state.customBgUrl;
+            bgOverlayRange.value = state.bgOverlay;
+            bgOverlayValue.textContent = `${state.bgOverlay}%`;
+
+            applyCustomAccent();
+            const active = THEMES.find(t => t.id === state.theme) || THEMES[0];
+            activeThemeDot.style.background = state.customAccent || active.dot;
+        }
+
+        // Kategorien rendern
+        function renderCategories() {
+            const categories = ['Alle'];
+            state.tiles.forEach(tile => {
+                const cat = (tile.category || '').trim();
+                if (cat && !categories.includes(cat)) {
+                    categories.push(cat);
+                }
+            });
+
+            if (!categories.includes(activeCategory)) {
+                activeCategory = 'Alle';
+            }
+
+            categoryFilterBar.innerHTML = '';
+            categories.forEach(cat => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                const isActive = cat === activeCategory;
+                btn.className = `px-3.5 py-1.5 rounded-full text-xs font-medium transition ${isActive ? 'tag-pill-active shadow-sm' : 'tag-pill hover:opacity-85'}`;
+                btn.textContent = cat;
+                btn.addEventListener('click', () => {
+                    activeCategory = cat;
+                    renderCategories();
+                    renderTiles();
+                });
+                categoryFilterBar.appendChild(btn);
+            });
+        }
+
+        // HTML escapen
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Kacheln rendern
+        function renderTiles() {
+            const q = searchQuery.trim().toLowerCase();
+            let filtered = state.tiles.filter(tile => {
+                const matchesCat = activeCategory === 'Alle' || (tile.category || '').trim() === activeCategory;
+                const matchesSearch = !q ||
+                    (tile.title || '').toLowerCase().includes(q) ||
+                    (tile.description || '').toLowerCase().includes(q) ||
+                    (tile.category || '').toLowerCase().includes(q) ||
+                    (tile.link || '').toLowerCase().includes(q);
+                return matchesCat && matchesSearch;
+            });
+
+            // Sortierung anwenden
+            if (state.sortOrder === 'az') {
+                filtered = [...filtered].sort((a, b) => (a.title || '').localeCompare(b.title || '', 'de'));
+            } else if (state.sortOrder === 'za') {
+                filtered = [...filtered].sort((a, b) => (b.title || '').localeCompare(a.title || '', 'de'));
+            } else if (state.sortOrder === 'category') {
+                filtered = [...filtered].sort((a, b) => {
+                    const catCmp = (a.category || '').localeCompare(b.category || '', 'de');
+                    return catCmp !== 0 ? catCmp : (a.title || '').localeCompare(b.title || '', 'de');
+                });
+            }
+
+            tilesGrid.innerHTML = '';
+            tileCountInfo.textContent = `${state.tiles.length} ${state.tiles.length === 1 ? 'Eintrag' : 'Einträge'}`;
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            const fallbackImg = makeSvgDataUrl('#334155', '#1e293b', '#0f172a', '<rect x="14" y="20" width="92" height="80" rx="14"/><circle cx="42" cy="48" r="9"/><path d="M106 82 L76 52 L28 100"/>');
+            const imgHeightMap = {
+                small: 'h-32 sm:h-36',
+                medium: 'h-44 sm:h-48',
+                large: 'h-56 sm:h-64'
+            };
+            const showImage = state.imageHeight !== 'hidden';
+            const imgHeightClass = imgHeightMap[state.imageHeight] || imgHeightMap.medium;
+            const targetAttr = state.openInNewTab ? 'target="_blank" rel="noopener noreferrer"' : '';
+
+            filtered.forEach((tile, index) => {
+                const realIndex = state.tiles.findIndex(t => t.id === tile.id);
+                const card = document.createElement('article');
+                card.className = 'tile-card group overflow-hidden flex flex-col relative animate-fade-up';
+                card.style.animationDelay = `${Math.min(index * 45, 300)}ms`;
+
+                const safeTitle = escapeHtml(tile.title);
+                const safeDesc = escapeHtml(tile.description || '');
+                const safeCat = escapeHtml((tile.category || '').trim());
+                const safeLink = normalizeUrl(tile.link);
+                const imgSrc = tile.image || fallbackImg;
+
+                const actionsVisibility = isEditMode
+                    ? 'opacity-100 pointer-events-auto'
+                    : 'opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto';
+
+                const showMoveButtons = isEditMode && state.sortOrder === 'custom';
+
+                card.innerHTML = `
+                    ${showImage ? `
+                    <!-- Bildbereich -->
+                    <a href="${escapeHtml(safeLink)}" ${targetAttr} class="block relative ${imgHeightClass} overflow-hidden bg-slate-800/40">
+                        <img src="${escapeHtml(imgSrc)}" alt="${safeTitle}" class="tile-image w-full h-full object-cover" onerror="this.onerror=null;this.src='${fallbackImg}';">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+                        ${safeCat ? `<span class="absolute bottom-3 left-3 text-[11px] font-medium px-2.5 py-1 rounded-full backdrop-blur-md bg-black/45 text-white border border-white/15">${safeCat}</span>` : ''}
+                        <span class="absolute top-3 right-3 p-1.5 rounded-full backdrop-blur-md bg-black/40 text-white/90 opacity-0 group-hover:opacity-100 transition">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </a>
+                    ` : ''}
+
+                    <!-- Aktionsleiste (Hover oder Bearbeitungsmodus) -->
+                    <div class="absolute top-3 ${showImage ? 'left-3' : 'right-3'} flex items-center gap-1.5 transition-all duration-200 z-20 ${actionsVisibility}">
+                        <button type="button" data-action="edit" data-id="${escapeHtml(tile.id)}" title="Bearbeiten" class="p-2 rounded-xl backdrop-blur-md bg-black/60 text-white hover:bg-sky-500 transition shadow-md">
+                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <button type="button" data-action="delete" data-id="${escapeHtml(tile.id)}" title="Löschen" class="p-2 rounded-xl backdrop-blur-md bg-black/60 text-white hover:bg-rose-500 transition shadow-md">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                        ${showMoveButtons ? `
+                            <button type="button" data-action="move-left" data-id="${escapeHtml(tile.id)}" title="Nach vorne" ${realIndex <= 0 ? 'disabled' : ''} class="p-2 rounded-xl backdrop-blur-md bg-black/60 text-white hover:bg-indigo-500 disabled:opacity-35 transition shadow-md">
+                                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button type="button" data-action="move-right" data-id="${escapeHtml(tile.id)}" title="Nach hinten" ${realIndex >= state.tiles.length - 1 ? 'disabled' : ''} class="p-2 rounded-xl backdrop-blur-md bg-black/60 text-white hover:bg-indigo-500 disabled:opacity-35 transition shadow-md">
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        ` : ''}
+                    </div>
+
+                    <!-- Textbereich -->
+                    <a href="${escapeHtml(safeLink)}" ${targetAttr} class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            ${!showImage && safeCat ? `<span class="inline-block text-[11px] font-medium px-2.5 py-0.5 rounded-full tag-pill mb-2.5">${safeCat}</span>` : ''}
+                            <h3 class="font-bold text-base sm:text-lg leading-snug ${state.showDescriptions ? 'mb-1.5' : ''} group-hover:underline decoration-2 underline-offset-4" style="color: var(--text-primary); text-decoration-color: var(--accent);">
+                                ${safeTitle}
+                            </h3>
+                            ${state.showDescriptions ? `
+                            <p class="text-xs sm:text-sm leading-relaxed line-clamp-3" style="color: var(--text-secondary);">
+                                ${safeDesc || 'Kein Beschreibungstext hinterlegt.'}
+                            </p>
+                            ` : ''}
+                        </div>
+                        ${state.showUrls ? `
+                        <div class="mt-4 pt-3 border-t flex items-center justify-between text-xs font-medium" style="border-color: var(--glass-border); color: var(--accent);">
+                            <span class="truncate max-w-[80%]">${escapeHtml(safeLink.replace(/^https?:\/\//i, '').replace(/\/$/, ''))}</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                        </div>
+                        ` : ''}
+                    </a>
+                `;
+
+                tilesGrid.appendChild(card);
+            });
+
+            if (window.lucide && typeof lucide.createIcons === 'function') {
+                lucide.createIcons();
+            }
+        }
+
+        // Bearbeiten-Button sichtbar machen oder verstecken
+        function applyEditButtonVisibility(show) {
+            state.showEditButton = HIDE_EDIT_BUTTON ? false : Boolean(show);
+            toggleEditModeBtn.classList.toggle('hidden', !state.showEditButton);
+            toggleEditModeBtn.classList.toggle('flex', state.showEditButton);
+            if (!state.showEditButton && isEditMode) {
+                setEditMode(false);
+            }
+            if (showEditBtnToggle) {
+                showEditBtnToggle.checked = state.showEditButton;
+                showEditBtnToggle.disabled = HIDE_EDIT_BUTTON;
+            }
+            saveState();
+        }
+
+        // Sichtbarkeit für "+ Neue Karte" und "Einstellungen" anwenden
+        function applyToolbarButtonVisibility() {
+            const addTileBtn = document.getElementById('addTileBtn');
+            const emptyAddBtn = document.getElementById('emptyAddBtn');
+            const openSettingsBtn = document.getElementById('openSettingsBtn');
+
+            if (addTileBtn) {
+                addTileBtn.classList.toggle('hidden', HIDE_ADD_BUTTON);
+                addTileBtn.classList.toggle('flex', !HIDE_ADD_BUTTON);
+            }
+            if (emptyAddBtn) {
+                emptyAddBtn.classList.toggle('hidden', HIDE_ADD_BUTTON);
+                emptyAddBtn.classList.toggle('inline-flex', !HIDE_ADD_BUTTON);
+            }
+            if (openSettingsBtn) {
+                openSettingsBtn.classList.toggle('hidden', HIDE_SETTINGS_BUTTON);
+            }
+        }
+
+        // Bearbeitungsmodus umschalten
+        function setEditMode(enabled) {
+            isEditMode = enabled;
+            if (isEditMode) {
+                toggleEditModeBtn.style.background = 'var(--accent)';
+                toggleEditModeBtn.style.color = '#ffffff';
+                toggleEditModeBtn.style.borderColor = 'transparent';
+                editModeLabel.textContent = 'Fertig';
+                exportHtmlToolbarBtn.classList.remove('hidden');
+                exportHtmlToolbarBtn.classList.add('flex');
+                editHintBanner.classList.remove('hidden');
+                pageTitleEl.contentEditable = 'true';
+                pageSubtitleEl.contentEditable = 'true';
+                pageTitleEl.classList.add('ring-2', 'ring-sky-400/50', 'px-2');
+                pageSubtitleEl.classList.add('ring-2', 'ring-sky-400/50', 'px-2', 'py-1');
+            } else {
+                toggleEditModeBtn.style.background = 'var(--input-bg)';
+                toggleEditModeBtn.style.color = 'var(--text-primary)';
+                toggleEditModeBtn.style.borderColor = 'var(--glass-border)';
+                editModeLabel.textContent = 'Bearbeiten';
+                exportHtmlToolbarBtn.classList.add('hidden');
+                exportHtmlToolbarBtn.classList.remove('flex');
+                editHintBanner.classList.add('hidden');
+                pageTitleEl.contentEditable = 'false';
+                pageSubtitleEl.contentEditable = 'false';
+                pageTitleEl.classList.remove('ring-2', 'ring-sky-400/50', 'px-2');
+                pageSubtitleEl.classList.remove('ring-2', 'ring-sky-400/50', 'px-2', 'py-1');
+                state.title = pageTitleEl.textContent.trim() || DEFAULT_DATA.title;
+                state.subtitle = pageSubtitleEl.textContent.trim() || DEFAULT_DATA.subtitle;
+                saveState();
+            }
+            renderTiles();
+        }
+
+        // Bildvorschau aktualisieren
+        function updatePreview(src) {
+            if (src) {
+                imagePreview.src = src;
+                imagePreview.classList.remove('hidden');
+                imagePreviewPlaceholder.classList.add('hidden');
+            } else {
+                imagePreview.src = '';
+                imagePreview.classList.add('hidden');
+                imagePreviewPlaceholder.classList.remove('hidden');
+            }
+        }
+
+        // Kachel-Modal öffnen / schließen
+        function openTileModal(tile = null) {
+            tileForm.reset();
+            currentUploadedImageDataUrl = '';
+            if (tile) {
+                tileModalTitle.textContent = 'Karte bearbeiten';
+                tileIdInput.value = tile.id;
+                tileTitleInput.value = tile.title || '';
+                tileLinkInput.value = tile.link || '';
+                tileCategoryInput.value = tile.category || '';
+                tileDescInput.value = tile.description || '';
+                if (tile.image && tile.image.startsWith('data:')) {
+                    currentUploadedImageDataUrl = tile.image;
+                    tileImageUrl.value = '';
+                    updatePreview(tile.image);
+                } else {
+                    tileImageUrl.value = tile.image || '';
+                    updatePreview(tile.image || '');
+                }
+            } else {
+                tileModalTitle.textContent = 'Neue Karte hinzufügen';
+                tileIdInput.value = '';
+                updatePreview('');
+            }
+            tileModal.classList.remove('hidden');
+            tileModal.classList.add('flex');
+            setTimeout(() => tileTitleInput.focus(), 80);
+        }
+
+        function closeTileModal() {
+            tileModal.classList.add('hidden');
+            tileModal.classList.remove('flex');
+        }
+
+        function closeSettingsModal() {
+            settingsModal.classList.add('hidden');
+            settingsModal.classList.remove('flex');
+        }
+
+        // Bild-Datei verkleinern & als Data-URL laden
+        function compressImageFile(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const maxWidth = 900;
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', 0.82));
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Tabs im Einstellungs-Modal umschalten
+        document.querySelectorAll('.settings-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.getAttribute('data-tab');
+                document.querySelectorAll('.settings-tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.settings-tab-panel').forEach(p => p.classList.add('hidden'));
+                btn.classList.add('active');
+                const panel = document.getElementById(`tab-${target}`);
+                if (panel) panel.classList.remove('hidden');
+            });
+        });
+
+        // Theme-Dropdown öffnen/schließen
+        themeDropdownBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            const isOpen = !themeDropdownMenu.classList.contains('hidden');
+            themeDropdownMenu.classList.toggle('hidden', isOpen);
+            themeDropdownBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+
+        document.addEventListener('click', e => {
+            if (!document.getElementById('themeDropdownWrapper').contains(e.target)) {
+                themeDropdownMenu.classList.add('hidden');
+                themeDropdownBtn.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Allgemeine Button-Listener
+        toggleEditModeBtn.addEventListener('click', () => setEditMode(!isEditMode));
+        document.getElementById('addTileBtn').addEventListener('click', () => openTileModal());
+        document.getElementById('emptyAddBtn').addEventListener('click', () => openTileModal());
+        document.getElementById('closeTileModalBtn').addEventListener('click', closeTileModal);
+        document.getElementById('cancelTileModalBtn').addEventListener('click', closeTileModal);
+        closeSettingsBtn.addEventListener('click', closeSettingsModal);
+
+        // Klick außerhalb schließt Modals
+        tileModal.addEventListener('click', e => { if (e.target === tileModal) closeTileModal(); });
+        settingsModal.addEventListener('click', e => { if (e.target === settingsModal) closeSettingsModal(); });
+        confirmModal.addEventListener('click', e => { if (e.target === confirmModal) closeConfirm(); });
+
+        // Live-Vorschau für Bild-URL
+        tileImageUrl.addEventListener('input', () => {
+            const val = tileImageUrl.value.trim();
+            if (val) {
+                currentUploadedImageDataUrl = '';
+                updatePreview(val);
+            } else if (!currentUploadedImageDataUrl) {
+                updatePreview('');
+            }
+        });
+
+        // Bild-Upload vom Computer
+        tileImageFile.addEventListener('change', async e => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            try {
+                const compressed = await compressImageFile(file);
+                currentUploadedImageDataUrl = compressed;
+                tileImageUrl.value = '';
+                updatePreview(compressed);
+                showToast('Bild erfolgreich geladen');
+            } catch (err) {
+                showToast('Fehler beim Laden des Bildes');
+            }
+        });
+
+        // Kachel speichern
+        tileForm.addEventListener('submit', e => {
+            e.preventDefault();
+            const id = tileIdInput.value;
+            const title = tileTitleInput.value.trim();
+            const link = normalizeUrl(tileLinkInput.value.trim());
+            const category = tileCategoryInput.value.trim() || 'Allgemein';
+            const description = tileDescInput.value.trim();
+            const image = tileImageUrl.value.trim() || currentUploadedImageDataUrl ||
+                makeSvgDataUrl('#2563eb', '#4f46e5', '#0f172a', '<rect x="16" y="20" width="88" height="80" rx="16"/><circle cx="44" cy="48" r="9"/><path d="M104 82 L76 54 L30 100"/>');
+
+            if (id) {
+                const idx = state.tiles.findIndex(t => t.id === id);
+                if (idx !== -1) {
+                    state.tiles[idx] = { ...state.tiles[idx], title, link, category, description, image };
+                    showToast('Karte aktualisiert');
+                }
+            } else {
+                state.tiles.unshift({
+                    id: 'tile-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                    title,
+                    link,
+                    category,
+                    description,
+                    image
+                });
+                showToast('Neue Karte hinzugefügt');
+            }
+
+            saveState();
+            renderCategories();
+            renderTiles();
+            closeTileModal();
+        });
+
+        // Karten-Aktionen (Bearbeiten, Löschen, Sortieren)
+        tilesGrid.addEventListener('click', e => {
+            const btn = e.target.closest('button[data-action]');
+            if (!btn) return;
+            e.preventDefault();
+            e.stopPropagation();
+
+            const action = btn.getAttribute('data-action');
+            const id = btn.getAttribute('data-id');
+            const idx = state.tiles.findIndex(t => t.id === id);
+            if (idx === -1) return;
+
+            if (action === 'edit') {
+                openTileModal(state.tiles[idx]);
+            } else if (action === 'delete') {
+                const tileTitle = state.tiles[idx].title;
+                openConfirm(
+                    'Karte löschen?',
+                    `Möchtest du "${tileTitle}" wirklich entfernen?`,
+                    () => {
+                        state.tiles.splice(idx, 1);
+                        saveState();
+                        renderCategories();
+                        renderTiles();
+                        showToast('Karte gelöscht');
+                    }
+                );
+            } else if (action === 'move-left' && idx > 0) {
+                const temp = state.tiles[idx - 1];
+                state.tiles[idx - 1] = state.tiles[idx];
+                state.tiles[idx] = temp;
+                saveState();
+                renderTiles();
+            } else if (action === 'move-right' && idx < state.tiles.length - 1) {
+                const temp = state.tiles[idx + 1];
+                state.tiles[idx + 1] = state.tiles[idx];
+                state.tiles[idx] = temp;
+                saveState();
+                renderTiles();
+            }
+        });
+
+        // Suche
+        searchInput.addEventListener('input', () => {
+            searchQuery = searchInput.value;
+            clearSearchBtn.classList.toggle('hidden', !searchQuery);
+            renderTiles();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            searchQuery = '';
+            clearSearchBtn.classList.add('hidden');
+            renderTiles();
+            searchInput.focus();
+        });
+
+        // Einstellungen Modal öffnen
+        document.getElementById('openSettingsBtn').addEventListener('click', () => {
+            settingsTitleInput.value = state.title;
+            settingsSubtitleInput.value = state.subtitle;
+            applyDesignOptions();
+            renderThemeSelectors();
+            settingsModal.classList.remove('hidden');
+            settingsModal.classList.add('flex');
+        });
+
+        // Header-Einstellungen speichern
+        saveHeaderSettingsBtn.addEventListener('click', () => {
+            state.title = settingsTitleInput.value.trim() || DEFAULT_DATA.title;
+            state.subtitle = settingsSubtitleInput.value.trim() || DEFAULT_DATA.subtitle;
+            pageTitleEl.textContent = state.title;
+            pageSubtitleEl.textContent = state.subtitle;
+            saveState();
+            showToast('Header gespeichert');
+        });
+
+        // Akzentfarbe
+        customAccentPicker.addEventListener('input', () => {
+            state.customAccent = customAccentPicker.value;
+            customAccentHex.value = state.customAccent;
+            applyDesignOptions();
+            saveState();
+        });
+
+        customAccentHex.addEventListener('change', () => {
+            const val = customAccentHex.value.trim();
+            if (!val) {
+                state.customAccent = '';
+            } else if (/^#[0-9a-fA-F]{6}$/.test(val)) {
+                state.customAccent = val;
+            } else {
+                showToast('Bitte gültigen Hex-Farbwert eingeben (z. B. #38bdf8)');
+                return;
+            }
+            applyDesignOptions();
+            saveState();
+        });
+
+        resetAccentBtn.addEventListener('click', () => {
+            state.customAccent = '';
+            applyDesignOptions();
+            saveState();
+            showToast('Akzentfarbe zurückgesetzt');
+        });
+
+        // Schriftart & Hintergrund
+        fontFamilySelect.addEventListener('change', () => {
+            state.fontFamily = fontFamilySelect.value;
+            applyDesignOptions();
+            saveState();
+        });
+
+        showBlobsToggle.addEventListener('change', () => {
+            state.showBlobs = showBlobsToggle.checked;
+            applyDesignOptions();
+            saveState();
+        });
+
+        customBgUrlInput.addEventListener('change', () => {
+            state.customBgUrl = customBgUrlInput.value.trim();
+            applyDesignOptions();
+            saveState();
+        });
+
+        clearBgUrlBtn.addEventListener('click', () => {
+            state.customBgUrl = '';
+            customBgUrlInput.value = '';
+            applyDesignOptions();
+            saveState();
+            showToast('Hintergrundbild entfernt');
+        });
+
+        bgOverlayRange.addEventListener('input', () => {
+            state.bgOverlay = parseInt(bgOverlayRange.value, 10) || 0;
+            bgOverlayValue.textContent = `${state.bgOverlay}%`;
+            applyDesignOptions();
+            saveState();
+        });
+
+        // Layout & Anzeige Optionen
+        gridDensitySelect.addEventListener('change', () => {
+            state.gridDensity = gridDensitySelect.value;
+            applyDesignOptions();
+            saveState();
+        });
+
+        imageHeightSelect.addEventListener('change', () => {
+            state.imageHeight = imageHeightSelect.value;
+            renderTiles();
+            saveState();
+        });
+
+        cardRadiusSelect.addEventListener('change', () => {
+            state.cardRadius = cardRadiusSelect.value;
+            applyDesignOptions();
+            saveState();
+        });
+
+        sortOrderSelect.addEventListener('change', () => {
+            state.sortOrder = sortOrderSelect.value;
+            renderTiles();
+            saveState();
+        });
+
+        openInNewTabToggle.addEventListener('change', () => {
+            state.openInNewTab = openInNewTabToggle.checked;
+            renderTiles();
+            saveState();
+        });
+
+        showClockToggle.addEventListener('change', () => {
+            state.showClock = showClockToggle.checked;
+            applyDesignOptions();
+            saveState();
+        });
+
+        showDescriptionsToggle.addEventListener('change', () => {
+            state.showDescriptions = showDescriptionsToggle.checked;
+            renderTiles();
+            saveState();
+        });
+
+        showUrlsToggle.addEventListener('change', () => {
+            state.showUrls = showUrlsToggle.checked;
+            renderTiles();
+            saveState();
+        });
+
+        showEditBtnToggle.addEventListener('change', () => {
+            applyEditButtonVisibility(showEditBtnToggle.checked);
+            showToast(showEditBtnToggle.checked ? 'Bearbeiten-Button eingeblendet' : 'Bearbeiten-Button versteckt');
+        });
+
+        // Tastenkombination: Strg+E / Cmd+E zum Ein-/Ausblenden des Bearbeiten-Buttons
+        document.addEventListener('keydown', e => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'e') {
+                e.preventDefault();
+                applyEditButtonVisibility(!state.showEditButton);
+                showToast(state.showEditButton ? 'Bearbeiten-Button eingeblendet' : 'Bearbeiten-Button versteckt');
+            }
+        });
+
+        // Direktes Speichern beim Verlassen von Titel & Untertitel im Bearbeitungsmodus
+        pageTitleEl.addEventListener('blur', () => {
+            if (isEditMode) {
+                state.title = pageTitleEl.textContent.trim() || DEFAULT_DATA.title;
+                saveState();
+            }
+        });
+        pageSubtitleEl.addEventListener('blur', () => {
+            if (isEditMode) {
+                state.subtitle = pageSubtitleEl.textContent.trim() || DEFAULT_DATA.subtitle;
+                saveState();
+            }
+        });
+
+        // JSON Export
+        document.getElementById('exportJsonBtn').addEventListener('click', () => {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `willkommensseite-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast('Backup heruntergeladen');
+        });
+
+        // Als fertige, eigenständige HTML-Datei speichern
+        function exportStandaloneHtml() {
+            const exportState = normalizeState({
+                ...state,
+                title: (isEditMode ? pageTitleEl.textContent.trim() : state.title) || DEFAULT_DATA.title,
+                subtitle: (isEditMode ? pageSubtitleEl.textContent.trim() : state.subtitle) || DEFAULT_DATA.subtitle
+            });
+
+            const cloneDoc = document.documentElement.cloneNode(true);
+            cloneDoc.setAttribute('data-theme', exportState.theme);
+
+            const clonedEditHint = cloneDoc.querySelector('#editHintBanner');
+            if (clonedEditHint) clonedEditHint.classList.add('hidden');
+            const clonedExportToolbarBtn = cloneDoc.querySelector('#exportHtmlToolbarBtn');
+            if (clonedExportToolbarBtn) {
+                clonedExportToolbarBtn.classList.add('hidden');
+                clonedExportToolbarBtn.classList.remove('flex');
+            }
+            const clonedSettingsModal = cloneDoc.querySelector('#settingsModal');
+            if (clonedSettingsModal) {
+                clonedSettingsModal.classList.add('hidden');
+                clonedSettingsModal.classList.remove('flex');
+            }
+            const clonedTileModal = cloneDoc.querySelector('#tileModal');
+            if (clonedTileModal) {
+                clonedTileModal.classList.add('hidden');
+                clonedTileModal.classList.remove('flex');
+            }
+            const clonedThemeMenu = cloneDoc.querySelector('#themeDropdownMenu');
+            if (clonedThemeMenu) clonedThemeMenu.classList.add('hidden');
+
+            const clonedTitle = cloneDoc.querySelector('#pageTitle');
+            if (clonedTitle) {
+                clonedTitle.textContent = exportState.title;
+                clonedTitle.contentEditable = 'false';
+                clonedTitle.classList.remove('ring-2', 'ring-sky-400/50', 'px-2');
+            }
+            const clonedSubtitle = cloneDoc.querySelector('#pageSubtitle');
+            if (clonedSubtitle) {
+                clonedSubtitle.textContent = exportState.subtitle;
+                clonedSubtitle.contentEditable = 'false';
+                clonedSubtitle.classList.remove('ring-2', 'ring-sky-400/50', 'px-2', 'py-1');
+            }
+            const clonedGrid = cloneDoc.querySelector('#tilesGrid');
+            if (clonedGrid) clonedGrid.innerHTML = '';
+
+            const oldEmbedded = cloneDoc.querySelector('#__EXPORTED_STATE__');
+            if (oldEmbedded) oldEmbedded.remove();
+
+            const stateScript = document.createElement('script');
+            stateScript.id = '__EXPORTED_STATE__';
+            stateScript.type = 'application/json';
+            stateScript.textContent = JSON.stringify(exportState).replace(new RegExp('<\\/scr' + 'ipt', 'gi'), '<\\\\/script');
+
+            const clonedBody = cloneDoc.querySelector('body');
+            if (clonedBody) {
+                clonedBody.insertBefore(stateScript, clonedBody.firstChild);
+            }
+
+            const uniqueStorageKey = 'welcome_portal_state_' + Date.now();
+            cloneDoc.querySelectorAll('script').forEach(s => {
+                if (!s.src && s.id !== '__EXPORTED_STATE__' && s.textContent.includes("const STORAGE_KEY = 'welcome_portal_state_")) {
+                    s.textContent = s.textContent.replace(
+                        /const STORAGE_KEY = 'welcome_portal_state_[^']*';/,
+                        `const STORAGE_KEY = '${uniqueStorageKey}';`
+                    );
+                }
+            });
+
+            const finalHtml = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+            const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'meine-home-page.html';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast('Fertige HTML-Datei gespeichert!');
+        }
+
+        const exportHtmlBtn = document.getElementById('exportHtmlBtn');
+        if (exportHtmlBtn) exportHtmlBtn.addEventListener('click', exportStandaloneHtml);
+        if (exportHtmlToolbarBtn) exportHtmlToolbarBtn.addEventListener('click', exportStandaloneHtml);
+
+        // JSON Import
+        document.getElementById('importJsonInput').addEventListener('change', e => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                try {
+                    const imported = JSON.parse(ev.target.result);
+                    if (!imported || !Array.isArray(imported.tiles)) {
+                        throw new Error('Ungültiges Format');
+                    }
+                    state = normalizeState(imported);
+                    pageTitleEl.textContent = state.title;
+                    pageSubtitleEl.textContent = state.subtitle;
+                    applyTheme(state.theme);
+                    applyDesignOptions();
+                    applyEditButtonVisibility(state.showEditButton);
+                    renderCategories();
+                    renderTiles();
+                    saveState();
+                    closeSettingsModal();
+                    showToast('Backup erfolgreich importiert');
+                } catch (err) {
+                    showToast('Ungültige Backup-Datei');
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        });
+
+        // Zurücksetzen
+        document.getElementById('resetDemoBtn').addEventListener('click', () => {
+            openConfirm(
+                'Beispiel-Daten wiederherstellen?',
+                'Deine aktuellen Karten, Texte und Einstellungen werden durch die Standardwerte ersetzt.',
+                () => {
+                    state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+                    pageTitleEl.textContent = state.title;
+                    pageSubtitleEl.textContent = state.subtitle;
+                    activeCategory = 'Alle';
+                    applyTheme(state.theme);
+                    applyDesignOptions();
+                    applyEditButtonVisibility(state.showEditButton);
+                    renderCategories();
+                    renderTiles();
+                    saveState();
+                    closeSettingsModal();
+                    showToast('Beispiel-Daten wiederhergestellt');
+                }
+            );
+        });
+
+        // Confirm Buttons
+        document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirm);
+        document.getElementById('confirmOkBtn').addEventListener('click', () => {
+            const cb = confirmCallback;
+            closeConfirm();
+            if (cb) cb();
+        });
+
+        // Vollbild-Umschalter
+        document.getElementById('fullscreenBtn').addEventListener('click', () => {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen?.().catch(() => {});
+            } else {
+                document.exitFullscreen?.().catch(() => {});
+            }
+        });
+
+        document.addEventListener('fullscreenchange', () => {
+            const icon = document.getElementById('fullscreenIcon');
+            if (icon) {
+                icon.setAttribute('data-lucide', document.fullscreenElement ? 'minimize-2' : 'maximize-2');
+                lucide.createIcons();
+            }
+        });
+
+        // Initialisierung
+        function init() {
+            pageTitleEl.textContent = state.title;
+            pageSubtitleEl.textContent = state.subtitle;
+            applyTheme(state.theme);
+            applyDesignOptions();
+            applyEditButtonVisibility(state.showEditButton !== false);
+            applyToolbarButtonVisibility();
+            renderCategories();
+            renderTiles();
+            updateClockAndGreeting();
+            setInterval(updateClockAndGreeting, 30000);
+            lucide.createIcons();
+        }
+
+        init();
+    </script>
+</body>
+</html>
