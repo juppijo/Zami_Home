@@ -1,9 +1,9 @@
 {
   "meta": {
     "quelle": "links_cl2.json (https://github.com/juppijo)",
-    "aktualisiert_am": "2026-12-18",
+    "aktualisiert_am": "2026-12-21",
     "gesamtanzahl_bereiche": 18,
-    "gesamtanzahl_html_dateien": 671,
+    "gesamtanzahl_html_dateien": 675,
     "sortierung": "Bereich -> Unterbereich -> Alphabetisch (Dateiname)",
     "gesamtanzahl_favoriten": 10,
     "bereichsfarben": {
@@ -3922,6 +3922,12 @@
               "favorit": true
             },
             {
+              "dateiname": "Willkommensseite_G.html",
+              "pfad": "Willkommensseite_G.html",
+              "url": "https://juppijo.github.io/Zami_Home/Willkommensseite_G.html",
+              "verwendung": "Willkommensseite (KI-Variante)"
+            },
+            {
               "dateiname": "Willkommensseite_kopie.html",
               "pfad": "Willkommensseite.html",
               "url": "https://juppijo.github.io/Zami_Home/Willkommensseite.html",
@@ -4124,6 +4130,12 @@
               "verwendung": "Hilfe bei Bauchschmerzen"
             },
             {
+              "dateiname": "Fünf Elemente · Gewürzrezept.html",
+              "pfad": "Fünf Elemente · Gewürzrezept.html",
+              "url": "https://juppijo.github.io/zaminia/F%C3%BCnf%20Elemente%20%C2%B7%20Gew%C3%BCrzrezept.html",
+              "verwendung": "Fünf Elemente · Gewürzrezept"
+            },
+            {
               "dateiname": "gebrannte_koestlichkeiten.html",
               "pfad": "gebrannte_koestlichkeiten.html",
               "url": "https://juppijo.github.io/zaminia/gebrannte_koestlichkeiten.html",
@@ -4210,6 +4222,12 @@
               "verwendung": "Schreibstil-Trainer"
             },
             {
+              "dateiname": "thich_nhat_hanh_zen_zitate.html",
+              "pfad": "thich_nhat_hanh_zen_zitate.html",
+              "url": "https://juppijo.github.io/zaminia/thich_nhat_hanh_zen_zitate.html",
+              "verwendung": "Thich Nhat Hanh Zen Zitate"
+            },
+            {
               "dateiname": "vorlesen.html",
               "pfad": "vorlesen.html",
               "url": "https://juppijo.github.io/zaminia/vorlesen.html",
@@ -4226,6 +4244,12 @@
               "pfad": "ZaminiasKunstwelt.html",
               "url": "https://juppijo.github.io/zaminia/ZaminiasKunstwelt.html",
               "verwendung": "Zaminias Kunstwelt (Bildergalerie)"
+            },
+            {
+              "dateiname": "Zen-Zitate · Thich Nhat Hanh.html",
+              "pfad": "Zen-Zitate · Thich Nhat Hanh.html",
+              "url": "https://juppijo.github.io/zaminia/Zen-Zitate%20%C2%B7%20Thich%20Nhat%20Hanh.html",
+              "verwendung": "Zen-Zitate · Thich Nhat Hanh"
             },
             {
               "dateiname": "Zen_Healing_Companion_Pro.html",
