@@ -1,0 +1,29 @@
+{
+  "theme": "ocean",
+  "customAccent": "#148fb8",
+  "fontFamily": "serif",
+  "gridDensity": "large",
+  "imageHeight": "large",
+  "cardRadius": "standard",
+  "sortOrder": "category",
+  "openInNewTab": false,
+  "showClock": true,
+  "showBlobs": true,
+  "showDescriptions": true,
+  "showUrls": true,
+  "showEditButton": true,
+  "customBgUrl": "",
+  "bgOverlay": 70,
+  "title": "Willkommen 😊",
+  "subtitle": "Meine persönliche Übersicht für Lieblingsseiten, Projekte, Inspirationen und wichtige Links. Klicke auf eine Karte, um sie direkt zu öffnen.",
+  "tiles": [
+    {
+      "id": "demo-2",
+      "title": "5 Elemente-Gewürz",
+      "description": "5 Elemente-Gewürz Rezeptur Inhalt Angabe",
+      "link": "https://juppijo.github.io/zaminia/5%20Elemente%20Gew%C3%BCrz.html",
+      "category": "Kochen",
+      "image": "https://juppijo.github.io/Bilder/chinesische_5_elemente_kreis.jpg"
+    }
+  ]
+}
